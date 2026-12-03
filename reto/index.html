@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto de 3 días de styling — MORE Organizer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background:#F3EFE6; color:#4A2C24; font-family:'Inter',sans-serif; line-height:1.55; }
+  .wrap { max-width:680px; margin:0 auto; padding:28px 20px 48px; }
+  h1,h2 { font-family:'Playfair Display',serif; }
+  header { text-align:center; padding:20px 0 8px; }
+  header .kicker { letter-spacing:.22em; font-size:.72rem; font-weight:700; color:#A85B38; text-transform:uppercase; }
+  header h1 { font-size:2rem; line-height:1.15; margin:.35em 0 .3em; }
+  header p { font-size:.98rem; }
+  #gate { background:#fff; border:1px solid #DED5C6; border-radius:14px; padding:22px; text-align:center; margin-top:22px; }
+  #gate input { font-size:1rem; padding:10px 14px; border:1px solid #DED5C6; border-radius:8px; text-transform:uppercase; width:70%; max-width:260px; }
+  #gate button { background:#A85B38; color:#fff; border:0; border-radius:8px; padding:11px 20px; font-weight:700; cursor:pointer; margin-left:6px; }
+  #gate .err { color:#A85B38; font-size:.85rem; min-height:1.2em; margin-top:8px; }
+  #content { display:none; }
+  .day { background:#fff; border:1px solid #DED5C6; border-radius:14px; padding:22px; margin-top:20px; }
+  .day .tag { display:inline-block; background:#A85B38; color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.12em; padding:4px 10px; border-radius:20px; text-transform:uppercase; }
+  .day h2 { font-size:1.45rem; margin:.45em 0 .3em; }
+  .day h3 { font-size:.95rem; margin:1em 0 .3em; color:#A85B38; }
+  .day ul { margin-left:1.2em; }
+  .day li { margin:.25em 0; }
+  .rules { background:#F3EFE6; border-radius:10px; padding:14px 16px; margin-top:14px; font-size:.92rem; }
+  .prize { background:#4A2C24; color:#F3EFE6; border-radius:14px; padding:24px; margin-top:20px; text-align:center; }
+  .prize h2 { color:#fff; margin-bottom:.4em; }
+  .prize .brand { letter-spacing:.18em; font-size:.75rem; margin-top:14px; color:#DED5C6; }
+  footer { text-align:center; margin-top:26px; font-size:.85rem; color:#8a7466; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">MORE Organizer · Asesoría de Imagen</div>
+    <h1>Reto de 3 días de styling</h1>
+    <p>Solo con lo que ya tienes en tu clóset: tu broche, tu bufanda y tus botones. Sin comprar nada.</p>
+  </header>
+
+  <div id="gate">
+    <p><strong>Ingresa tu código de acceso</strong></p>
+    <p style="margin:8px 0 14px; font-size:.92rem;">Lo recibiste en el grupo del taller.</p>
+    <input id="code" type="text" placeholder="CÓDIGO" autocomplete="off">
+    <button onclick="unlock()">Entrar</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div id="content">
+    <section class="day">
+      <span class="tag">Día 1 · Se vive el miércoles 2</span>
+      <h2>El broche es el protagonista</h2>
+      <p>Arma tu outfit de diario usando solo el <strong>broche</strong> que te llevaste del taller, sobre una base en tonos <strong>beige, blanco o crema</strong>. No tiene que ser una camisa: usa cualquier pieza de tu clóset — un blazer camel con jeans, una camisa blanca con pantalón beige, un conjunto crema total, un suéter crema con pantalón blanco, un chaleco beige o un top negro con pantalón beige.</p>
+      <div class="rules">
+        <strong>Entrega:</strong> FOTO como POST (no historia), máximo a las <strong>8:00 p. m.</strong>, con <strong>@moreorganizer como colaboradora</strong>. Pasas todo el día con tu look.<br>
+        <strong>En el copy cuenta:</strong> 1) ¿Fue fácil conseguir el outfit en tu clóset? 2) ¿Lograste trabajar y hacer tu día fácilmente con ese look? 3) ¿Cómo te sentiste cuando te vestiste y te miraste al espejo?
+      </div>
+    </section>
+
+    <section class="day">
+      <span class="tag">Día 2 · Se vive el jueves 3</span>
+      <h2>La bufanda resalta</h2>
+      <p>Vístete <strong>monocromática</strong>: un solo color de pies a cabeza. Si tu bufanda tiene beige, rosado y terracota, elige uno — por ejemplo el beige — y arma todo tu outfit en esa familia de color; al final colocas la bufanda con una de las 3 técnicas del taller y ella es lo único que resalta:</p>
+      <ul>
+        <li>Cruzada con pañoleta</li>
+        <li>Corbata de pañoleta</li>
+        <li>Pañoleta a la cintura</li>
+      </ul>
+      <div class="rules">
+        <strong>Entrega:</strong> VIDEO con voz en off — tu búsqueda en el clóset de las piezas de un solo color, las piezas que vas a usar, y tú caminando hacia la cámara ya vestida con tu outfit y tu bufanda; en la voz en off cuentas si fue fácil lograr el monocromático y cómo te sientes probando algo nuevo.<br>
+        <strong>¿No sabes editar video?</strong> CARRUSEL DE FOTOS: búsqueda en el clóset, piezas elegidas y outfit final con la bufanda — y cuentas eso mismo en el copy.<br>
+        Como POST (no historia), máximo a las <strong>8:00 p. m.</strong>, con <strong>@moreorganizer como colaboradora</strong>, y todo el día con tu outfit.
+      </div>
+    </section>
+
+    <section class="day">
+      <span class="tag">Día 3 · Se vive el viernes 4</span>
+      <h2>Tu marca en escena</h2>
+      <p>Día de <strong>creatividad</strong>: busca los colores con los que identificas <strong>tu marca</strong> y haz styling con pañuelos que combinen con esos colores. Usa los broches y los accesorios. Si aún no tienes los colores de tu marca, usa tu <strong>color favorito</strong>.</p>
+      <p style="margin-top:10px;">¡Ojo! Si la bufanda que te llevaste del taller no tiene los colores de tu marca, puedes incorporar una que sí los tenga, o jugar con lo aprendido usando tu camisa, tus suéteres o un blazer.</p>
+      <div class="rules">
+        <strong>Entrega:</strong> VIDEO de <strong>35 a 45 segundos</strong> contando por qué elegiste esos colores y qué representan para ti. Como POST (no historia), máximo a las <strong>8:00 p. m.</strong>, con <strong>@moreorganizer como colaboradora</strong>.
+      </div>
+    </section>
+
+    <section class="prize">
+      <h2>🎁 Tu premio</h2>
+      <p><strong>TODAS</strong> las que cumplan los 3 días y publiquen su reto se llevan la <strong>identidad de imagen para su marca, por Yenys Creations</strong>. Y al cerrar, More les anuncia el siguiente paso dentro de MORE Organizer.</p>
+      <div class="brand">MORE ORGANIZER | ASESORÍA DE IMAGEN</div>
+    </section>
+  </div>
+
+  <footer>@moreorganizer · Usa lo que tienes para resaltar lo que eres</footer>
+</div>
+<script>
+  function unlock() {
+    var v = document.getElementById('code').value.trim().toUpperCase();
+    if (v === 'ATREVIDA') {
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+      try { sessionStorage.setItem('reto-ok','1'); } catch(e) {}
+    } else {
+      document.getElementById('err').textContent = 'Código incorrecto. Revisa el que recibiste en el grupo.';
+    }
+  }
+  document.getElementById('code').addEventListener('keydown', function(e){ if (e.key === 'Enter') unlock(); });
+  try { if (sessionStorage.getItem('reto-ok') === '1') unlock.call(null) || (document.getElementById('code').value='ATREVIDA', unlock()); } catch(e) {}
+</script>
+</body>
+</html>
