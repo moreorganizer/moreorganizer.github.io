@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario — Consulta de Organización de Clóset · MORE Organizer</title>
+<meta name="description" content="Cuéntame de tu clóset para preparar tu consulta de organización: 30 minutos por videollamada con MORE Organizer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#F3EFE6;--chocolate:#4A2C24;--greige:#DED5C6;--terracota:#A85B38;--camel:#C8A97E}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--greige);color:var(--chocolate);line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:36px 20px 70px}
+.kicker{color:var(--chocolate);letter-spacing:.26em;font-size:.68rem;text-transform:uppercase;font-weight:600;text-align:center}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5.5vw,2.6rem);text-align:center;line-height:1.15;margin:10px 0 8px}
+.sub{text-align:center;max-width:560px;margin:0 auto 26px;font-weight:300}
+.bar{height:8px;background:var(--crema);border-radius:99px;overflow:hidden;margin:0 auto 8px;max-width:560px}
+.bar i{display:block;height:100%;background:var(--terracota);width:0;transition:width .35s}
+.paso{text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#6d554b;margin-bottom:22px}
+.card{background:var(--crema);border-radius:10px;padding:30px 28px;box-shadow:0 10px 30px rgba(74,44,36,.10)}
+.card h2{font-family:'Playfair Display',serif;font-size:1.55rem;margin-bottom:6px}
+.card .nota{font-size:.92rem;color:#6d554b;margin-bottom:18px}
+.q{margin:20px 0}
+.q p{font-weight:600;margin-bottom:10px}
+.q .max{font-weight:400;font-size:.85rem;color:#6d554b}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--greige);border-radius:8px;padding:11px 14px;cursor:pointer;font-size:.97rem}
+.opts label:has(input:checked){border-color:var(--terracota);background:#faf3ec}
+.opts input{margin-top:3px;accent-color:var(--terracota)}
+input[type=text],input[type=tel],input[type=email],input[type=date],textarea{width:100%;padding:12px 14px;border:1px solid var(--greige);border-radius:8px;font-family:'Inter',sans-serif;font-size:1rem;background:#fff;color:var(--chocolate)}
+textarea{min-height:74px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.nav{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--chocolate);color:var(--crema);border:none;text-decoration:none;padding:14px 30px;border-radius:999px;font-weight:600;font-size:1rem;cursor:pointer;font-family:'Inter',sans-serif}
+.btn:hover{background:var(--terracota)}
+.btn.sec{background:transparent;color:var(--chocolate);border:1px solid var(--chocolate)}
+.btn.ter{background:var(--terracota);color:#fff}
+.oculto{display:none}
+.resumen{background:#fff;border:1px solid var(--greige);border-radius:8px;padding:18px;white-space:pre-wrap;font-size:.93rem;max-height:380px;overflow:auto}
+footer{text-align:center;margin-top:34px;font-size:.82rem;letter-spacing:.14em;color:#6d554b}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Organización de clóset · MORE Organizer</div>
+<h1>Cuéntame de tu clóset</h1>
+<p class="sub">¡Hola! Te escribe Letyi de MORE. Con tus respuestas preparo tu <strong>consulta por videollamada de 30 minutos</strong>: conocer tu clóset, tu rutina y lo que quieres lograr, para darte tu plan y tu cotización. Te toma unos 4 minutos.</p>
+<div class="bar"><i id="barra"></i></div>
+<div class="paso" id="pasoTxt"></div>
+
+<form id="f">
+<!-- PASO 1 -->
+<div class="card step" data-step="1">
+<h2>1 · Tus datos</h2>
+<div class="q"><p>Nombre completo</p><input type="text" name="Nombre completo" required></div>
+<div class="grid2">
+<div class="q"><p>Teléfono / WhatsApp</p><input type="tel" name="Teléfono / WhatsApp"></div>
+<div class="q"><p>Correo electrónico</p><input type="email" name="Correo electrónico"></div>
+</div>
+<div class="grid2">
+<div class="q"><p>Ciudad donde está el clóset</p><input type="text" name="Ciudad"></div>
+<div class="q"><p>Código postal</p><input type="text" name="Código postal"></div>
+</div>
+</div>
+
+<!-- PASO 2 -->
+<div class="card step oculto" data-step="2">
+<h2>2 · Tu clóset hoy</h2>
+<div class="q"><p>¿Qué tipo de clóset es?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Tipo de clóset" value="Walk-in closet">Walk-in closet (se entra caminando)</label>
+<label><input type="radio" name="Tipo de clóset" value="Clóset de pared">Clóset de pared (puertas corredizas o abatibles)</label>
+<label><input type="radio" name="Tipo de clóset" value="Vestidor / cuarto de ropa">Vestidor o cuarto de ropa</label>
+<label><input type="radio" name="Tipo de clóset" value="Otro">Otro espacio</label>
+</div></div>
+<div class="q"><p>¿De qué tamaño es, aproximadamente?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Tamaño" value="Pequeño">Pequeño</label>
+<label><input type="radio" name="Tamaño" value="Mediano">Mediano</label>
+<label><input type="radio" name="Tamaño" value="Grande">Grande</label>
+<label><input type="radio" name="Tamaño" value="No lo sé">No lo sé</label>
+</div></div>
+<div class="q"><p>¿De quién es el clóset?</p><div class="opts" data-single="1">
+<label><input type="radio" name="De quién es" value="Solo mío">Solo mío</label>
+<label><input type="radio" name="De quién es" value="Compartido con mi pareja">Compartido con mi pareja</label>
+<label><input type="radio" name="De quién es" value="Familiar">Familiar / de mis hijos</label>
+<label><input type="radio" name="De quién es" value="Infantil">Infantil</label>
+</div></div>
+<div class="q"><p>¿Cómo está hoy tu clóset, del 1 al 5? <span class="max">(1 = caos total · 5 = casi ordenado)</span></p><div class="opts" data-single="1">
+<label><input type="radio" name="Nivel de desorden" value="1 - Caos total">1 — Caos total</label>
+<label><input type="radio" name="Nivel de desorden" value="2">2</label>
+<label><input type="radio" name="Nivel de desorden" value="3">3</label>
+<label><input type="radio" name="Nivel de desorden" value="4">4</label>
+<label><input type="radio" name="Nivel de desorden" value="5 - Casi ordenado">5 — Casi ordenado</label>
+</div></div>
+</div>
+
+<!-- PASO 3 -->
+<div class="card step oculto" data-step="3">
+<h2>3 · Tu rutina y tu problema</h2>
+<div class="q"><p>¿Qué es lo que más te pasa con tu clóset? <span class="max">(máximo 3)</span></p><div class="opts" data-max="3">
+<label><input type="checkbox" name="Lo que más le pasa" value="No encuentro nada">No encuentro nada cuando lo busco</label>
+<label><input type="checkbox" name="Lo que más le pasa" value="Siento que no tengo qué ponerme">Está lleno y siento que no tengo qué ponerme</label>
+<label><input type="checkbox" name="Lo que más le pasa" value="Ya no cabe nada">Ya no cabe nada más</label>
+<label><input type="checkbox" name="Lo que más le pasa" value="El desorden vuelve">Lo ordeno y el desorden vuelve a la semana</label>
+<label><input type="checkbox" name="Lo que más le pasa" value="Piezas con etiqueta o sin uso">Tengo piezas con etiqueta o que ya no uso</label>
+<label><input type="checkbox" name="Lo que más le pasa" value="Zapatos y carteras sin lugar">Los zapatos y las carteras no tienen su lugar</label>
+<label><input type="checkbox" name="Lo que más le pasa" value="Mezcla de temporadas">Está todo mezclado: temporadas, tallas, ocasiones</label>
+</div></div>
+<div class="q"><p>¿Cuánto tiempo te toma vestirte en la mañana?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Tiempo para vestirse" value="Menos de 10 minutos">Menos de 10 minutos</label>
+<label><input type="radio" name="Tiempo para vestirse" value="10 a 20 minutos">De 10 a 20 minutos</label>
+<label><input type="radio" name="Tiempo para vestirse" value="Más de 20 minutos">Más de 20 minutos, es una lucha</label>
+</div></div>
+<div class="q"><p>¿Estás dispuesta a soltar las piezas que ya no funcionan para ti? <span class="max">(eso es el decluttering: decidir con criterio y sin presión qué sale, para donar, consignar o descartar)</span></p><div class="opts" data-single="1">
+<label><input type="radio" name="Disposición a decluttering" value="Sí, estoy lista">Sí, estoy lista para soltar</label>
+<label><input type="radio" name="Disposición a decluttering" value="Sí, con guía">Sí, pero necesito guía para decidir</label>
+<label><input type="radio" name="Disposición a decluttering" value="Solo organizar, sin sacar">Por ahora solo quiero organizar, sin sacar piezas</label>
+</div></div>
+</div>
+
+<!-- PASO 4 -->
+<div class="card step oculto" data-step="4">
+<h2>4 · Lo que quieres lograr</h2>
+<div class="q"><p>¿Cómo quieres que quede tu clóset? <span class="max">(máximo 3)</span></p><div class="opts" data-max="3">
+<label><input type="checkbox" name="Lo que quiere lograr" value="Ver todo de un vistazo">Ver todo de un vistazo al abrirlo</label>
+<label><input type="checkbox" name="Lo que quiere lograr" value="Sistema fácil de mantener">Un sistema fácil de mantener en mi rutina</label>
+<label><input type="checkbox" name="Lo que quiere lograr" value="Que quepa todo">Que todo tenga su lugar y quepa</label>
+<label><input type="checkbox" name="Lo que quiere lograr" value="Aprovechar espacios altos">Aprovechar los espacios altos y muertos</label>
+<label><input type="checkbox" name="Lo que quiere lograr" value="Zona de zapatos y carteras">Una zona pensada para zapatos y carteras</label>
+<label><input type="checkbox" name="Lo que quiere lograr" value="Vestirme más fácil">Vestirme más fácil y verme mejor cada día</label>
+</div></div>
+<div class="q"><p>¿Ya tienes materiales de organización? <span class="max">(perchas iguales, cajas, divisores, organizadores)</span></p><div class="opts" data-single="1">
+<label><input type="radio" name="Materiales que ya tiene" value="Sí, varios">Sí, ya tengo varios</label>
+<label><input type="radio" name="Materiales que ya tiene" value="Algunos">Tengo algunos</label>
+<label><input type="radio" name="Materiales que ya tiene" value="Casi nada">Casi nada, empezamos de cero</label>
+</div></div>
+<div class="q"><p>Si se necesitan materiales, ¿cuál es tu presupuesto aproximado? <span class="max">(los materiales tienen un costo adicional y no están incluidos en el servicio)</span></p><div class="opts" data-single="1">
+<label><input type="radio" name="Presupuesto de materiales" value="Solo lo que ya tengo">Solo quiero usar lo que ya tengo</label>
+<label><input type="radio" name="Presupuesto de materiales" value="Hasta $50">Hasta $50</label>
+<label><input type="radio" name="Presupuesto de materiales" value="$50 a $100">De $50 a $100</label>
+<label><input type="radio" name="Presupuesto de materiales" value="$100 a $200">De $100 a $200</label>
+<label><input type="radio" name="Presupuesto de materiales" value="Más de $200">Más de $200</label>
+<label><input type="radio" name="Presupuesto de materiales" value="Que me recomienden">No lo sé, quiero que me recomienden</label>
+</div></div>
+<div class="q"><p>¿Para cuándo te gustaría tener tu clóset organizado?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Fecha deseada" value="Lo antes posible">Lo antes posible</label>
+<label><input type="radio" name="Fecha deseada" value="Este mes">Este mes</label>
+<label><input type="radio" name="Fecha deseada" value="Sin prisa">Sin prisa, estoy planificando</label>
+</div></div>
+</div>
+
+<!-- PASO 5 -->
+<div class="card step oculto" data-step="5">
+<h2>5 · Fotos de tu clóset y algo más</h2>
+<p class="nota">Para aprovechar al máximo tu consulta, necesito ver tu clóset antes de la videollamada:</p>
+<div class="q"><p>Envíame por WhatsApp, al terminar este formulario:</p>
+<ul style="padding-left:20px">
+<li><strong>2 o 3 fotos de tu clóset tal como está hoy</strong>, con la puerta abierta y buena luz.</li>
+<li>Si puedes, una foto de las zonas que más te frustran.</li>
+</ul></div>
+<div class="q"><p>¿Algo más que quieras que sepa de tu clóset o de tu rutina? <span class="max">(opcional)</span></p><textarea name="Algo más"></textarea></div>
+</div>
+
+<!-- RESUMEN -->
+<div class="card step oculto" data-step="6">
+<h2>¡Gracias por compartir esto conmigo!</h2>
+<p class="nota">Con tus respuestas preparo tu consulta: en 30 minutos por videollamada vemos tu clóset, tu rutina y lo que quieres lograr, y te preparo tu plan y tu cotización — sin sorpresas y antes de comenzar. Recuerda: la consulta no tiene devolución. — Letyi de MORE</p>
+<p style="font-weight:600;margin-bottom:10px">Tu resumen — al llegar aquí, tus respuestas se envían automáticamente a Letyi por correo:</p>
+<div class="resumen" id="resumen"></div>
+<p class="nota" id="sendStatus" style="font-weight:600;margin-top:10px"></p>
+<div class="nav">
+<button type="button" class="btn ter" id="btnEnviar">✅ Enviar mis respuestas a MORE</button>
+<button type="button" class="btn sec" id="btnCopiar">Copiar resumen</button>
+<button type="button" class="btn sec" id="btnDescargar">Descargar (.txt)</button>
+<a class="btn" href="https://wa.me/17864849782?text=Hola%2C%20acabo%20de%20llenar%20mi%20formulario%20de%20consulta%20de%20organizaci%C3%B3n%20de%20cl%C3%B3set.%20Te%20env%C3%ADo%20las%20fotos%20de%20mi%20cl%C3%B3set." target="_blank" rel="noopener">Enviar fotos por WhatsApp</a>
+<a class="btn ter" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0xHG2dZN9ciPwQRcZeImgFGQA5U6Nxeq6nxrIN0DJ5G6Gap-fVpFchsRRdBOpw7mL0rr-UpW9P" target="_blank" rel="noopener">📅 Agenda tu consulta</a>
+<button type="button" class="btn sec" id="btnCorreo">Enviar por correo</button>
+</div>
+<p class="nota" style="margin-top:14px">Por WhatsApp me envías las fotos de tu clóset. Y con el botón de agenda escoges el día y la hora de tu videollamada de 30 minutos.</p>
+</div>
+
+<div class="nav" id="navMain">
+<button type="button" class="btn sec oculto" id="btnAtras">Atrás</button>
+<button type="button" class="btn" id="btnSig">Siguiente</button>
+</div>
+</form>
+<footer>@MOREORGANIZER · JACKSONVILLE, FL</footer>
+</div>
+
+<script>
+const steps=[...document.querySelectorAll('.step')];
+let cur=1; const total=steps.length;
+const barra=document.getElementById('barra'), pasoTxt=document.getElementById('pasoTxt');
+const btnAtras=document.getElementById('btnAtras'), btnSig=document.getElementById('btnSig'), navMain=document.getElementById('navMain');
+function show(){
+  steps.forEach(s=>s.classList.toggle('oculto',+s.dataset.step!==cur));
+  barra.style.width=(cur/total*100)+'%';
+  pasoTxt.textContent='Paso '+cur+' de '+total;
+  btnAtras.classList.toggle('oculto',cur===1);
+  btnSig.textContent=cur===total-1?'Ver mi resumen':'Siguiente';
+  navMain.classList.toggle('oculto',cur===total);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+btnAtras.onclick=()=>{if(cur>1){cur--;show();}};
+btnSig.onclick=()=>{if(cur<total){if(cur===total-1)buildResumen();cur++;show();}};
+document.querySelectorAll('.opts[data-max]').forEach(g=>{
+  const max=+g.dataset.max, boxes=[...g.querySelectorAll('input[type=checkbox]')];
+  boxes.forEach(b=>b.addEventListener('change',()=>{
+    const n=boxes.filter(x=>x.checked).length;
+    if(n>max){b.checked=false;alert('En esta pregunta escoge máximo '+max+' opciones.');}
+  }));
+});
+let lastSentHash='';
+function sendToMore(t){
+  const hash=t.length+':'+t.slice(0,80)+':'+t.slice(-80);
+  if(hash===lastSentHash) return;
+  lastSentHash=hash;
+  const status=document.getElementById('sendStatus');
+  const fd=new FormData(document.getElementById('f'));
+  const nombre=(fd.get('Nombre completo')||fd.get('Nombre')||'Clienta').toString();
+  if(status) status.textContent='Enviando tus respuestas a MORE…';
+  fetch('https://formsubmit.co/ajax/11330aab2d2d3d84fc18e4576711c910',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:nombre,_subject:'Formulario Consulta de Organización de Clóset — '+nombre,_template:'basic',_captcha:'false',message:t})
+  }).then(r=>r.json()).then(()=>{
+    if(status) status.textContent='✓ Tus respuestas ya le llegaron a Letyi por correo. Solo faltan las fotos de tu clóset por WhatsApp.';
+  }).catch(()=>{
+    lastSentHash='';
+    if(status) status.textContent='No se pudo enviar automáticamente — usa el botón de correo o copia tu resumen y envíalo por WhatsApp.';
+  });
+}
+function buildResumen(){
+  const fd=new FormData(document.getElementById('f')); const agg={};
+  for(const [k,v] of fd.entries()){ if(!String(v).trim())continue; (agg[k]=agg[k]||[]).push(v); }
+  let t='FORMULARIO — CONSULTA DE ORGANIZACIÓN DE CLÓSET (MORE Organizer)\n';
+  for(const k in agg){ t+='\n'+k+': '+agg[k].join(', '); }
+  document.getElementById('resumen').textContent=t;
+  sendToMore(t);
+  return t;
+}
+document.getElementById('btnEnviar').onclick=()=>{ lastSentHash=''; sendToMore(buildResumen()); };
+document.getElementById('btnCopiar').onclick=async e=>{
+  try{await navigator.clipboard.writeText(buildResumen()); e.target.textContent='¡Copiado!'; setTimeout(()=>e.target.textContent='Copiar resumen',2000);}catch(_){alert('Copia el texto del resumen manualmente.');}
+};
+document.getElementById('btnDescargar').onclick=()=>{
+  const blob=new Blob([buildResumen()],{type:'text/plain'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='mi-consulta-de-closet.txt'; a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById('btnCorreo').onclick=()=>{
+  location.href='mailto:moreorganizer@gmail.com?subject='+encodeURIComponent('Mi formulario — Consulta de organización de clóset')+'&body='+encodeURIComponent(buildResumen());
+};
+show();
+</script>
+</body>
+</html>
