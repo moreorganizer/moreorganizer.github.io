@@ -194,10 +194,12 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;letter-spacing:.14em;c
 <div class="card step oculto" data-step="6">
 <h2>¡Gracias por compartir esto conmigo!</h2>
 <p class="nota">Con tus respuestas preparo tu sesión: tu combinación de outfit, tus 2 imágenes de ejemplo, las tiendas recomendadas y tus 4 correcciones por foto con el outfit puesto. Tu imagen puede abrir puertas — es tu esencia la que deja huella. — Letyi de MORE</p>
-<p style="font-weight:600;margin-bottom:10px">Tu resumen — envíamelo para confirmar tu sesión:</p>
+<p style="font-weight:600;margin-bottom:10px">Tu resumen — al llegar aquí, tus respuestas se envían automáticamente a Letyi por correo para confirmar tu sesión:</p>
 <div class="resumen" id="resumen"></div>
+<p class="nota" id="sendStatus" style="font-weight:600;margin-top:10px"></p>
 <div class="nav">
-<button type="button" class="btn ter" id="btnCopiar">Copiar resumen</button>
+<button type="button" class="btn ter" id="btnEnviar">✅ Enviar mis respuestas a MORE</button>
+<button type="button" class="btn sec" id="btnCopiar">Copiar resumen</button>
 <button type="button" class="btn sec" id="btnDescargar">Descargar (.txt)</button>
 <a class="btn" href="https://bit.ly/AgendaMORE" target="_blank" rel="noopener">Enviar por WhatsApp</a>
 <button type="button" class="btn sec" id="btnCorreo">Enviar por correo</button>
@@ -236,14 +238,36 @@ document.querySelectorAll('.opts[data-max]').forEach(g=>{
     if(n>max){b.checked=false;alert('En esta pregunta escoge máximo '+max+' opciones.');}
   }));
 });
+let lastSentHash='';
+function sendToMore(t){
+  const hash=t.length+':'+t.slice(0,80)+':'+t.slice(-80);
+  if(hash===lastSentHash) return;
+  lastSentHash=hash;
+  const status=document.getElementById('sendStatus');
+  const fd=new FormData(document.getElementById('f'));
+  const nombre=(fd.get('Nombre completo')||fd.get('Nombre')||'Clienta').toString();
+  if(status) status.textContent='Enviando tus respuestas a MORE…';
+  fetch('https://formsubmit.co/ajax/11330aab2d2d3d84fc18e4576711c910',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:nombre,_subject:'Formulario Styling para tu evento — '+nombre,_template:'basic',_captcha:'false',message:t})
+  }).then(r=>r.json()).then(()=>{
+    if(status) status.textContent='✓ Tus respuestas ya le llegaron a Letyi por correo. Solo falta tu foto por WhatsApp.';
+  }).catch(()=>{
+    lastSentHash='';
+    if(status) status.textContent='No se pudo enviar automáticamente — usa el botón de correo o copia tu resumen y envíalo por WhatsApp.';
+  });
+}
 function buildResumen(){
   const fd=new FormData(document.getElementById('f')); const agg={};
   for(const [k,v] of fd.entries()){ if(!String(v).trim())continue; (agg[k]=agg[k]||[]).push(v); }
   let t='FORMULARIO — STYLING PARA TU EVENTO (MORE Organizer)\n';
   for(const k in agg){ t+='\n'+k+': '+agg[k].join(', '); }
   document.getElementById('resumen').textContent=t;
+  sendToMore(t);
   return t;
 }
+document.getElementById('btnEnviar').onclick=()=>{ lastSentHash=''; sendToMore(buildResumen()); };
 document.getElementById('btnCopiar').onclick=async e=>{
   try{await navigator.clipboard.writeText(buildResumen()); e.target.textContent='¡Copiado!'; setTimeout(()=>e.target.textContent='Copiar resumen',2000);}catch(_){alert('Copia el texto del resumen manualmente.');}
 };
@@ -252,7 +276,7 @@ document.getElementById('btnDescargar').onclick=()=>{
   a.href=URL.createObjectURL(blob); a.download='mi-styling-para-mi-evento.txt'; a.click(); URL.revokeObjectURL(a.href);
 };
 document.getElementById('btnCorreo').onclick=()=>{
-  location.href='mailto:more@moreadmservices.com?subject='+encodeURIComponent('Mi formulario — Styling para tu evento')+'&body='+encodeURIComponent(buildResumen());
+  location.href='mailto:moreorganizer@gmail.com?subject='+encodeURIComponent('Mi formulario — Styling para tu evento')+'&body='+encodeURIComponent(buildResumen());
 };
 show();
 </script>

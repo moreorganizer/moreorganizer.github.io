@@ -711,14 +711,16 @@ input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:v
     <section class="step" data-step="10" data-title="Revisa y envía">
       <div class="step-kicker">Último paso · Revisa y envía</div>
       <h2>Así quedan tus respuestas, Yeny</h2>
-      <p class="step-desc">Revísalas. Al enviar, cópialas o descárgalas y mándaselas a Letyi junto con tu foto — así ella prepara tu primera sesión: entrevista, diagnóstico de silueta y diagnóstico de color.</p>
+      <p class="step-desc">Revísalas. Al llegar a este paso, tus respuestas se envían automáticamente a Letyi por correo — no tienes que hacer nada más. Solo mándale tu foto por WhatsApp, así ella prepara tu primera sesión: entrevista, diagnóstico de silueta y diagnóstico de color.</p>
       <div class="summary-box" id="summaryBox">Completa el formulario y aquí verás tu resumen.</div>
       <div class="final-actions">
-        <button type="button" class="btn btn-primary" id="btnCopy">📋 Copiar mis respuestas</button>
+        <button type="button" class="btn btn-primary" id="btnSend">✅ Enviar mis respuestas a MORE</button>
+        <button type="button" class="btn btn-secondary" id="btnCopy">📋 Copiar mis respuestas</button>
         <button type="button" class="btn btn-dark" id="btnDownload">⬇️ Descargar respuestas (.txt)</button>
         <a class="btn btn-secondary" id="btnMail" href="#">✉️ Enviar por correo a MORE</a>
         <a class="btn btn-secondary" href="https://bit.ly/AgendaMORE" target="_blank" rel="noopener">💬 Enviar foto por WhatsApp — AgendaMORE</a>
       </div>
+      <p class="helper" id="sendStatus" style="margin-top:14px;font-weight:600"></p>
       <p class="helper" style="margin-top:14px">Gracias por compartir esto conmigo. Tu imagen puede abrir puertas — es tu esencia la que deja huella. Nos vemos pronto. — <strong>Letyi de MORE</strong></p>
     </section>
 
@@ -852,14 +854,47 @@ input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:v
     return lines.join('\n');
   }
 
+  var lastSentHash = '';
+  function sendToMore(txt){
+    var hash = txt.length + ':' + txt.slice(0,80) + ':' + txt.slice(-80);
+    if(hash === lastSentHash) return;
+    lastSentHash = hash;
+    var status = document.getElementById('sendStatus');
+    var nombre = (document.getElementById('nombre') ? document.getElementById('nombre').value.trim() : '') || 'Clienta';
+    if(status) status.textContent = 'Enviando tus respuestas a MORE…';
+    fetch('https://formsubmit.co/ajax/11330aab2d2d3d84fc18e4576711c910', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({
+        name: nombre,
+        _subject: 'Formulario Asesoría de Imagen 1:1 — ' + nombre,
+        _template: 'basic',
+        _captcha: 'false',
+        message: txt
+      })
+    }).then(function(r){ return r.json(); }).then(function(){
+      if(status) status.textContent = '✓ Tus respuestas ya le llegaron a Letyi por correo. Solo falta tu foto por WhatsApp.';
+      showToast('✓ Respuestas enviadas a MORE');
+    }).catch(function(){
+      lastSentHash = '';
+      if(status) status.textContent = 'No se pudo enviar automáticamente — usa el botón de correo o copia tus respuestas y envíalas por WhatsApp.';
+    });
+  }
+
   function buildSummary(){
     var txt = collect();
     document.getElementById('summaryBox').textContent = txt;
     var mail = document.getElementById('btnMail');
     var subject = encodeURIComponent('Formulario Asesoría de Imagen 1:1 — ' + (document.getElementById('nombre').value.trim() || 'Clienta'));
     mail.href = 'mailto:moreorganizer@gmail.com?subject='+subject+'&body='+encodeURIComponent(txt);
+    if(current===total) sendToMore(txt);
     return txt;
   }
+
+  document.getElementById('btnSend').addEventListener('click', function(){
+    lastSentHash = '';
+    sendToMore(buildSummary());
+  });
 
   // Live update summary when on last step
   document.getElementById('mainForm').addEventListener('change', function(){ if(current===total) buildSummary(); });
