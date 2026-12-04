@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario — Styling para tu evento · MORE Organizer</title>
+<meta name="description" content="Cuéntame de tu evento para preparar tu sesión de styling: una combinación de outfit pensada solo para tu ocasión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#F3EFE6;--chocolate:#4A2C24;--greige:#DED5C6;--terracota:#A85B38;--camel:#C8A97E}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--greige);color:var(--chocolate);line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:36px 20px 70px}
+.kicker{color:var(--chocolate);letter-spacing:.26em;font-size:.68rem;text-transform:uppercase;font-weight:600;text-align:center}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5.5vw,2.6rem);text-align:center;line-height:1.15;margin:10px 0 8px}
+.sub{text-align:center;max-width:560px;margin:0 auto 26px;font-weight:300}
+.bar{height:8px;background:var(--crema);border-radius:99px;overflow:hidden;margin:0 auto 8px;max-width:560px}
+.bar i{display:block;height:100%;background:var(--terracota);width:0;transition:width .35s}
+.paso{text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#6d554b;margin-bottom:22px}
+.card{background:var(--crema);border-radius:10px;padding:30px 28px;box-shadow:0 10px 30px rgba(74,44,36,.10)}
+.card h2{font-family:'Playfair Display',serif;font-size:1.55rem;margin-bottom:6px}
+.card .nota{font-size:.92rem;color:#6d554b;margin-bottom:18px}
+.q{margin:20px 0}
+.q p{font-weight:600;margin-bottom:10px}
+.q .max{font-weight:400;font-size:.85rem;color:#6d554b}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--greige);border-radius:8px;padding:11px 14px;cursor:pointer;font-size:.97rem}
+.opts label:has(input:checked){border-color:var(--terracota);background:#faf3ec}
+.opts input{margin-top:3px;accent-color:var(--terracota)}
+input[type=text],input[type=tel],input[type=email],input[type=date],textarea{width:100%;padding:12px 14px;border:1px solid var(--greige);border-radius:8px;font-family:'Inter',sans-serif;font-size:1rem;background:#fff;color:var(--chocolate)}
+textarea{min-height:74px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.nav{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--chocolate);color:var(--crema);border:none;text-decoration:none;padding:14px 30px;border-radius:999px;font-weight:600;font-size:1rem;cursor:pointer;font-family:'Inter',sans-serif}
+.btn:hover{background:var(--terracota)}
+.btn.sec{background:transparent;color:var(--chocolate);border:1px solid var(--chocolate)}
+.btn.ter{background:var(--terracota);color:#fff}
+.oculto{display:none}
+.resumen{background:#fff;border:1px solid var(--greige);border-radius:8px;padding:18px;white-space:pre-wrap;font-size:.93rem;max-height:380px;overflow:auto}
+footer{text-align:center;margin-top:34px;font-size:.82rem;letter-spacing:.14em;color:#6d554b}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Styling para tu evento · MORE Organizer</div>
+<h1>Cuéntame de tu evento</h1>
+<p class="sub">¡Hola! Te escribe Letyi de MORE. Con tus respuestas preparo tu sesión de 1 hora: <strong>una combinación de outfit</strong> pensada solo para tu ocasión. En cada pregunta escoge máximo 3 opciones. Te toma unos 4 minutos.</p>
+<div class="bar"><i id="barra"></i></div>
+<div class="paso" id="pasoTxt"></div>
+
+<form id="f">
+<!-- PASO 1 -->
+<div class="card step" data-step="1">
+<h2>1 · Tus datos</h2>
+<div class="q"><p>Nombre completo</p><input type="text" name="Nombre completo" required></div>
+<div class="grid2">
+<div class="q"><p>Teléfono / WhatsApp</p><input type="tel" name="Teléfono / WhatsApp"></div>
+<div class="q"><p>Correo electrónico</p><input type="email" name="Correo electrónico"></div>
+</div>
+<div class="q"><p>Ciudad donde vives</p><input type="text" name="Ciudad"></div>
+</div>
+
+<!-- PASO 2 -->
+<div class="card step oculto" data-step="2">
+<h2>2 · Tu evento</h2>
+<div class="q"><p>¿Qué tipo de evento es?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Tipo de evento" value="Boda">Boda</label>
+<label><input type="radio" name="Tipo de evento" value="Graduación">Graduación</label>
+<label><input type="radio" name="Tipo de evento" value="Cumpleaños">Cumpleaños</label>
+<label><input type="radio" name="Tipo de evento" value="Evento de trabajo / networking">Evento de trabajo / networking</label>
+<label><input type="radio" name="Tipo de evento" value="Cena o celebración familiar">Cena o celebración familiar</label>
+<label><input type="radio" name="Tipo de evento" value="Sesión de fotos / contenido">Sesión de fotos / contenido</label>
+<label><input type="radio" name="Tipo de evento" value="Fiesta formal o de gala">Fiesta formal o de gala</label>
+<label><input type="radio" name="Tipo de evento" value="Otro momento importante">Otro momento importante para mí</label>
+</div></div>
+<div class="q"><p>Fecha del evento</p><input type="date" name="Fecha del evento"></div>
+<div class="grid2">
+<div class="q"><p>¿De día o de noche?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Horario" value="Día">Día</label>
+<label><input type="radio" name="Horario" value="Tarde">Tarde</label>
+<label><input type="radio" name="Horario" value="Noche">Noche</label>
+</div></div>
+<div class="q"><p>¿Interior o exterior?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Lugar" value="Interior">Interior</label>
+<label><input type="radio" name="Lugar" value="Exterior">Exterior</label>
+<label><input type="radio" name="Lugar" value="Ambos">Ambos</label>
+</div></div>
+</div>
+<div class="q"><p>¿Hay código de vestimenta?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Código de vestimenta" value="Formal / de gala">Formal / de gala</label>
+<label><input type="radio" name="Código de vestimenta" value="Elegante (cóctel)">Elegante (cóctel)</label>
+<label><input type="radio" name="Código de vestimenta" value="Casual elegante">Casual elegante</label>
+<label><input type="radio" name="Código de vestimenta" value="Casual">Casual</label>
+<label><input type="radio" name="Código de vestimenta" value="No hay código">No hay código</label>
+<label><input type="radio" name="Código de vestimenta" value="No lo sé">No lo sé</label>
+</div></div>
+<div class="q"><p>¿Cuál es tu rol en el evento?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Rol" value="Invitada">Invitada</label>
+<label><input type="radio" name="Rol" value="Anfitriona">Anfitriona</label>
+<label><input type="radio" name="Rol" value="Homenajeada">Homenajeada</label>
+<label><input type="radio" name="Rol" value="Familia cercana / cortejo">Familia cercana / parte del cortejo</label>
+<label><input type="radio" name="Rol" value="Voy a hablar o presentarme en público">Voy a hablar o presentarme en público</label>
+</div></div>
+</div>
+
+<!-- PASO 3 -->
+<div class="card step oculto" data-step="3">
+<h2>3 · Tu clóset y las piezas</h2>
+<div class="q"><p>Si tu evento lo permite, ¿tienes piezas en tu clóset que podrían funcionar?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Piezas en su clóset" value="Sí, varias">Sí, varias</label>
+<label><input type="radio" name="Piezas en su clóset" value="Sí, alguna">Sí, alguna</label>
+<label><input type="radio" name="Piezas en su clóset" value="No, necesito comprar">No, creo que necesito comprar</label>
+<label><input type="radio" name="Piezas en su clóset" value="No lo sé, quiero guía">No lo sé, quiero que me guíes</label>
+</div></div>
+<div class="q"><p>¿Qué prendas tienes hoy para eventos? <span class="max">(máximo 3)</span></p><div class="opts" data-max="3">
+<label><input type="checkbox" name="Prendas que tiene" value="Vestidos">Vestidos</label>
+<label><input type="checkbox" name="Prendas que tiene" value="Conjuntos / sets">Conjuntos / sets</label>
+<label><input type="checkbox" name="Prendas que tiene" value="Pantalones de vestir">Pantalones de vestir</label>
+<label><input type="checkbox" name="Prendas que tiene" value="Faldas">Faldas</label>
+<label><input type="checkbox" name="Prendas que tiene" value="Blazers">Blazers</label>
+<label><input type="checkbox" name="Prendas que tiene" value="Blusas elegantes">Blusas elegantes</label>
+<label><input type="checkbox" name="Prendas que tiene" value="Casi nada formal">Casi nada formal</label>
+</div></div>
+<div class="q"><p>¿Tienes zapatos para la ocasión?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Zapatos" value="Sí, tacones">Sí, tacones</label>
+<label><input type="radio" name="Zapatos" value="Sí, bajos elegantes">Sí, zapatos bajos elegantes</label>
+<label><input type="radio" name="Zapatos" value="Necesito recomendación">No, necesito recomendación</label>
+</div></div>
+<div class="grid2">
+<div class="q"><p>Talla de camisa / blusa</p><input type="text" name="Talla blusa"></div>
+<div class="q"><p>Talla de pantalón</p><input type="text" name="Talla pantalón"></div>
+</div>
+<div class="q"><p>Talla de vestido</p><input type="text" name="Talla vestido"></div>
+<div class="q"><p>Si hay que comprar piezas, ¿cuál es tu presupuesto aproximado?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Presupuesto" value="Solo lo que ya tengo">Solo quiero usar lo que ya tengo</label>
+<label><input type="radio" name="Presupuesto" value="Hasta $50">Hasta $50</label>
+<label><input type="radio" name="Presupuesto" value="$50 a $100">De $50 a $100</label>
+<label><input type="radio" name="Presupuesto" value="$100 a $200">De $100 a $200</label>
+<label><input type="radio" name="Presupuesto" value="Más de $200">Más de $200</label>
+</div></div>
+</div>
+
+<!-- PASO 4 -->
+<div class="card step oculto" data-step="4">
+<h2>4 · Tu estilo para ese día</h2>
+<div class="q"><p>¿Cómo quieres verte en tu evento? <span class="max">(máximo 3)</span></p><div class="opts" data-max="3">
+<label><input type="checkbox" name="Cómo quiere verse" value="Elegante">Elegante</label>
+<label><input type="checkbox" name="Cómo quiere verse" value="Segura">Segura de mí misma</label>
+<label><input type="checkbox" name="Cómo quiere verse" value="Femenina">Femenina</label>
+<label><input type="checkbox" name="Cómo quiere verse" value="Con autoridad">Con autoridad</label>
+<label><input type="checkbox" name="Cómo quiere verse" value="Sofisticada">Sofisticada</label>
+<label><input type="checkbox" name="Cómo quiere verse" value="Cómoda sin perder elegancia">Cómoda, sin perder elegancia</label>
+<label><input type="checkbox" name="Cómo quiere verse" value="Memorable">Que me recuerden por mi look</label>
+</div></div>
+<div class="q"><p>¿Hay zonas de tu cuerpo que prefieres cubrir o no destacar? <span class="max">(máximo 3)</span></p><div class="opts" data-max="3">
+<label><input type="checkbox" name="Zonas a cubrir" value="Brazos">Brazos</label>
+<label><input type="checkbox" name="Zonas a cubrir" value="Abdomen">Abdomen</label>
+<label><input type="checkbox" name="Zonas a cubrir" value="Cadera">Cadera</label>
+<label><input type="checkbox" name="Zonas a cubrir" value="Piernas">Piernas</label>
+<label><input type="checkbox" name="Zonas a cubrir" value="Espalda">Espalda</label>
+<label><input type="checkbox" name="Zonas a cubrir" value="Ninguna">Ninguna, me siento bien con todo</label>
+</div></div>
+<div class="q"><p>¿Usas tacones?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Tacones" value="Sí, siempre">Sí, siempre</label>
+<label><input type="radio" name="Tacones" value="A veces">A veces</label>
+<label><input type="radio" name="Tacones" value="Prefiero bajos">Prefiero zapatos bajos</label>
+</div></div>
+<div class="q"><p>¿Te sientes cómoda usando escotes para resaltar tu silueta?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Escotes" value="Sí, los uso">Sí, me encantan y los uso</label>
+<label><input type="radio" name="Escotes" value="Solo discretos">Solo escotes discretos y elegantes</label>
+<label><input type="radio" name="Escotes" value="Prefiero cerrados">Prefiero escotes cerrados, no es mi estilo</label>
+</div></div>
+</div>
+
+<!-- PASO 5 -->
+<div class="card step oculto" data-step="5">
+<h2>5 · Tu foto y tu sesión</h2>
+<p class="nota">Para preparar tu combinación necesito verte y ver tus piezas:</p>
+<div class="q"><p>Envíame por WhatsApp, al terminar este formulario:</p>
+<ul style="padding-left:20px">
+<li><strong>Una foto de cuerpo completo</strong>, de frente, con luz natural si puedes.</li>
+<li><strong>Fotos de las piezas de tu clóset</strong> que crees que podrían funcionar para tu evento.</li>
+</ul></div>
+<div class="q"><p>¿Cómo prefieres tu sesión de 1 hora?</p><div class="opts" data-single="1">
+<label><input type="radio" name="Modalidad" value="Zoom">Por Zoom</label>
+<label><input type="radio" name="Modalidad" value="Presencial">Presencial</label>
+</div></div>
+<div class="q"><p>¿Algo más que quieras que sepa de tu evento? <span class="max">(opcional)</span></p><textarea name="Algo más"></textarea></div>
+</div>
+
+<!-- RESUMEN -->
+<div class="card step oculto" data-step="6">
+<h2>¡Gracias por compartir esto conmigo!</h2>
+<p class="nota">Con tus respuestas preparo tu sesión: tu combinación de outfit, tus 2 imágenes de ejemplo, las tiendas recomendadas y tus 4 correcciones por foto con el outfit puesto. Tu imagen puede abrir puertas — es tu esencia la que deja huella. — Letyi de MORE</p>
+<p style="font-weight:600;margin-bottom:10px">Tu resumen — envíamelo para confirmar tu sesión:</p>
+<div class="resumen" id="resumen"></div>
+<div class="nav">
+<button type="button" class="btn ter" id="btnCopiar">Copiar resumen</button>
+<button type="button" class="btn sec" id="btnDescargar">Descargar (.txt)</button>
+<a class="btn" href="https://bit.ly/AgendaMORE" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+<button type="button" class="btn sec" id="btnCorreo">Enviar por correo</button>
+</div>
+<p class="nota" style="margin-top:14px">Por WhatsApp también me envías tu foto de cuerpo completo y las fotos de tus piezas.</p>
+</div>
+
+<div class="nav" id="navMain">
+<button type="button" class="btn sec oculto" id="btnAtras">Atrás</button>
+<button type="button" class="btn" id="btnSig">Siguiente</button>
+</div>
+</form>
+<footer>@MOREORGANIZER · JACKSONVILLE, FL</footer>
+</div>
+
+<script>
+const steps=[...document.querySelectorAll('.step')];
+let cur=1; const total=steps.length;
+const barra=document.getElementById('barra'), pasoTxt=document.getElementById('pasoTxt');
+const btnAtras=document.getElementById('btnAtras'), btnSig=document.getElementById('btnSig'), navMain=document.getElementById('navMain');
+function show(){
+  steps.forEach(s=>s.classList.toggle('oculto',+s.dataset.step!==cur));
+  barra.style.width=(cur/total*100)+'%';
+  pasoTxt.textContent='Paso '+cur+' de '+total;
+  btnAtras.classList.toggle('oculto',cur===1);
+  btnSig.textContent=cur===total-1?'Ver mi resumen':'Siguiente';
+  navMain.classList.toggle('oculto',cur===total);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+btnAtras.onclick=()=>{if(cur>1){cur--;show();}};
+btnSig.onclick=()=>{if(cur<total){if(cur===total-1)buildResumen();cur++;show();}};
+document.querySelectorAll('.opts[data-max]').forEach(g=>{
+  const max=+g.dataset.max, boxes=[...g.querySelectorAll('input[type=checkbox]')];
+  boxes.forEach(b=>b.addEventListener('change',()=>{
+    const n=boxes.filter(x=>x.checked).length;
+    if(n>max){b.checked=false;alert('En esta pregunta escoge máximo '+max+' opciones.');}
+  }));
+});
+function buildResumen(){
+  const fd=new FormData(document.getElementById('f')); const agg={};
+  for(const [k,v] of fd.entries()){ if(!String(v).trim())continue; (agg[k]=agg[k]||[]).push(v); }
+  let t='FORMULARIO — STYLING PARA TU EVENTO (MORE Organizer)\n';
+  for(const k in agg){ t+='\n'+k+': '+agg[k].join(', '); }
+  document.getElementById('resumen').textContent=t;
+  return t;
+}
+document.getElementById('btnCopiar').onclick=async e=>{
+  try{await navigator.clipboard.writeText(buildResumen()); e.target.textContent='¡Copiado!'; setTimeout(()=>e.target.textContent='Copiar resumen',2000);}catch(_){alert('Copia el texto del resumen manualmente.');}
+};
+document.getElementById('btnDescargar').onclick=()=>{
+  const blob=new Blob([buildResumen()],{type:'text/plain'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='mi-styling-para-mi-evento.txt'; a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById('btnCorreo').onclick=()=>{
+  location.href='mailto:more@moreadmservices.com?subject='+encodeURIComponent('Mi formulario — Styling para tu evento')+'&body='+encodeURIComponent(buildResumen());
+};
+show();
+</script>
+</body>
+</html>
