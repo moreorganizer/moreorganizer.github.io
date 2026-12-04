@@ -39,10 +39,14 @@ textarea{min-height:74px;resize:vertical}
 .btn.ter{background:var(--terracota);color:#fff}
 .oculto{display:none}
 .resumen{background:#fff;border:1px solid var(--greige);border-radius:8px;padding:18px;white-space:pre-wrap;font-size:.93rem;max-height:380px;overflow:auto}
+.lang-toggle{position:fixed;top:14px;right:14px;z-index:60;display:flex;gap:4px;background:#fff;border:1px solid var(--greige);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(74,44,36,.12)}
+.lang-toggle button{border:none;background:transparent;color:var(--chocolate);font-family:'Inter',sans-serif;font-weight:600;font-size:.8rem;padding:6px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button.active{background:var(--chocolate);color:var(--crema)}
 footer{text-align:center;margin-top:34px;font-size:.82rem;letter-spacing:.14em;color:#6d554b}
 </style>
 </head>
 <body>
+<div class="lang-toggle" role="group" aria-label="Language / Idioma"><button type="button" id="btnES">ES</button><button type="button" id="btnEN">EN</button></div>
 <div class="wrap">
 <div class="kicker">Organización de clóset · MORE Organizer</div>
 <h1>Cuéntame de tu clóset</h1>
@@ -196,9 +200,9 @@ const btnAtras=document.getElementById('btnAtras'), btnSig=document.getElementBy
 function show(){
   steps.forEach(s=>s.classList.toggle('oculto',+s.dataset.step!==cur));
   barra.style.width=(cur/total*100)+'%';
-  pasoTxt.textContent='Paso '+cur+' de '+total;
+  pasoTxt.textContent=(window.LANG==='en'?'Step ':'Paso ')+cur+(window.LANG==='en'?' of ':' de ')+total;
   btnAtras.classList.toggle('oculto',cur===1);
-  btnSig.textContent=cur===total-1?'Ver mi resumen':'Siguiente';
+  btnSig.textContent=cur===total-1?(window.LANG==='en'?'See my summary':'Ver mi resumen'):(window.LANG==='en'?'Next':'Siguiente');
   navMain.classList.toggle('oculto',cur===total);
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -208,7 +212,7 @@ document.querySelectorAll('.opts[data-max]').forEach(g=>{
   const max=+g.dataset.max, boxes=[...g.querySelectorAll('input[type=checkbox]')];
   boxes.forEach(b=>b.addEventListener('change',()=>{
     const n=boxes.filter(x=>x.checked).length;
-    if(n>max){b.checked=false;alert('En esta pregunta escoge máximo '+max+' opciones.');}
+    if(n>max){b.checked=false;alert(window.LANG==='en'?('In this question choose up to '+max+' options.'):('En esta pregunta escoge máximo '+max+' opciones.'));}
   }));
 });
 let lastSentHash='';
@@ -219,16 +223,16 @@ function sendToMore(t){
   const status=document.getElementById('sendStatus');
   const fd=new FormData(document.getElementById('f'));
   const nombre=(fd.get('Nombre completo')||fd.get('Nombre')||'Clienta').toString();
-  if(status) status.textContent='Enviando tus respuestas a MORE…';
+  if(status) status.textContent=window.LANG==='en'?'Sending your answers to MORE…':'Enviando tus respuestas a MORE…';
   fetch('https://formsubmit.co/ajax/11330aab2d2d3d84fc18e4576711c910',{
     method:'POST',
     headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({name:nombre,_subject:'Formulario Consulta de Organización de Clóset — '+nombre,_template:'basic',_captcha:'false',message:t})
   }).then(r=>r.json()).then(()=>{
-    if(status) status.textContent='✓ Tus respuestas ya le llegaron a Letyi por correo. Solo faltan las fotos de tu clóset por WhatsApp.';
+    if(status) status.textContent=window.LANG==='en'?'✓ Your answers have reached Letyi by email. Only the photos of your closet on WhatsApp are missing.':'✓ Tus respuestas ya le llegaron a Letyi por correo. Solo faltan las fotos de tu clóset por WhatsApp.';
   }).catch(()=>{
     lastSentHash='';
-    if(status) status.textContent='No se pudo enviar automáticamente — usa el botón de correo o copia tu resumen y envíalo por WhatsApp.';
+    if(status) status.textContent=window.LANG==='en'?'It could not be sent automatically — use the email button or copy your summary and send it on WhatsApp.':'No se pudo enviar automáticamente — usa el botón de correo o copia tu resumen y envíalo por WhatsApp.';
   });
 }
 function buildResumen(){
@@ -242,7 +246,7 @@ function buildResumen(){
 }
 document.getElementById('btnEnviar').onclick=()=>{ lastSentHash=''; sendToMore(buildResumen()); };
 document.getElementById('btnCopiar').onclick=async e=>{
-  try{await navigator.clipboard.writeText(buildResumen()); e.target.textContent='¡Copiado!'; setTimeout(()=>e.target.textContent='Copiar resumen',2000);}catch(_){alert('Copia el texto del resumen manualmente.');}
+  try{await navigator.clipboard.writeText(buildResumen()); e.target.textContent=window.LANG==='en'?'Copied!':'¡Copiado!'; setTimeout(()=>e.target.textContent=window.LANG==='en'?'Copy summary':'Copiar resumen',2000);}catch(_){alert('Copia el texto del resumen manualmente.');}
 };
 document.getElementById('btnDescargar').onclick=()=>{
   const blob=new Blob([buildResumen()],{type:'text/plain'}); const a=document.createElement('a');
@@ -252,6 +256,40 @@ document.getElementById('btnCorreo').onclick=()=>{
   location.href='mailto:moreorganizer@gmail.com?subject='+encodeURIComponent('Mi formulario — Consulta de organización de clóset')+'&body='+encodeURIComponent(buildResumen());
 };
 show();
+</script>
+
+<script>
+const TEXT_EN_F = {"Organización de clóset · MORE Organizer": "Closet Organization · MORE Organizer", "Cuéntame de tu clóset": "Tell me about your closet", "¡Hola! Te escribe Letyi de MORE. Con tus respuestas preparo tu": "Hi! This is Letyi from MORE. With your answers I'll prepare your", "consulta por videollamada de 30 minutos": "30-minute video call consultation", ": conocer tu clóset, tu rutina y lo que quieres lograr, para darte tu plan y tu cotización. Te toma unos 4 minutos.": ": getting to know your closet, your routine and what you want to achieve, so I can give you your plan and your quote. It takes about 4 minutes.", "1 · Tus datos": "1 · Your information", "Nombre completo": "Full name", "Teléfono / WhatsApp": "Phone / WhatsApp", "Correo electrónico": "Email", "Ciudad donde está el clóset": "City where the closet is", "Código postal": "ZIP code", "2 · Tu clóset hoy": "2 · Your closet today", "¿Qué tipo de clóset es?": "What type of closet is it?", "Walk-in closet (se entra caminando)": "Walk-in closet (you walk into it)", "Clóset de pared (puertas corredizas o abatibles)": "Reach-in closet (sliding or hinged doors)", "Vestidor o cuarto de ropa": "Dressing room / clothing room", "Otro espacio": "Another space", "¿De qué tamaño es, aproximadamente?": "About how big is it?", "Pequeño": "Small", "Mediano": "Medium", "Grande": "Large", "No lo sé": "I don't know", "¿De quién es el clóset?": "Whose closet is it?", "Solo mío": "Just mine", "Compartido con mi pareja": "Shared with my partner", "Familiar / de mis hijos": "Family / my children's", "Infantil": "Children's", "¿Cómo está hoy tu clóset, del 1 al 5?": "How is your closet today, from 1 to 5?", "(1 = caos total · 5 = casi ordenado)": "(1 = total chaos · 5 = almost organized)", "1 — Caos total": "1 — Total chaos", "5 — Casi ordenado": "5 — Almost organized", "3 · Tu rutina y tu problema": "3 · Your routine and your challenge", "¿Qué es lo que más te pasa con tu clóset?": "What happens most with your closet?", "(máximo 3)": "(up to 3)", "No encuentro nada cuando lo busco": "I can't find anything when I look for it", "Está lleno y siento que no tengo qué ponerme": "It's full and I feel like I have nothing to wear", "Ya no cabe nada más": "Nothing else fits", "Lo ordeno y el desorden vuelve a la semana": "I organize it and the mess is back within a week", "Tengo piezas con etiqueta o que ya no uso": "I have pieces with tags on or that I no longer use", "Los zapatos y las carteras no tienen su lugar": "Shoes and handbags don't have their place", "Está todo mezclado: temporadas, tallas, ocasiones": "Everything is mixed: seasons, sizes, occasions", "¿Cuánto tiempo te toma vestirte en la mañana?": "How long does it take you to get dressed in the morning?", "Menos de 10 minutos": "Under 10 minutes", "De 10 a 20 minutos": "10 to 20 minutes", "Más de 20 minutos, es una lucha": "Over 20 minutes — it's a struggle", "¿Estás dispuesta a soltar las piezas que ya no funcionan para ti?": "Are you willing to let go of the pieces that no longer work for you?", "(eso es el decluttering: decidir con criterio y sin presión qué sale, para donar, consignar o descartar)": "(that's decluttering: deciding thoughtfully and without pressure what goes, to donate, consign or discard)", "Sí, estoy lista para soltar": "Yes, I'm ready to let go", "Sí, pero necesito guía para decidir": "Yes, but I need guidance to decide", "Por ahora solo quiero organizar, sin sacar piezas": "For now I just want to organize, without removing pieces", "4 · Lo que quieres lograr": "4 · What you want to achieve", "¿Cómo quieres que quede tu clóset?": "How do you want your closet to end up?", "Ver todo de un vistazo al abrirlo": "See everything at a glance when I open it", "Un sistema fácil de mantener en mi rutina": "A system that's easy to maintain in my routine", "Que todo tenga su lugar y quepa": "Everything has its place and fits", "Aprovechar los espacios altos y muertos": "Use the high and dead spaces", "Una zona pensada para zapatos y carteras": "An area designed for shoes and handbags", "Vestirme más fácil y verme mejor cada día": "Get dressed more easily and look better every day", "¿Ya tienes materiales de organización?": "Do you already have organizing materials?", "(perchas iguales, cajas, divisores, organizadores)": "(matching hangers, boxes, dividers, organizers)", "Sí, ya tengo varios": "Yes, I have several", "Tengo algunos": "I have some", "Casi nada, empezamos de cero": "Almost none — we're starting from scratch", "Si se necesitan materiales, ¿cuál es tu presupuesto aproximado?": "If materials are needed, what's your approximate budget?", "(los materiales tienen un costo adicional y no están incluidos en el servicio)": "(materials have an additional cost and are not included in the service)", "Solo quiero usar lo que ya tengo": "I only want to use what I already have", "Hasta $50": "Up to $50", "De $50 a $100": "$50 to $100", "De $100 a $200": "$100 to $200", "Más de $200": "Over $200", "No lo sé, quiero que me recomienden": "I don't know — I'd like recommendations", "¿Para cuándo te gustaría tener tu clóset organizado?": "When would you like your closet organized?", "Lo antes posible": "As soon as possible", "Este mes": "This month", "Sin prisa, estoy planificando": "No rush — I'm planning ahead", "5 · Fotos de tu clóset y algo más": "5 · Photos of your closet and anything else", "Para aprovechar al máximo tu consulta, necesito ver tu clóset antes de la videollamada:": "To make the most of your consultation, I need to see your closet before the video call:", "Envíame por WhatsApp, al terminar este formulario:": "Send me on WhatsApp, once you finish this form:", "2 o 3 fotos de tu clóset tal como está hoy": "2 or 3 photos of your closet just as it is today", ", con la puerta abierta y buena luz.": ", door open and with good light.", "Si puedes, una foto de las zonas que más te frustran.": "If you can, a photo of the areas that frustrate you the most.", "¿Algo más que quieras que sepa de tu clóset o de tu rutina?": "Anything else you'd like me to know about your closet or your routine?", "(opcional)": "(optional)", "¡Gracias por compartir esto conmigo!": "Thank you for sharing this with me!", "Con tus respuestas preparo tu consulta: en 30 minutos por videollamada vemos tu clóset, tu rutina y lo que quieres lograr, y te preparo tu plan y tu cotización — sin sorpresas y antes de comenzar. Recuerda: la consulta no tiene devolución. — Letyi de MORE": "With your answers I'll prepare your consultation: in 30 minutes on a video call we look at your closet, your routine and what you want to achieve, and I'll prepare your plan and your quote — no surprises, and before we begin. Please note: the consultation is non-refundable. — Letyi from MORE", "Tu resumen — al llegar aquí, tus respuestas se envían automáticamente a Letyi por correo:": "Your summary — when you get here, your answers are sent automatically to Letyi by email:", "✅ Enviar mis respuestas a MORE": "✅ Send my answers to MORE", "Copiar resumen": "Copy summary", "Descargar (.txt)": "Download (.txt)", "Enviar fotos por WhatsApp": "Send photos on WhatsApp", "📅 Agenda tu consulta": "📅 Book your consultation", "Enviar por correo": "Send by email", "Por WhatsApp me envías las fotos de tu clóset. Y con el botón de agenda escoges el día y la hora de tu videollamada de 30 minutos.": "On WhatsApp you'll send me the photos of your closet. And with the booking button you pick the day and time of your 30-minute video call.", "Atrás": "Back", "Siguiente": "Next"};
+const ES_TXT_F = new Map();
+(function(){
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode(n){
+    if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+    const tag = n.parentElement ? n.parentElement.tagName : '';
+    if(tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  const nodes = []; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => { const k = n.nodeValue.trim(); if(TEXT_EN_F[k]) ES_TXT_F.set(n, k); });
+})();
+const TITLE_ES_F = document.title;
+const TITLE_EN_F = 'Form — Closet Organization Consultation · MORE Organizer';
+function setFormLang(lang){
+  window.LANG = lang;
+  ES_TXT_F.forEach((esKey, node) => {
+    const cur = node.nodeValue; const lead = cur.match(/^\s*/)[0]; const trail = cur.match(/\s*$/)[0];
+    node.nodeValue = lead + (lang === 'en' ? TEXT_EN_F[esKey] : esKey) + trail;
+  });
+  document.documentElement.lang = lang === 'en' ? 'en' : 'es';
+  document.title = lang === 'en' ? TITLE_EN_F : TITLE_ES_F;
+  document.getElementById('btnES').classList.toggle('active', lang === 'es');
+  document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+  try{ localStorage.setItem('closet-form-lang', lang); }catch(e){}
+  if(typeof show === 'function') show();
+}
+document.getElementById('btnES').addEventListener('click', () => setFormLang('es'));
+document.getElementById('btnEN').addEventListener('click', () => setFormLang('en'));
+let savedF = 'es'; try{ savedF = localStorage.getItem('closet-form-lang') || 'es'; }catch(e){}
+setFormLang(savedF === 'en' ? 'en' : 'es');
 </script>
 </body>
 </html>
