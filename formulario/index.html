@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Formulario — Asesoría de imagen 1:1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#F3EFE6; --crema2:#EFE7D8; --blanco:#FFFEFB; --chocolate:#4A2C24; --choco2:#6B4438;
+  --greige:#DED5C6; --dorado:#C0A97D; --terracota:#A85B38; --terracota-dark:#8F4A2C;
+  --line:#E2D8C6; --muted:#7A6A5E; --input-bg:#FFFEFB;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--chocolate);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+a{color:var(--terracota)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--terracota);flex-shrink:0}
+
+/* HERO */
+.hero{padding:28px 20px 0;max-width:880px;margin:0 auto}
+.brand{font-size:11px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;color:var(--terracota);display:flex;align-items:center;gap:10px}
+.brand::after{content:"";height:1px;background:var(--dorado);flex:1;opacity:.7}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(34px,6vw,52px);line-height:1.02;margin:14px 0 10px;font-weight:600;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--terracota);font-weight:500}
+.hero p.lead{font-size:17px;line-height:1.6;color:#5C463B;max-width:640px;margin:0}
+.hero-card{margin-top:20px;background:var(--chocolate);color:#FDF8EE;border-radius:18px;padding:20px 20px 18px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:640px){.hero-card{grid-template-columns:1fr}}
+.hero-card h2{font-family:"Playfair Display",serif;font-weight:500;font-size:22px;line-height:1.25;margin:0 0 8px}
+.hero-card p{margin:0;font-size:14.5px;line-height:1.6;color:#EDE3D3}
+.hero-meta{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.meta-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+.meta-item strong{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--dorado)}
+.meta-item span{font-size:14px}
+.slogan{margin-top:14px;font-family:"Playfair Display",serif;font-style:italic;font-size:16px;color:var(--choco2)}
+
+/* LAYOUT */
+.wrap{max-width:880px;margin:0 auto;padding:18px 20px 40px}
+.progress-wrap{background:var(--blanco);border:1px solid var(--line);border-radius:999px;padding:6px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.progress-bar{height:8px;background:var(--greige);border-radius:999px;flex:1;overflow:hidden}
+.progress-fill{height:100%;background:var(--terracota);border-radius:999px;transition:width .35s ease;width:10%}
+.progress-text{font-size:13px;font-weight:600;white-space:nowrap;padding-right:8px}
+.steps-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.step-dot{border:1px solid var(--line);background:var(--blanco);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;min-height:38px;cursor:pointer}
+.step-dot.active{background:var(--chocolate);color:white;border-color:var(--chocolate)}
+.step-dot.done{background:#EDE4D3;border-color:var(--dorado)}
+
+.card{background:var(--blanco);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(74,44,36,.06)}
+@media(max-width:560px){.card{padding:18px 16px}}
+.step{display:none}
+.step.active{display:block;animation:fadeIn .28s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.step.active{animation:none} html{scroll-behavior:auto}}
+.step-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--terracota)}
+.step h2{font-family:"Playfair Display",serif;font-size:28px;line-height:1.15;margin:6px 0 6px;font-weight:600}
+.step-desc{color:var(--muted);font-size:15px;margin:0 0 20px;max-width:620px}
+
+.q{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid #F0E9DA}
+.q:last-child{border-bottom:none;margin-bottom:6px;padding-bottom:0}
+.q-title{font-weight:600;font-size:15.5px;line-height:1.4;margin:0 0 4px}
+.q-hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+.q-hint strong{color:var(--terracota)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.options{grid-template-columns:1fr}}
+.options.single-col{grid-template-columns:1fr}
+.option{display:flex;align-items:flex-start;gap:10px;background:#FBF8F1;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;min-height:52px;transition:.15s}
+.option:hover{border-color:var(--dorado)}
+.option:has(input:checked){background:#FDF0E6;border-color:var(--terracota);box-shadow:0 0 0 1px var(--terracota) inset}
+.option span{font-size:14.5px;line-height:1.4;padding-top:1px}
+.option input{margin-top:2px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.field input[type="text"],.field input[type="email"],.field input[type="tel"],.field input[type="number"],.field textarea,.field select{
+  width:100%;border:1.5px solid var(--line);background:var(--input-bg);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;color:var(--chocolate)
+}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--terracota);outline-offset:1px;border-color:transparent}
+.helper{font-size:13px;color:var(--muted);margin-top:6px}
+.alert-max{display:none;background:#FFF3E8;border:1px solid #E8B48E;color:#7A3E22;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+.alert-max.show{display:block}
+
+.photo-box{border:1.5px dashed var(--dorado);background:#FBF6EC;border-radius:14px;padding:18px}
+.photo-box h3{margin:0 0 6px;font-size:15px}
+.photo-box p{margin:0 0 12px;font-size:14px;color:#5C463B;line-height:1.6}
+.file-row{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.file-row label{font-weight:600;font-size:14px}
+.file-name{font-size:13px;color:var(--muted)}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.actions-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.btn{border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;border:1.5px solid transparent;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn-primary{background:var(--terracota);color:white}
+.btn-primary:hover{background:var(--terracota-dark)}
+.btn-secondary{background:white;border-color:var(--line);color:var(--chocolate)}
+.btn-dark{background:var(--chocolate);color:white}
+.btn-ghost{background:transparent;color:var(--muted);border-color:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.summary-box{background:#FBF8F1;border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:14px;line-height:1.65;max-height:520px;overflow:auto}
+.final-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:560px){.final-actions{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--chocolate);color:white;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;bottom:28px}
+.footer-note{max-width:880px;margin:0 auto;padding:0 20px 36px;text-align:center}
+.footer-note p{font-family:"Playfair Display",serif;font-style:italic;font-size:17px;color:var(--choco2);margin:0}
+.footer-note small{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+.required{color:var(--terracota)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">MORE Organizer · Asesoría de imagen 1:1</div>
+  <h1>Hola, Yeny —<br><em>empecemos por conocerte.</em></h1>
+  <p class="lead">¡Hola! Te escribe Letyi de MORE 😊 Gracias por dar este paso. Este es el formulario oficial de la asesoría 1:1, ya terminado y verificado. Con tus respuestas preparo tu sesión a tu medida.</p>
+
+  <div class="hero-card">
+    <div>
+      <h2>Para que salgas viéndote y sintiéndote elegante, hermosa y con autoridad — sin juzgarte.</h2>
+      <p>Para todo tipo de cuerpo, de rostro y de colores hay opciones. Solo hay que encontrar las tuyas. En cada pregunta de opciones escoge <strong style="color:#fff">máximo 3</strong>, las que más te representen.</p>
+      <p style="margin-top:10px;font-style:italic">Usa lo que tienes para resaltar lo que eres.</p>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-item"><strong>Duración</strong><span>Unos 5 minutos</span></div>
+      <div class="meta-item"><strong>Formato</strong><span>2 sesiones de 45 min · $150 total</span></div>
+      <div class="meta-item"><strong>Orden sesión 1</strong><span>Entrevista → Silueta → Color</span></div>
+    </div>
+  </div>
+  <p class="slogan">No hay cuerpo perfecto — hay siluetas diferentes, y aprendemos a resaltar lo mejor de cada una.</p>
+</header>
+
+<main class="wrap">
+  <div class="progress-wrap" aria-label="Progreso del formulario">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">Paso 1 de 10</div>
+  </div>
+
+  <nav class="steps-nav" id="stepsNav" aria-label="Secciones"></nav>
+
+  <form id="mainForm" novalidate>
+  <div class="card">
+
+    <!-- PASO 1 -->
+    <section class="step active" data-step="1" data-title="Tus datos">
+      <div class="step-kicker">Sección 1 · Tus datos</div>
+      <h2>¿Quién eres y cómo te contacto?</h2>
+      <p class="step-desc">Estos datos son para preparar tu asesoría y coordinar tus sesiones.</p>
+      <div class="grid2">
+        <div class="field"><label for="nombre">Nombre completo <span class="required">*</span></label><input id="nombre" name="Nombre completo" type="text" autocomplete="name" placeholder="Ej. Yenisbel Olazabal" value="Yenisbel Olazabal"></div>
+        <div class="field"><label for="edad">Edad</label><input id="edad" name="Edad" type="text" inputmode="numeric" placeholder="Ej. 38"></div>
+        <div class="field"><label for="ciudad">Ciudad donde vives</label><input id="ciudad" name="Ciudad" type="text" placeholder="Ej. Jacksonville, FL"></div>
+        <div class="field"><label for="ocupacion">Ocupación / rol actual</label><input id="ocupacion" name="Ocupación / rol actual" type="text" placeholder="Tu trabajo o rol principal"></div>
+        <div class="field"><label for="telefono">Teléfono / WhatsApp</label><input id="telefono" name="Teléfono / WhatsApp" type="tel" autocomplete="tel" placeholder="(000) 000-0000"></div>
+        <div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="Correo electrónico" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
+      </div>
+      <div class="q" style="margin-top:20px">
+        <p class="q-title">¿Prefieres tu asesoría presencial o virtual?</p>
+        <p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Modalidad" value="Presencial"><span>Presencial</span></label>
+          <label class="option"><input type="radio" name="Modalidad" value="Virtual"><span>Virtual</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 2 -->
+    <section class="step" data-step="2" data-title="Tu momento">
+      <div class="step-kicker">Sección 2 · Tu momento</div>
+      <h2>¿En dónde estás hoy?</h2>
+      <p class="step-desc">Tu momento de vida marca lo que tu imagen necesita comunicar ahora.</p>
+
+      <div class="q" data-max="3">
+        <p class="q-title">¿En qué momento de tu vida estás hoy?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Momento de vida" value="Cambio de trabajo o de forma de trabajar"><span>Cambio de trabajo o de forma de trabajar</span></label>
+          <label class="option"><input type="checkbox" name="Momento de vida" value="Crecimiento de mi negocio / nuevo rol con más visibilidad"><span>Crecimiento de mi negocio / nuevo rol con más visibilidad</span></label>
+          <label class="option"><input type="checkbox" name="Momento de vida" value="Regreso a lo laboral después de maternidad"><span>Regreso a lo laboral después de maternidad</span></label>
+          <label class="option"><input type="checkbox" name="Momento de vida" value="Cambio de estatus personal"><span>Cambio de estatus personal</span></label>
+          <label class="option"><input type="checkbox" name="Momento de vida" value="Emprendiendo un negocio nuevo"><span>Emprendiendo un negocio nuevo</span></label>
+          <label class="option"><input type="checkbox" name="Momento de vida" value="Quiero elevar mi imagen sin un cambio específico"><span>Quiero elevar mi imagen sin un cambio específico</span></label>
+        </div><div class="alert-max">Ya escogiste 3. Si quieres cambiar, desmarca una primero.</div>
+      </div>
+
+      <div class="q" data-max="3">
+        <p class="q-title">¿En cuáles roles te mueves hoy?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Roles" value="Mamá"><span>Mamá</span></label>
+          <label class="option"><input type="checkbox" name="Roles" value="Empresaria / dueña de negocio"><span>Empresaria / dueña de negocio</span></label>
+          <label class="option"><input type="checkbox" name="Roles" value="Profesional empleada"><span>Profesional empleada</span></label>
+          <label class="option"><input type="checkbox" name="Roles" value="Ejecutiva / líder de equipo"><span>Ejecutiva / líder de equipo</span></label>
+          <label class="option"><input type="checkbox" name="Roles" value="Emprendedora que está empezando"><span>Emprendedora que está empezando</span></label>
+          <label class="option"><input type="checkbox" name="Roles" value="Trabajo desde casa"><span>Trabajo desde casa</span></label>
+          <label class="option"><input type="checkbox" name="Roles" value="Creadora de contenido / figura pública de mi marca"><span>Creadora de contenido / figura pública de mi marca</span></label>
+        </div><div class="alert-max">Ya escogiste 3. Si quieres cambiar, desmarca una primero.</div>
+      </div>
+
+      <div class="q" data-max="3">
+        <p class="q-title">¿Qué te motivó a buscar esta asesoría justo ahora?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Motivación" value="Quiero verme a la altura de mi negocio o mi puesto"><span>Quiero verme a la altura de mi negocio o mi puesto</span></label>
+          <label class="option"><input type="checkbox" name="Motivación" value="Tengo reuniones, eventos o contenido donde quiero proyectar mejor"><span>Tengo reuniones, eventos o contenido donde quiero proyectar mejor</span></label>
+          <label class="option"><input type="checkbox" name="Motivación" value="Mi clóset ya no representa quién soy hoy"><span>Mi clóset ya no representa quién soy hoy</span></label>
+          <label class="option"><input type="checkbox" name="Motivación" value="Quiero sentirme segura con lo que visto"><span>Quiero sentirme segura con lo que visto</span></label>
+          <label class="option"><input type="checkbox" name="Motivación" value="Quiero ahorrar tiempo al vestirme"><span>Quiero ahorrar tiempo al vestirme</span></label>
+          <label class="option"><input type="checkbox" name="Motivación" value="Quiero aprender a comprar mejor, sin gastar de más"><span>Quiero aprender a comprar mejor, sin gastar de más</span></label>
+        </div><div class="alert-max">Ya escogiste 3. Si quieres cambiar, desmarca una primero.</div>
+      </div>
+
+      <div class="q">
+        <p class="q-title">¿Cuánto tiempo tardas en decidir qué ponerte en un día de trabajo?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Tiempo para vestirse" value="Menos de 5 minutos, ya sé qué usar"><span>Menos de 5 minutos, ya sé qué usar</span></label>
+          <label class="option"><input type="radio" name="Tiempo para vestirse" value="Entre 5 y 15 minutos"><span>Entre 5 y 15 minutos</span></label>
+          <label class="option"><input type="radio" name="Tiempo para vestirse" value="Más de 15 minutos"><span>Más de 15 minutos</span></label>
+          <label class="option"><input type="radio" name="Tiempo para vestirse" value="Me cambio dos veces o más antes de salir"><span>Me cambio dos veces o más antes de salir</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="q-title">¿Con qué frecuencia sientes que «no tienes qué ponerte»?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Frecuencia no tengo qué ponerme" value="Casi nunca"><span>Casi nunca</span></label>
+          <label class="option"><input type="radio" name="Frecuencia no tengo qué ponerme" value="1 o 2 veces por semana"><span>1 o 2 veces por semana</span></label>
+          <label class="option"><input type="radio" name="Frecuencia no tengo qué ponerme" value="3 o más veces por semana"><span>3 o más veces por semana</span></label>
+          <label class="option"><input type="radio" name="Frecuencia no tengo qué ponerme" value="Casi todos los días"><span>Casi todos los días</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 3 -->
+    <section class="step" data-step="3" data-title="Lo que quieres proyectar">
+      <div class="step-kicker">Sección 3 · La imagen que quieres proyectar</div>
+      <h2>¿Cómo quieres verte — y que te vean?</h2>
+      <p class="step-desc">Esto define tu objetivo de estilo: los 3 pilares que guiarán todas tus recomendaciones.</p>
+      <div class="q" data-max="3">
+        <p class="q-title">¿Cómo quieres verte y sentirte con tu imagen?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Cómo quiero verme" value="Elegante"><span>Elegante</span></label>
+          <label class="option"><input type="checkbox" name="Cómo quiero verme" value="Hermosa y femenina"><span>Hermosa y femenina</span></label>
+          <label class="option"><input type="checkbox" name="Cómo quiero verme" value="Con autoridad"><span>Con autoridad</span></label>
+          <label class="option"><input type="checkbox" name="Cómo quiero verme" value="Segura de mí misma"><span>Segura de mí misma</span></label>
+          <label class="option"><input type="checkbox" name="Cómo quiero verme" value="Profesional y confiable"><span>Profesional y confiable</span></label>
+          <label class="option"><input type="checkbox" name="Cómo quiero verme" value="Moderna y actualizada"><span>Moderna y actualizada</span></label>
+          <label class="option"><input type="checkbox" name="Cómo quiero verme" value="Sofisticada"><span>Sofisticada</span></label>
+          <label class="option"><input type="checkbox" name="Cómo quiero verme" value="Cercana y accesible"><span>Cercana y accesible</span></label>
+        </div><div class="alert-max">Ya escogiste 3. Si quieres cambiar, desmarca una primero.</div>
+      </div>
+      <div class="q" data-max="3">
+        <p class="q-title">¿Qué quieres que las personas perciban de ti cuando te ven llegar?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Percepción deseada" value="Autoridad: sabe lo que hace"><span>Autoridad: sabe lo que hace</span></label>
+          <label class="option"><input type="checkbox" name="Percepción deseada" value="Confianza y seguridad"><span>Confianza y seguridad</span></label>
+          <label class="option"><input type="checkbox" name="Percepción deseada" value="Profesionalismo"><span>Profesionalismo</span></label>
+          <label class="option"><input type="checkbox" name="Percepción deseada" value="Éxito"><span>Éxito</span></label>
+          <label class="option"><input type="checkbox" name="Percepción deseada" value="Elegancia y buen gusto"><span>Elegancia y buen gusto</span></label>
+          <label class="option"><input type="checkbox" name="Percepción deseada" value="Cercanía: es accesible y cálida"><span>Cercanía: es accesible y cálida</span></label>
+          <label class="option"><input type="checkbox" name="Percepción deseada" value="Liderazgo"><span>Liderazgo</span></label>
+          <label class="option"><input type="checkbox" name="Percepción deseada" value="Una mujer actualizada, en su mejor versión"><span>Una mujer actualizada, en su mejor versión</span></label>
+        </div><div class="alert-max">Ya escogiste 3. Si quieres cambiar, desmarca una primero.</div>
+      </div>
+    </section>
+
+    <!-- PASO 4 -->
+    <section class="step" data-step="4" data-title="Tu estilo hoy">
+      <div class="step-kicker">Sección 4 · Tu estilo y tu vida hoy</div>
+      <h2>Tu estilo actual, sin filtros</h2>
+      <p class="step-desc">No hay respuestas correctas. Marca lo que de verdad describe tu día a día.</p>
+
+      <div class="q" data-max="3"><p class="q-title">¿Cómo describes tu estilo actual?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Estilo actual" value="Clásico"><span>Clásico</span></label>
+          <label class="option"><input type="checkbox" name="Estilo actual" value="Casual"><span>Casual</span></label>
+          <label class="option"><input type="checkbox" name="Estilo actual" value="Minimalista (pocas piezas, simples)"><span>Minimalista (pocas piezas, simples)</span></label>
+          <label class="option"><input type="checkbox" name="Estilo actual" value="Romántico / femenino"><span>Romántico / femenino</span></label>
+          <label class="option"><input type="checkbox" name="Estilo actual" value="Moderno / a la moda"><span>Moderno / a la moda</span></label>
+          <label class="option"><input type="checkbox" name="Estilo actual" value="Deportivo / práctico"><span>Deportivo / práctico</span></label>
+          <label class="option"><input type="checkbox" name="Estilo actual" value="Llamativo (me gusta destacar)"><span>Llamativo (me gusta destacar)</span></label>
+          <label class="option"><input type="checkbox" name="Estilo actual" value="No tengo un estilo definido"><span>No tengo un estilo definido</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+
+      <div class="q" data-max="3"><p class="q-title">¿Cuáles son tus ocasiones más frecuentes?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Ocasiones frecuentes" value="Oficina / trabajo presencial"><span>Oficina / trabajo presencial</span></label>
+          <label class="option"><input type="checkbox" name="Ocasiones frecuentes" value="Reuniones con clientes"><span>Reuniones con clientes</span></label>
+          <label class="option"><input type="checkbox" name="Ocasiones frecuentes" value="Eventos de networking"><span>Eventos de networking</span></label>
+          <label class="option"><input type="checkbox" name="Ocasiones frecuentes" value="Grabación de contenido / redes sociales"><span>Grabación de contenido / redes sociales</span></label>
+          <label class="option"><input type="checkbox" name="Ocasiones frecuentes" value="Trabajo desde casa"><span>Trabajo desde casa</span></label>
+          <label class="option"><input type="checkbox" name="Ocasiones frecuentes" value="Eventos sociales o familiares"><span>Eventos sociales o familiares</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+
+      <div class="q" data-max="3"><p class="q-title">Al vestirte, ¿qué es lo más importante para ti?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Prioridad al vestir" value="Comodidad ante todo"><span>Comodidad ante todo</span></label>
+          <label class="option"><input type="checkbox" name="Prioridad al vestir" value="Verme profesional"><span>Verme profesional</span></label>
+          <label class="option"><input type="checkbox" name="Prioridad al vestir" value="Sentirme segura y atractiva"><span>Sentirme segura y atractiva</span></label>
+          <label class="option"><input type="checkbox" name="Prioridad al vestir" value="No gastar mucho tiempo ni dinero"><span>No gastar mucho tiempo ni dinero</span></label>
+          <label class="option"><input type="checkbox" name="Prioridad al vestir" value="Que todo combine entre sí"><span>Que todo combine entre sí</span></label>
+          <label class="option"><input type="checkbox" name="Prioridad al vestir" value="Versatilidad: que una pieza sirva para varios looks"><span>Versatilidad: que una pieza sirva para varios looks</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+
+      <div class="q"><p class="q-title">¿Usas tacones?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Tacones" value="Sí, siempre"><span>Sí, siempre</span></label>
+          <label class="option"><input type="radio" name="Tacones" value="A veces"><span>A veces</span></label>
+          <label class="option"><input type="radio" name="Tacones" value="Prefiero zapatos bajos"><span>Prefiero zapatos bajos</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-max="3"><p class="q-title">¿Con qué tipo de ropa te sientes más cómoda?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Ropa cómoda" value="Vestidos"><span>Vestidos</span></label>
+          <label class="option"><input type="checkbox" name="Ropa cómoda" value="Pantalones de vestir"><span>Pantalones de vestir</span></label>
+          <label class="option"><input type="checkbox" name="Ropa cómoda" value="Jeans"><span>Jeans</span></label>
+          <label class="option"><input type="checkbox" name="Ropa cómoda" value="Faldas"><span>Faldas</span></label>
+          <label class="option"><input type="checkbox" name="Ropa cómoda" value="Conjuntos / sets"><span>Conjuntos / sets</span></label>
+          <label class="option"><input type="checkbox" name="Ropa cómoda" value="Blazers y piezas estructuradas"><span>Blazers y piezas estructuradas</span></label>
+          <label class="option"><input type="checkbox" name="Ropa cómoda" value="Piezas sueltas y holgadas"><span>Piezas sueltas y holgadas</span></label>
+          <label class="option"><input type="checkbox" name="Ropa cómoda" value="Piezas que marcan la silueta"><span>Piezas que marcan la silueta</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+
+      <div class="q"><p class="q-title">¿Cómo prefieres llevar tu cuerpo al vestir?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Cobertura preferida" value="Cubierta: escotes cerrados, mangas, piezas que no marquen"><span>Cubierta: escotes cerrados, mangas, piezas que no marquen</span></label>
+          <label class="option"><input type="radio" name="Cobertura preferida" value="Intermedia: un detalle a la vez (un escote discreto, hombros, o la silueta marcada)"><span>Intermedia: un detalle a la vez (un escote discreto, hombros, o la silueta marcada)</span></label>
+          <label class="option"><input type="radio" name="Cobertura preferida" value="Me siento cómoda resaltando mi silueta"><span>Me siento cómoda resaltando mi silueta</span></label>
+        </div>
+      </div>
+
+      <div class="q"><p class="q-title">¿Te sientes cómoda usando escotes para resaltar tu silueta?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Escotes" value="Sí, me encantan y los uso"><span>Sí, me encantan y los uso</span></label>
+          <label class="option"><input type="radio" name="Escotes" value="Solo escotes discretos y elegantes"><span>Solo escotes discretos y elegantes</span></label>
+          <label class="option"><input type="radio" name="Escotes" value="Prefiero escotes cerrados, no es mi estilo"><span>Prefiero escotes cerrados, no es mi estilo</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-max="3"><p class="q-title">¿Hay zonas de tu cuerpo que prefieres cubrir o no destacar?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Zonas a cubrir" value="Brazos"><span>Brazos</span></label>
+          <label class="option"><input type="checkbox" name="Zonas a cubrir" value="Abdomen"><span>Abdomen</span></label>
+          <label class="option"><input type="checkbox" name="Zonas a cubrir" value="Cadera"><span>Cadera</span></label>
+          <label class="option"><input type="checkbox" name="Zonas a cubrir" value="Piernas"><span>Piernas</span></label>
+          <label class="option"><input type="checkbox" name="Zonas a cubrir" value="Espalda"><span>Espalda</span></label>
+          <label class="option"><input type="checkbox" name="Zonas a cubrir" value="Ninguna, me siento bien con todo"><span>Ninguna, me siento bien con todo</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+    </section>
+
+    <!-- PASO 5 -->
+    <section class="step" data-step="5" data-title="Tu clóset">
+      <div class="step-kicker">Sección 5 · Tu clóset hoy</div>
+      <h2>Lo que ya tienes — y lo que no usas</h2>
+      <p class="step-desc">Tu wardrobe 3-3-3 parte de aquí: comparas con lo que ya tienes y compras solo lo que falta, con intención.</p>
+      <div class="q"><p class="q-title">¿Cómo sientes tu clóset hoy?</p><p class="q-hint">Escoge <strong>1</strong>, la que más se acerca</p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Estado del clóset" value="Lleno de piezas que ya no me representan"><span>Lleno de piezas que ya no me representan</span></label>
+          <label class="option"><input type="radio" name="Estado del clóset" value="Tengo básicos, pero no sé combinarlos"><span>Tengo básicos, pero no sé combinarlos</span></label>
+          <label class="option"><input type="radio" name="Estado del clóset" value="Compro y compro, y siento que no tengo qué ponerme"><span>Compro y compro, y siento que no tengo qué ponerme</span></label>
+          <label class="option"><input type="radio" name="Estado del clóset" value="Uso siempre lo mismo, como un 25 % de lo que tengo"><span>Uso siempre lo mismo, como un 25 % de lo que tengo</span></label>
+          <label class="option"><input type="radio" name="Estado del clóset" value="Está bastante bien, quiero elevarlo"><span>Está bastante bien, quiero elevarlo</span></label>
+        </div>
+      </div>
+      <div class="q" data-max="3"><p class="q-title">¿Qué prendas son las que más repites?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Prendas que más repite" value="Pantalones"><span>Pantalones</span></label>
+          <label class="option"><input type="checkbox" name="Prendas que más repite" value="Jeans"><span>Jeans</span></label>
+          <label class="option"><input type="checkbox" name="Prendas que más repite" value="Blusas / camisas"><span>Blusas / camisas</span></label>
+          <label class="option"><input type="checkbox" name="Prendas que más repite" value="Vestidos"><span>Vestidos</span></label>
+          <label class="option"><input type="checkbox" name="Prendas que más repite" value="Faldas"><span>Faldas</span></label>
+          <label class="option"><input type="checkbox" name="Prendas que más repite" value="Blazers / chaquetas"><span>Blazers / chaquetas</span></label>
+          <label class="option"><input type="checkbox" name="Prendas que más repite" value="Conjuntos / sets"><span>Conjuntos / sets</span></label>
+          <label class="option"><input type="checkbox" name="Prendas que más repite" value="Ropa deportiva o muy casual"><span>Ropa deportiva o muy casual</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+      <div class="q" data-max="3"><p class="q-title">¿Qué tienes guardado sin usar hace tiempo?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Guardado sin usar" value="Vestidos de ocasión"><span>Vestidos de ocasión</span></label>
+          <label class="option"><input type="checkbox" name="Guardado sin usar" value="Blazers o piezas formales"><span>Blazers o piezas formales</span></label>
+          <label class="option"><input type="checkbox" name="Guardado sin usar" value="Faldas"><span>Faldas</span></label>
+          <label class="option"><input type="checkbox" name="Guardado sin usar" value="Tacones"><span>Tacones</span></label>
+          <label class="option"><input type="checkbox" name="Guardado sin usar" value="Piezas de colores o estampados"><span>Piezas de colores o estampados</span></label>
+          <label class="option"><input type="checkbox" name="Guardado sin usar" value="Piezas que me quedan grandes o pequeñas"><span>Piezas que me quedan grandes o pequeñas</span></label>
+          <label class="option"><input type="checkbox" name="Guardado sin usar" value="Piezas con etiqueta, sin estrenar"><span>Piezas con etiqueta, sin estrenar</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+      <div class="q"><p class="q-title">Tus tallas normales</p>
+        <div class="grid3">
+          <div class="field"><label for="tallaBlusa">Camisa / blusa</label><input id="tallaBlusa" name="Talla blusa" type="text" placeholder="Ej. M"></div>
+          <div class="field"><label for="tallaPantalon">Pantalón</label><input id="tallaPantalon" name="Talla pantalón" type="text" placeholder="Ej. 8"></div>
+          <div class="field"><label for="tallaVestido">Vestido</label><input id="tallaVestido" name="Talla vestido" type="text" placeholder="Ej. M"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 6 -->
+    <section class="step" data-step="6" data-title="Tus colores">
+      <div class="step-kicker">Sección 6 · Tus colores</div>
+      <h2>Los colores que amas — y los que evitas</h2>
+      <p class="step-desc">Tu diagnóstico de color parte de los neutros y se construye según tu piel y tu cabello. Esto me dice por dónde empezar.</p>
+      <div class="q" data-max="3"><p class="q-title">¿Qué colores amas y sientes que te quedan bien?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Colores que ama" value="Negro"><span>Negro</span></label>
+          <label class="option"><input type="checkbox" name="Colores que ama" value="Blanco"><span>Blanco</span></label>
+          <label class="option"><input type="checkbox" name="Colores que ama" value="Beige / crema"><span>Beige / crema</span></label>
+          <label class="option"><input type="checkbox" name="Colores que ama" value="Azul marino"><span>Azul marino</span></label>
+          <label class="option"><input type="checkbox" name="Colores que ama" value="Gris"><span>Gris</span></label>
+          <label class="option"><input type="checkbox" name="Colores que ama" value="Tonos tierra (café, terracota, camel)"><span>Tonos tierra (café, terracota, camel)</span></label>
+          <label class="option"><input type="checkbox" name="Colores que ama" value="Pasteles (rosado, celeste, lavanda)"><span>Pasteles (rosado, celeste, lavanda)</span></label>
+          <label class="option"><input type="checkbox" name="Colores que ama" value="Colores vivos (rojo, fucsia, verde, azul rey)"><span>Colores vivos (rojo, fucsia, verde, azul rey)</span></label>
+          <label class="option"><input type="checkbox" name="Colores que ama" value="Estampados"><span>Estampados</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+      <div class="q" data-max="3"><p class="q-title">¿Qué colores evitas o sientes que no son para ti?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Colores que evita" value="Negro"><span>Negro</span></label>
+          <label class="option"><input type="checkbox" name="Colores que evita" value="Blanco"><span>Blanco</span></label>
+          <label class="option"><input type="checkbox" name="Colores que evita" value="Beige / crema"><span>Beige / crema</span></label>
+          <label class="option"><input type="checkbox" name="Colores que evita" value="Azul marino"><span>Azul marino</span></label>
+          <label class="option"><input type="checkbox" name="Colores que evita" value="Gris"><span>Gris</span></label>
+          <label class="option"><input type="checkbox" name="Colores que evita" value="Tonos tierra (café, terracota, camel)"><span>Tonos tierra (café, terracota, camel)</span></label>
+          <label class="option"><input type="checkbox" name="Colores que evita" value="Pasteles (rosado, celeste, lavanda)"><span>Pasteles (rosado, celeste, lavanda)</span></label>
+          <label class="option"><input type="checkbox" name="Colores que evita" value="Colores vivos (rojo, fucsia, verde, azul rey)"><span>Colores vivos (rojo, fucsia, verde, azul rey)</span></label>
+          <label class="option"><input type="checkbox" name="Colores que evita" value="Estampados"><span>Estampados</span></label>
+          <label class="option"><input type="checkbox" name="Colores que evita" value="No evito ninguno, no sé cuáles me quedan bien"><span>No evito ninguno, no sé cuáles me quedan bien</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+      <div class="q"><p class="q-title">¿Qué tanto usas colores neutros (blanco, negro, beige, gris, azul marino)?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Uso de neutros" value="Casi siempre, son mi base"><span>Casi siempre, son mi base</span></label>
+          <label class="option"><input type="radio" name="Uso de neutros" value="A veces"><span>A veces</span></label>
+          <label class="option"><input type="radio" name="Uso de neutros" value="Casi nunca"><span>Casi nunca</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 7 -->
+    <section class="step" data-step="7" data-title="Tu diagnóstico">
+      <div class="step-kicker">Sección 7 · Para tu diagnóstico — Sesión 1</div>
+      <h2>Tu estación de color y tus medidas</h2>
+      <p class="step-desc">Con estas respuestas determino tu <strong>estación de colorimetría</strong> — Primavera, Verano, Otoño o Invierno — y tu subestación. La estación sale de cuatro claves: tu <strong>subtono</strong> (cálido o frío), la <strong>profundidad</strong> de tu piel, tu <strong>contraste</strong> natural y tu <strong>intensidad</strong>. Por eso, en toda esta sección responde pensando en tus rasgos <strong>naturales</strong>: sin tinte, sin maquillaje y a luz natural. Las medidas son para tu diagnóstico de silueta; si no las tienes a la mano, las tomamos juntas en tu primera sesión.</p>
+
+      <p class="q-title" style="margin-bottom:10px">Tus medidas <span style="font-weight:400;color:var(--muted);font-size:13.5px">— para tu silueta</span></p>
+      <div class="grid2">
+        <div class="field"><label for="busto">Medida de busto (pulgadas)</label><input id="busto" name="Medida de busto" type="text" inputmode="decimal" placeholder="Ej. 36"></div>
+        <div class="field"><label for="cintura">Medida de cintura (pulgadas)</label><input id="cintura" name="Medida de cintura" type="text" inputmode="decimal" placeholder="Ej. 29"></div>
+        <div class="field"><label for="cadera">Medida de cadera (pulgadas)</label><input id="cadera" name="Medida de cadera" type="text" inputmode="decimal" placeholder="Ej. 40"></div>
+        <div class="field"><label for="estatura">Estatura</label><input id="estatura" name="Estatura" type="text" placeholder="Ej. 5'4&quot;"></div>
+      </div>
+
+      <p class="q-title" style="margin:24px 0 4px">Tu piel — subtono y profundidad</p>
+      <p class="q-hint" style="margin-bottom:14px">El subtono no cambia con el bronceado: es el fondo de tu piel, y es lo que separa las estaciones cálidas (Primavera y Otoño) de las frías (Verano e Invierno).</p>
+
+      <div class="q" style="margin-top:6px"><p class="q-title">¿Qué tan clara u oscura es tu piel sin broncear?</p><p class="q-hint">Escoge <strong>1</strong> — es la profundidad de tu estación</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Profundidad de piel" value="Muy clara"><span>Muy clara</span></label>
+          <label class="option"><input type="radio" name="Profundidad de piel" value="Clara"><span>Clara</span></label>
+          <label class="option"><input type="radio" name="Profundidad de piel" value="Media clara"><span>Media clara</span></label>
+          <label class="option"><input type="radio" name="Profundidad de piel" value="Media"><span>Media</span></label>
+          <label class="option"><input type="radio" name="Profundidad de piel" value="Morena"><span>Morena</span></label>
+          <label class="option"><input type="radio" name="Profundidad de piel" value="Oscura profunda"><span>Oscura profunda</span></label>
+        </div>
+      </div>
+      <div class="q"><p class="q-title">Sin maquillaje, ¿hacia dónde tira el fondo de tu piel?</p><p class="q-hint">Escoge <strong>1</strong> — tu subtono a simple vista</p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Subtono de piel" value="Cálido: se ve dorada, amarillenta o tono melocotón"><span>Cálido: se ve dorada, amarillenta o tono melocotón</span></label>
+          <label class="option"><input type="radio" name="Subtono de piel" value="Frío: se ve rosada o con un fondo azulado"><span>Frío: se ve rosada o con un fondo azulado</span></label>
+          <label class="option"><input type="radio" name="Subtono de piel" value="Neutro u oliva: ni dorada ni rosada, un poco verdosa"><span>Neutro u oliva: ni dorada ni rosada, un poco verdosa</span></label>
+          <label class="option"><input type="radio" name="Subtono de piel" value="No lo sé distinguir"><span>No lo sé distinguir</span></label>
+        </div>
+      </div>
+      <div class="q"><p class="q-title">Test de las venas: a luz natural, ¿de qué color se ven las venas de tu muñeca?</p><p class="q-hint">Escoge <strong>1</strong> — verdes = cálida · azules o moradas = fría</p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Color de venas (test de subtono)" value="Verdes u oliva"><span>Verdes u oliva</span></label>
+          <label class="option"><input type="radio" name="Color de venas (test de subtono)" value="Azules o moradas"><span>Azules o moradas</span></label>
+          <label class="option"><input type="radio" name="Color de venas (test de subtono)" value="Se ven los dos colores / no se distingue"><span>Se ven los dos colores / no se distingue</span></label>
+          <label class="option"><input type="radio" name="Color de venas (test de subtono)" value="Casi no se me ven las venas"><span>Casi no se me ven las venas</span></label>
+        </div>
+      </div>
+      <div class="q"><p class="q-title">Test del blanco: ¿qué blanco te ilumina más la cara?</p><p class="q-hint">Escoge <strong>1</strong> — blanco puro = fría · marfil o crema = cálida</p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Blanco favorable (test de subtono)" value="El blanco puro, brillante"><span>El blanco puro, brillante</span></label>
+          <label class="option"><input type="radio" name="Blanco favorable (test de subtono)" value="El marfil, crema o blanco hueso"><span>El marfil, crema o blanco hueso</span></label>
+          <label class="option"><input type="radio" name="Blanco favorable (test de subtono)" value="Los dos me quedan parecido"><span>Los dos me quedan parecido</span></label>
+          <label class="option"><input type="radio" name="Blanco favorable (test de subtono)" value="Nunca lo he comparado"><span>Nunca lo he comparado</span></label>
+        </div>
+      </div>
+      <div class="q"><p class="q-title">¿Cómo reacciona tu piel al sol, sin protector?</p><p class="q-hint">Escoge <strong>1</strong> — confirma tu profundidad y tu subtono</p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Reacción al sol" value="Me quemo fácil y casi no me bronceo"><span>Me quemo fácil y casi no me bronceo</span></label>
+          <label class="option"><input type="radio" name="Reacción al sol" value="Primero me quemo un poco y luego tomo algo de color"><span>Primero me quemo un poco y luego tomo algo de color</span></label>
+          <label class="option"><input type="radio" name="Reacción al sol" value="Me bronceo fácil, con un tono dorado, y casi no me quemo"><span>Me bronceo fácil, con un tono dorado, y casi no me quemo</span></label>
+          <label class="option"><input type="radio" name="Reacción al sol" value="Me bronceo muy fácil y profundo, nunca me quemo"><span>Me bronceo muy fácil y profundo, nunca me quemo</span></label>
+        </div>
+      </div>
+      <p class="q-title" style="margin:24px 0 4px">Tu cabello y tus ojos naturales</p>
+      <p class="q-hint" style="margin-bottom:14px">Piensa en tu color de raíz, el de antes de cualquier tinte: ese es el que cuenta para tu estación.</p>
+      <div class="q"><p class="q-title">¿Cuál es el color natural de tu cabello?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Color natural de cabello" value="Rubio muy claro o platino"><span>Rubio muy claro o platino</span></label>
+          <label class="option"><input type="radio" name="Color natural de cabello" value="Rubio dorado o miel"><span>Rubio dorado o miel</span></label>
+          <label class="option"><input type="radio" name="Color natural de cabello" value="Rubio cenizo o rubio oscuro apagado"><span>Rubio cenizo o rubio oscuro apagado</span></label>
+          <label class="option"><input type="radio" name="Color natural de cabello" value="Castaño claro"><span>Castaño claro</span></label>
+          <label class="option"><input type="radio" name="Color natural de cabello" value="Castaño medio o chocolate"><span>Castaño medio o chocolate</span></label>
+          <label class="option"><input type="radio" name="Color natural de cabello" value="Castaño muy oscuro"><span>Castaño muy oscuro</span></label>
+          <label class="option"><input type="radio" name="Color natural de cabello" value="Negro"><span>Negro</span></label>
+          <label class="option"><input type="radio" name="Color natural de cabello" value="Pelirrojo o cobrizo"><span>Pelirrojo o cobrizo</span></label>
+          <label class="option"><input type="radio" name="Color natural de cabello" value="Gris o blanco (canoso)"><span>Gris o blanco (canoso)</span></label>
+        </div>
+      </div>
+      <div class="q"><p class="q-title">¿Y hoy, cómo está tu cabello comparado con tu color natural?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Cabello actual vs. natural" value="Es mi color natural, no lo tiño"><span>Es mi color natural, no lo tiño</span></label>
+          <label class="option"><input type="radio" name="Cabello actual vs. natural" value="Lo tiño parecido a mi color natural (cubrir canas)"><span>Lo tiño parecido a mi color natural (cubrir canas)</span></label>
+          <label class="option"><input type="radio" name="Cabello actual vs. natural" value="Lo llevo más claro: tinte, mechas o balayage"><span>Lo llevo más claro: tinte, mechas o balayage</span></label>
+          <label class="option"><input type="radio" name="Cabello actual vs. natural" value="Lo llevo más oscuro que mi natural"><span>Lo llevo más oscuro que mi natural</span></label>
+          <label class="option"><input type="radio" name="Cabello actual vs. natural" value="Lo llevo cobrizo, rojizo o de fantasía"><span>Lo llevo cobrizo, rojizo o de fantasía</span></label>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="cabelloActual">Si lo tiñes, ¿qué tono usas hoy? <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input id="cabelloActual" name="Tono de tinte actual" type="text" placeholder="Ej. Rubio miel con balayage"></div>
+      </div>
+      <div class="q"><p class="q-title">¿Tienes canas?</p><p class="q-hint">Escoge <strong>1</strong> — las canas enfrían y suavizan la estación</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Canas" value="Sin canas"><span>Sin canas</span></label>
+          <label class="option"><input type="radio" name="Canas" value="Algunas, se notan poco (menos de un tercio)"><span>Algunas, se notan poco (menos de un tercio)</span></label>
+          <label class="option"><input type="radio" name="Canas" value="Bastantes, ya se mezclan con mi color"><span>Bastantes, ya se mezclan con mi color</span></label>
+          <label class="option"><input type="radio" name="Canas" value="Casi todo gris o blanco"><span>Casi todo gris o blanco</span></label>
+        </div>
+      </div>
+      <div class="q"><p class="q-title">¿De qué color son tus ojos?</p><p class="q-hint">Escoge <strong>1</strong>, el que predomina a luz natural</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Color de ojos" value="Marrón muy oscuro, casi negro"><span>Marrón muy oscuro, casi negro</span></label>
+          <label class="option"><input type="radio" name="Color de ojos" value="Marrón medio"><span>Marrón medio</span></label>
+          <label class="option"><input type="radio" name="Color de ojos" value="Marrón claro"><span>Marrón claro</span></label>
+          <label class="option"><input type="radio" name="Color de ojos" value="Avellana (marrón con verde o dorado)"><span>Avellana (marrón con verde o dorado)</span></label>
+          <label class="option"><input type="radio" name="Color de ojos" value="Ámbar o miel"><span>Ámbar o miel</span></label>
+          <label class="option"><input type="radio" name="Color de ojos" value="Verdes"><span>Verdes</span></label>
+          <label class="option"><input type="radio" name="Color de ojos" value="Azul grisáceo o gris"><span>Azul grisáceo o gris</span></label>
+          <label class="option"><input type="radio" name="Color de ojos" value="Azul intenso"><span>Azul intenso</span></label>
+        </div>
+      </div>
+      <div class="q"><p class="q-title">¿Cómo es el contraste entre tu piel, tu cabello y tus ojos naturales?</p><p class="q-hint">Escoge <strong>1</strong> — es la clave que separa, por ejemplo, un Invierno de un Verano</p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Contraste natural" value="Alto: cabello muy oscuro con piel clara, u ojos muy marcados"><span>Alto: cabello muy oscuro con piel clara, u ojos muy marcados</span></label>
+          <label class="option"><input type="radio" name="Contraste natural" value="Medio: hay diferencia, pero suave"><span>Medio: hay diferencia, pero suave</span></label>
+          <label class="option"><input type="radio" name="Contraste natural" value="Bajo: piel, cabello y ojos son de tonos parecidos y suaves"><span>Bajo: piel, cabello y ojos son de tonos parecidos y suaves</span></label>
+          <label class="option"><input type="radio" name="Contraste natural" value="No lo sé"><span>No lo sé</span></label>
+        </div>
+      </div>
+      <div class="q"><p class="q-title">Cuando usas un color muy vivo e intenso cerca de la cara (rojo fuerte, fucsia, azul rey), ¿qué pasa?</p><p class="q-hint">Escoge <strong>1</strong> — tu nivel de intensidad</p>
+        <div class="options single-col">
+          <label class="option"><input type="radio" name="Intensidad natural" value="Me ilumina, se ve primero mi cara que el color"><span>Me ilumina, se ve primero mi cara que el color</span></label>
+          <label class="option"><input type="radio" name="Intensidad natural" value="Se ve primero el color: me opaca o me endurece"><span>Se ve primero el color: me opaca o me endurece</span></label>
+          <label class="option"><input type="radio" name="Intensidad natural" value="Me quedan mejor los colores suaves, apagados o empolvados"><span>Me quedan mejor los colores suaves, apagados o empolvados</span></label>
+          <label class="option"><input type="radio" name="Intensidad natural" value="No lo he notado"><span>No lo he notado</span></label>
+        </div>
+      </div>
+
+      <p class="q-title" style="margin:24px 0 4px">Tu joyería — el metal confirma tu subtono</p>
+      <p class="q-hint" style="margin-bottom:14px">Dorado amarillo para las cálidas, plateado para las frías. Lo que ya usas en aretes y collares también me habla de tu estilo.</p>
+      <div class="q"><p class="q-title">¿Qué metal de joyería sientes que te queda mejor?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Metal favorable" value="Dorado amarillo"><span>Dorado amarillo</span></label>
+          <label class="option"><input type="radio" name="Metal favorable" value="Plateado"><span>Plateado</span></label>
+          <label class="option"><input type="radio" name="Metal favorable" value="Oro rosa"><span>Oro rosa</span></label>
+          <label class="option"><input type="radio" name="Metal favorable" value="Los dos me quedan bien"><span>Los dos me quedan bien</span></label>
+          <label class="option"><input type="radio" name="Metal favorable" value="No lo sé / casi no uso joyería"><span>No lo sé / casi no uso joyería</span></label>
+        </div>
+      </div>
+      <div class="q"><p class="q-title">¿Qué aretes usas más?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Aretes que más usa" value="Pequeños y discretos (pegados o argollas chicas)"><span>Pequeños y discretos (pegados o argollas chicas)</span></label>
+          <label class="option"><input type="radio" name="Aretes que más usa" value="Medianos, se notan sin exagerar"><span>Medianos, se notan sin exagerar</span></label>
+          <label class="option"><input type="radio" name="Aretes que más usa" value="Grandes o llamativos"><span>Grandes o llamativos</span></label>
+          <label class="option"><input type="radio" name="Aretes que más usa" value="Casi no uso aretes"><span>Casi no uso aretes</span></label>
+        </div>
+      </div>
+      <div class="q" data-max="3"><p class="q-title">¿Qué collares usas más?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Collares que más usa" value="Cortos o pegados al cuello"><span>Cortos o pegados al cuello</span></label>
+          <label class="option"><input type="checkbox" name="Collares que más usa" value="Medianos, a la altura del pecho"><span>Medianos, a la altura del pecho</span></label>
+          <label class="option"><input type="checkbox" name="Collares que más usa" value="Largos"><span>Largos</span></label>
+          <label class="option"><input type="checkbox" name="Collares que más usa" value="Por capas (varios a la vez)"><span>Por capas (varios a la vez)</span></label>
+          <label class="option"><input type="checkbox" name="Collares que más usa" value="Con dije o piedra de color"><span>Con dije o piedra de color</span></label>
+          <label class="option"><input type="checkbox" name="Collares que más usa" value="Casi no uso collares"><span>Casi no uso collares</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+      <p class="q-title" style="margin:24px 0 14px">Cómo llevas tu cabello y tus lentes</p>
+      <div class="grid2">
+        <div class="q" style="border:none;margin:0;padding:0"><p class="q-title">¿Cómo llevas tu cabello normalmente?</p><p class="q-hint">Escoge <strong>1</strong></p>
+          <div class="options single-col">
+            <label class="option"><input type="radio" name="Cabello habitual" value="Suelto"><span>Suelto</span></label>
+            <label class="option"><input type="radio" name="Cabello habitual" value="Recogido"><span>Recogido</span></label>
+            <label class="option"><input type="radio" name="Cabello habitual" value="Cambio seguido entre los dos"><span>Cambio seguido entre los dos</span></label>
+          </div>
+        </div>
+        <div class="q" style="border:none;margin:0;padding:0"><p class="q-title">¿Qué largo tiene tu cabello hoy?</p><p class="q-hint">Escoge <strong>1</strong></p>
+          <div class="options single-col">
+            <label class="option"><input type="radio" name="Largo de cabello" value="Corto (sobre los hombros)"><span>Corto (sobre los hombros)</span></label>
+            <label class="option"><input type="radio" name="Largo de cabello" value="Medio (a los hombros)"><span>Medio (a los hombros)</span></label>
+            <label class="option"><input type="radio" name="Largo de cabello" value="Largo (bajo los hombros)"><span>Largo (bajo los hombros)</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="q" style="margin-top:18px"><p class="q-title">¿Usas lentes o gafas a diario? ¿De qué color es tu montura?</p><p class="q-hint">Escoge <strong>1</strong> — la montura va cerca de la cara: también sigue tu estación</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Lentes y montura" value="No uso lentes"><span>No uso lentes</span></label>
+          <label class="option"><input type="radio" name="Lentes y montura" value="Sí — montura negra"><span>Sí — montura negra</span></label>
+          <label class="option"><input type="radio" name="Lentes y montura" value="Sí — montura carey o marrón"><span>Sí — montura carey o marrón</span></label>
+          <label class="option"><input type="radio" name="Lentes y montura" value="Sí — montura dorada"><span>Sí — montura dorada</span></label>
+          <label class="option"><input type="radio" name="Lentes y montura" value="Sí — montura plateada"><span>Sí — montura plateada</span></label>
+          <label class="option"><input type="radio" name="Lentes y montura" value="Sí — montura transparente o de color"><span>Sí — montura transparente o de color</span></label>
+        </div>
+      </div>
+      <div class="q" data-max="3" style="margin-top:18px"><p class="q-title">¿Usas jeans? ¿Qué corte usas hoy?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Corte de jeans actual" value="Skinny / ajustado"><span>Skinny / ajustado</span></label>
+          <label class="option"><input type="checkbox" name="Corte de jeans actual" value="Recto"><span>Recto</span></label>
+          <label class="option"><input type="checkbox" name="Corte de jeans actual" value="Flare / bota ancha (bootcut)"><span>Flare / bota ancha (bootcut)</span></label>
+          <label class="option"><input type="checkbox" name="Corte de jeans actual" value="Wide leg / pierna ancha"><span>Wide leg / pierna ancha</span></label>
+          <label class="option"><input type="checkbox" name="Corte de jeans actual" value="No uso jeans"><span>No uso jeans</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+      <div class="q" data-max="3"><p class="q-title">¿Qué lavado de jean usas más — o sientes que te queda mejor?</p><p class="q-hint">Escoge <strong>máximo 3</strong> — el lavado también sigue tu estación: claro y suave, o intenso y profundo</p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Lavado de jeans" value="Muy claro o desteñido"><span>Muy claro o desteñido</span></label>
+          <label class="option"><input type="checkbox" name="Lavado de jeans" value="Claro"><span>Claro</span></label>
+          <label class="option"><input type="checkbox" name="Lavado de jeans" value="Medio (azul clásico)"><span>Medio (azul clásico)</span></label>
+          <label class="option"><input type="checkbox" name="Lavado de jeans" value="Oscuro (índigo, sin desteñir)"><span>Oscuro (índigo, sin desteñir)</span></label>
+          <label class="option"><input type="checkbox" name="Lavado de jeans" value="Negro"><span>Negro</span></label>
+          <label class="option"><input type="checkbox" name="Lavado de jeans" value="Blanco o crema"><span>Blanco o crema</span></label>
+          <label class="option"><input type="checkbox" name="Lavado de jeans" value="No uso jeans"><span>No uso jeans</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+    </section>
+
+    <!-- PASO 8 -->
+    <section class="step" data-step="8" data-title="Tu foto">
+      <div class="step-kicker">Sección 8 · Tu foto para el análisis</div>
+      <h2>Tu análisis parte de tu foto</h2>
+      <p class="step-desc">Sin foto no hay diagnóstico de silueta, rostro ni colorimetría. Esto es lo que necesito de ti:</p>
+      <div class="photo-box">
+        <h3>📷 Foto 1 — Cuerpo completo (requerida)</h3>
+        <p>De frente, con luz natural si puedes, vestida como te vistes un día normal. Fondo lo más limpio posible.</p>
+        <h3 style="margin-top:16px">👖 Foto 2 — Con tus jeans (si usas jeans)</h3>
+        <p>Una segunda foto con tus jeans puestos. Así incluyo en tu análisis el tipo de jean que le conviene a tu silueta: corte, tiro, pierna y lavado según tu colorimetría.</p>
+        <div class="file-row">
+          <label for="foto1">Selecciona tu foto de cuerpo completo</label>
+          <input id="foto1" type="file" accept="image/*" style="font-size:15px">
+          <span class="file-name" id="foto1Name">Ningún archivo seleccionado — también puedes enviarla por WhatsApp.</span>
+        </div>
+        <div class="file-row">
+          <label for="foto2">Selecciona tu foto con jeans (opcional)</label>
+          <input id="foto2" type="file" accept="image/*" style="font-size:15px">
+          <span class="file-name" id="foto2Name">Ningún archivo seleccionado</span>
+        </div>
+        <p class="helper" style="margin-top:14px">Al terminar, envíame tus fotos por WhatsApp junto con tus respuestas. Para tu colorimetría por estaciones, súmale una foto de tu rostro de cerca, a luz natural y sin maquillaje: así confirmo tu subtono y tu estación. Tu foto se usa solo para tu análisis, preservando tus rasgos y tu apariencia natural.</p>
+      </div>
+      <div class="q" style="margin-top:18px"><p class="q-title">¿Cómo me vas a enviar tu foto?</p><p class="q-hint">Escoge <strong>1</strong></p>
+        <div class="options">
+          <label class="option"><input type="radio" name="Envío de foto" value="La seleccioné aquí y la envío por WhatsApp"><span>La seleccioné aquí y la envío por WhatsApp</span></label>
+          <label class="option"><input type="radio" name="Envío de foto" value="La envío solo por WhatsApp"><span>La envío solo por WhatsApp</span></label>
+          <label class="option"><input type="radio" name="Envío de foto" value="La envío por correo"><span>La envío por correo</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 9 -->
+    <section class="step" data-step="9" data-title="Tus expectativas">
+      <div class="step-kicker">Sección 9 · Tus expectativas</div>
+      <h2>¿Qué quieres lograr?</h2>
+      <p class="step-desc">Con esto cierro tu entrevista. En la sesión 1 empezamos justo por aquí: a dónde quieres llegar.</p>
+      <div class="q" data-max="3"><p class="q-title">¿Qué esperas lograr con esta asesoría?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Expectativas" value="Saber qué cortes y modelos me quedan bien según mi cuerpo"><span>Saber qué cortes y modelos me quedan bien según mi cuerpo</span></label>
+          <label class="option"><input type="checkbox" name="Expectativas" value="Conocer mis colores y cómo usarlos"><span>Conocer mis colores y cómo usarlos</span></label>
+          <label class="option"><input type="checkbox" name="Expectativas" value="Aprender a combinar lo que ya tengo"><span>Aprender a combinar lo que ya tengo</span></label>
+          <label class="option"><input type="checkbox" name="Expectativas" value="Tener looks listos para mi trabajo y mis eventos"><span>Tener looks listos para mi trabajo y mis eventos</span></label>
+          <label class="option"><input type="checkbox" name="Expectativas" value="Ordenar mi clóset y quedarme con lo que sí me representa"><span>Ordenar mi clóset y quedarme con lo que sí me representa</span></label>
+          <label class="option"><input type="checkbox" name="Expectativas" value="Verme con autoridad sin perder comodidad"><span>Verme con autoridad sin perder comodidad</span></label>
+          <label class="option"><input type="checkbox" name="Expectativas" value="Comprar mejor: menos piezas, mejores decisiones"><span>Comprar mejor: menos piezas, mejores decisiones</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+      <div class="q" data-max="3"><p class="q-title">Al terminar tus dos sesiones, ¿cómo sabrás que valió la pena?</p><p class="q-hint">Escoge <strong>máximo 3</strong></p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="Cómo sabrá que valió la pena" value="Vestirme en menos tiempo, sin dudar"><span>Vestirme en menos tiempo, sin dudar</span></label>
+          <label class="option"><input type="checkbox" name="Cómo sabrá que valió la pena" value="Sentirme segura con cada look"><span>Sentirme segura con cada look</span></label>
+          <label class="option"><input type="checkbox" name="Cómo sabrá que valió la pena" value="Tener mis combinaciones listas (mi wardrobe 3-3-3)"><span>Tener mis combinaciones listas (mi wardrobe 3-3-3)</span></label>
+          <label class="option"><input type="checkbox" name="Cómo sabrá que valió la pena" value="Saber exactamente qué comprar y qué no"><span>Saber exactamente qué comprar y qué no</span></label>
+          <label class="option"><input type="checkbox" name="Cómo sabrá que valió la pena" value="Recibir comentarios positivos sobre mi imagen"><span>Recibir comentarios positivos sobre mi imagen</span></label>
+          <label class="option"><input type="checkbox" name="Cómo sabrá que valió la pena" value="Verme en fotos y videos como quiero proyectarme"><span>Verme en fotos y videos como quiero proyectarme</span></label>
+        </div><div class="alert-max">Ya escogiste 3.</div>
+      </div>
+      <div class="field">
+        <label for="extra">¿Algo más que quieras que sepa antes de empezar? <span style="font-weight:400;color:var(--muted)">(opcional, una o dos líneas)</span></label>
+        <textarea id="extra" name="Algo más que quiere que sepa" placeholder="Escríbelo aquí…"></textarea>
+      </div>
+    </section>
+
+    <!-- PASO 10 REVISION -->
+    <section class="step" data-step="10" data-title="Revisa y envía">
+      <div class="step-kicker">Último paso · Revisa y envía</div>
+      <h2>Así quedan tus respuestas, Yeny</h2>
+      <p class="step-desc">Revísalas. Al enviar, cópialas o descárgalas y mándaselas a Letyi junto con tu foto — así ella prepara tu primera sesión: entrevista, diagnóstico de silueta y diagnóstico de color.</p>
+      <div class="summary-box" id="summaryBox">Completa el formulario y aquí verás tu resumen.</div>
+      <div class="final-actions">
+        <button type="button" class="btn btn-primary" id="btnCopy">📋 Copiar mis respuestas</button>
+        <button type="button" class="btn btn-dark" id="btnDownload">⬇️ Descargar respuestas (.txt)</button>
+        <a class="btn btn-secondary" id="btnMail" href="#">✉️ Enviar por correo a MORE</a>
+        <a class="btn btn-secondary" href="https://bit.ly/AgendaMORE" target="_blank" rel="noopener">💬 Enviar foto por WhatsApp — AgendaMORE</a>
+      </div>
+      <p class="helper" style="margin-top:14px">Gracias por compartir esto conmigo. Tu imagen puede abrir puertas — es tu esencia la que deja huella. Nos vemos pronto. — <strong>Letyi de MORE</strong></p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="btnPrev">← Anterior</button>
+      <div class="actions-right">
+        <button type="button" class="btn btn-secondary" id="btnSaveDraft">Ver resumen</button>
+        <button type="button" class="btn btn-primary" id="btnNext">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+  </form>
+</main>
+
+<div class="footer-note">
+  <p>“Tu imagen es tu mensaje.”</p>
+  <small>MORE Organizer · Asesoría de imagen 1:1 — 2 sesiones de 45 minutos, presencial o virtual · En la sesión 2 recibes tu wardrobe 3-3-3 con método sudoku (9 piezas, hasta 27 looks), tu guía personalizada y, de bono, tu plantilla de decluttering.</small>
+</div>
+
+<div class="toast" id="toast">Copiado</div>
+
+<script>
+(function(){
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var total = steps.length;
+  var current = 1;
+  var nav = document.getElementById('stepsNav');
+  var fill = document.getElementById('progressFill');
+  var pText = document.getElementById('progressText');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var toast = document.getElementById('toast');
+
+  // Build nav dots
+  steps.forEach(function(s){
+    var n = parseInt(s.getAttribute('data-step'),10);
+    var b = document.createElement('button');
+    b.type='button'; b.className='step-dot'; b.textContent = n===10 ? '✓ Revisión' : n+'. '+s.getAttribute('data-title');
+    b.setAttribute('data-goto', n);
+    b.addEventListener('click', function(){ goTo(n); });
+    nav.appendChild(b);
+  });
+
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+
+  function goTo(n){
+    current = n;
+    steps.forEach(function(s){ s.classList.toggle('active', parseInt(s.getAttribute('data-step'),10)===n); });
+    Array.prototype.forEach.call(nav.children, function(d, idx){
+      var dn = idx+1;
+      d.classList.toggle('active', dn===n);
+      d.classList.toggle('done', dn<n);
+    });
+    fill.style.width = Math.round((n/total)*100)+'%';
+    pText.textContent = 'Paso '+n+' de '+total;
+    btnPrev.disabled = (n===1);
+    btnPrev.style.opacity = n===1 ? '0.45' : '1';
+    btnNext.textContent = n===total ? 'Volver al inicio' : (n===total-1 ? 'Ver mi resumen →' : 'Siguiente →');
+    if(n===total) buildSummary();
+    window.scrollTo({top: document.querySelector('.wrap').offsetTop - 10, behavior:'smooth'});
+  }
+
+  btnPrev.addEventListener('click', function(){ if(current>1) goTo(current-1); });
+  btnNext.addEventListener('click', function(){
+    if(current===1){
+      var nombre = document.getElementById('nombre').value.trim();
+      if(!nombre){ showToast('Escribe tu nombre completo para continuar'); document.getElementById('nombre').focus(); return; }
+    }
+    if(current<total) goTo(current+1); else goTo(1);
+  });
+  document.getElementById('btnSaveDraft').addEventListener('click', function(){ goTo(total); });
+
+  // Max 3 enforcement
+  document.querySelectorAll('.q[data-max]').forEach(function(q){
+    var max = parseInt(q.getAttribute('data-max'),10);
+    var alertBox = q.querySelector('.alert-max');
+    var boxes = q.querySelectorAll('input[type="checkbox"]');
+    boxes.forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var checked = Array.prototype.filter.call(boxes, function(b){ return b.checked; });
+        if(checked.length > max){
+          cb.checked = false;
+          if(alertBox){ alertBox.classList.add('show'); setTimeout(function(){ alertBox.classList.remove('show'); }, 3000); }
+          showToast('Máximo '+max+' opciones en esta pregunta');
+        }
+      });
+    });
+  });
+
+  // File names
+  function bindFile(id, labelId){
+    var input = document.getElementById(id);
+    var label = document.getElementById(labelId);
+    if(!input) return;
+    input.addEventListener('change', function(){
+      if(input.files && input.files[0]) label.textContent = '✓ '+input.files[0].name+' — lista para enviar por WhatsApp';
+      else label.textContent = 'Ningún archivo seleccionado';
+      buildSummary();
+    });
+  }
+  bindFile('foto1','foto1Name'); bindFile('foto2','foto2Name');
+
+  function collect(){
+    var lines = [];
+    lines.push('ASESORÍA DE IMAGEN 1:1 — MORE Organizer');
+    lines.push('Formulario de entrevista — Respuestas de la clienta');
+    lines.push('================================================');
+    lines.push('');
+    var form = document.getElementById('mainForm');
+    // Text fields in order
+    var textNames = ['Nombre completo','Edad','Ciudad','Ocupación / rol actual','Teléfono / WhatsApp','Correo electrónico','Talla blusa','Talla pantalón','Talla vestido','Medida de busto','Medida de cintura','Medida de cadera','Estatura','Color natural de cabello','Color de ojos','Algo más que quiere que sepa'];
+    var grouped = {};
+    form.querySelectorAll('input[type="checkbox"]:checked, input[type="radio"]:checked').forEach(function(el){
+      if(!grouped[el.name]) grouped[el.name]=[];
+      grouped[el.name].push(el.value);
+    });
+    form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach(function(el){
+      if(el.name && el.value.trim()) lines.push(el.name+': '+el.value.trim());
+    });
+    lines.push('');
+    Object.keys(grouped).forEach(function(k){ lines.push(k+': '+grouped[k].join(' · ')); });
+    var f1 = document.getElementById('foto1'); var f2 = document.getElementById('foto2');
+    lines.push('');
+    lines.push('Foto cuerpo completo: ' + (f1 && f1.files && f1.files[0] ? f1.files[0].name + ' (enviar por WhatsApp)' : 'Pendiente — enviar por WhatsApp'));
+    lines.push('Foto con jeans: ' + (f2 && f2.files && f2.files[0] ? f2.files[0].name + ' (enviar por WhatsApp)' : 'No seleccionada'));
+    lines.push('');
+    lines.push('— Enviado desde el formulario de Asesoría de Imagen 1:1 de MORE Organizer');
+    return lines.join('\n');
+  }
+
+  function buildSummary(){
+    var txt = collect();
+    document.getElementById('summaryBox').textContent = txt;
+    var mail = document.getElementById('btnMail');
+    var subject = encodeURIComponent('Formulario Asesoría de Imagen 1:1 — ' + (document.getElementById('nombre').value.trim() || 'Clienta'));
+    mail.href = 'mailto:moreorganizer@gmail.com?subject='+subject+'&body='+encodeURIComponent(txt);
+    return txt;
+  }
+
+  // Live update summary when on last step
+  document.getElementById('mainForm').addEventListener('change', function(){ if(current===total) buildSummary(); });
+
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    var txt = buildSummary();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ showToast('✓ Respuestas copiadas — pégalas en WhatsApp o correo'); }, function(){ fallbackCopy(txt); });
+    } else fallbackCopy(txt);
+  });
+  function fallbackCopy(txt){
+    var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); showToast('✓ Respuestas copiadas'); }catch(e){ showToast('Selecciona el texto del resumen y cópialo'); }
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('btnDownload').addEventListener('click', function(){
+    var txt = buildSummary();
+    var name = (document.getElementById('nombre').value.trim() || 'clienta').replace(/\s+/g,'-').toLowerCase();
+    var blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href=url; a.download='asesoria-imagen-1-1-'+name+'.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+    showToast('✓ Archivo descargado');
+  });
+
+  goTo(1);
+})();
+</script>
+</body>
+</html>
