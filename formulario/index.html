@@ -119,7 +119,7 @@ input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:v
 
 <header class="hero">
   <div class="brand">MORE Organizer · Asesoría de imagen 1:1</div>
-  <h1>Hola, Yeny —<br><em>empecemos por conocerte.</em></h1>
+  <h1>Hola, <span id="saludoNombre">bienvenida</span> —<br><em>empecemos por conocerte.</em></h1>
   <p class="lead">¡Hola! Te escribe Letyi de MORE 😊 Gracias por dar este paso. Este es el formulario oficial de la asesoría 1:1, ya terminado y verificado. Con tus respuestas preparo tu sesión a tu medida.</p>
 
   <div class="hero-card">
@@ -130,7 +130,7 @@ input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:v
     </div>
     <div class="hero-meta">
       <div class="meta-item"><strong>Duración</strong><span>Unos 5 minutos</span></div>
-      <div class="meta-item"><strong>Formato</strong><span>2 sesiones de 45 min · $150 total</span></div>
+      <div class="meta-item"><strong>Formato</strong><span>2 sesiones de 45 min · $187 total</span></div>
       <div class="meta-item"><strong>Orden sesión 1</strong><span>Entrevista → Silueta → Color</span></div>
     </div>
   </div>
@@ -154,7 +154,7 @@ input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:v
       <h2>¿Quién eres y cómo te contacto?</h2>
       <p class="step-desc">Estos datos son para preparar tu asesoría y coordinar tus sesiones.</p>
       <div class="grid2">
-        <div class="field"><label for="nombre">Nombre completo <span class="required">*</span></label><input id="nombre" name="Nombre completo" type="text" autocomplete="name" placeholder="Ej. Yenisbel Olazabal" value="Yenisbel Olazabal"></div>
+        <div class="field"><label for="nombre">Nombre completo <span class="required">*</span></label><input id="nombre" name="Nombre completo" type="text" autocomplete="name" placeholder="Tu nombre completo"></div>
         <div class="field"><label for="edad">Edad</label><input id="edad" name="Edad" type="text" inputmode="numeric" placeholder="Ej. 38"></div>
         <div class="field"><label for="ciudad">Ciudad donde vives</label><input id="ciudad" name="Ciudad" type="text" placeholder="Ej. Jacksonville, FL"></div>
         <div class="field"><label for="ocupacion">Ocupación / rol actual</label><input id="ocupacion" name="Ocupación / rol actual" type="text" placeholder="Tu trabajo o rol principal"></div>
@@ -710,7 +710,7 @@ input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:v
     <!-- PASO 10 REVISION -->
     <section class="step" data-step="10" data-title="Revisa y envía">
       <div class="step-kicker">Último paso · Revisa y envía</div>
-      <h2>Así quedan tus respuestas, Yeny</h2>
+      <h2>Así quedan tus respuestas<span id="resumenNombre"></span></h2>
       <p class="step-desc">Revísalas. Al llegar a este paso, tus respuestas se envían automáticamente a Letyi por correo — no tienes que hacer nada más. Solo mándale tu foto por WhatsApp, así ella prepara tu primera sesión: entrevista, diagnóstico de silueta y diagnóstico de color. <strong>Y agenda tu primera sesión con el botón de agenda de aquí abajo.</strong></p>
       <div class="summary-box" id="summaryBox">Completa el formulario y aquí verás tu resumen.</div>
       <div class="final-actions">
@@ -754,6 +754,30 @@ input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:v
   var btnPrev = document.getElementById('btnPrev');
   var btnNext = document.getElementById('btnNext');
   var toast = document.getElementById('toast');
+
+  // Personalización por clienta: ?nombre=Nombre+Apellido en el link, y en vivo al escribir su nombre
+  function primerNombre(full){
+    return (full || '').trim().split(/\s+/)[0] || '';
+  }
+  function actualizarNombre(){
+    var inputNombre = document.getElementById('nombre');
+    var primero = primerNombre(inputNombre ? inputNombre.value : '');
+    var saludo = document.getElementById('saludoNombre');
+    if(saludo) saludo.textContent = primero || 'bienvenida';
+    var resumen = document.getElementById('resumenNombre');
+    if(resumen) resumen.textContent = primero ? ', ' + primero : '';
+  }
+  (function(){
+    var params = new URLSearchParams(window.location.search);
+    var desdeLink = params.get('nombre') || params.get('cliente') || params.get('n') || '';
+    if(desdeLink){
+      var inputNombre = document.getElementById('nombre');
+      if(inputNombre) inputNombre.value = desdeLink.trim();
+    }
+    var inputNombre2 = document.getElementById('nombre');
+    if(inputNombre2) inputNombre2.addEventListener('input', actualizarNombre);
+    actualizarNombre();
+  })();
 
   // Build nav dots
   steps.forEach(function(s){
