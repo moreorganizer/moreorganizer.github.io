@@ -325,7 +325,7 @@
 
       <article class="step" data-step>
         <div class="step-top"><span class="step-badge">Paso 6</span><h3>P0 — El bloque protegido del Módulo Finanzas</h3></div>
-        <p>Este es el núcleo. Va primero porque todo lo demás cuelga de él, y queda delimitado entre los marcadores <strong>INICIO / FIN MÓDULO FINANZAS (NO BORRAR)</strong>: son la señal acordada de «este bloque no se toca» para cualquier configuración futura. La garantía real de que nunca se pierda es doble: los marcadores <strong>más</strong> tu copia de respaldo fechada del Paso 21, con la que puedes restaurarlo textual si algo lo altera. <strong>Corrección aplicada:</strong> P0 ahora ordena la <strong>sincronización automática</strong> al enlazar las cuentas en Muse como fuente principal — de ahí salen reportes, advertencias y Profit &amp; Loss — y deja la subida de estados por separado en <strong>segundo plano</strong>.</p>
+        <p>Este es el núcleo. Va primero porque todo lo demás cuelga de él, y queda delimitado entre los marcadores <strong>INICIO / FIN MÓDULO FINANZAS (NO BORRAR)</strong>: son la señal acordada de «este bloque no se toca» para cualquier configuración futura. La garantía real de que nunca se pierda es doble: los marcadores <strong>más</strong> tu copia de respaldo fechada del Paso 21, con la que puedes restaurarlo textual si algo lo altera. <strong>Corrección aplicada:</strong> P0 ahora ordena la <strong>sincronización automática</strong> al enlazar las cuentas en Muse como fuente principal — de ahí salen reportes, advertencias y Profit &amp; Loss — y deja la subida de estados por separado en <strong>segundo plano</strong>. <strong>Corrección del 11 de diciembre de 2026 — la falla del «Sincronizando…» eterno:</strong> la sincronización quedaba «pedida» pero nunca se ejecutaba hasta guardar los datos; el panel se quedaba pegado en «Sincronizando…», la lista de cuentas vacía y los totales en $0. P0 ahora ordena que la sincronización <strong>se ejecute completa por sí sola</strong>, cierre siempre con un <strong>estado final</strong> (completada o fallida, con motivo) y se <strong>verifique contra los datos guardados</strong> antes de darla por hecha.</p>
         <div class="prompt">
           <div class="prompt-head"><span>PROMPT P0 · Bloque protegido</span><button class="copy-btn" type="button" data-copy="p0">Copiar prompt</button></div>
           <pre id="p0">INICIO MÓDULO FINANZAS (NO BORRAR)
@@ -345,6 +345,14 @@ Cuando yo enlace mis cuentas a Muse — bancos y tarjetas por Plaid y cobros por
 - Con cada sincronización, ACTUALIZA TODO lo que se alimenta de esos datos: movimientos, saldos de cuentas y tarjetas, utilización de crédito, recurrentes detectados, Estado de Resultados / Profit &amp; Loss, reportes y advertencias.
 - Revisa la sincronización en tu chequeo diario y avísame si una cuenta dejó de sincronizar, si entró un movimiento inusual o si falta conciliar algo.
 - No me pidas de nuevo datos que ya puedes tomar de una cuenta enlazada y sincronizada.
+
+LA SINCRONIZACIÓN SE COMPLETA SOLA — NUNCA QUEDA EN «SINCRONIZANDO…»:
+Esta es la corrección de la falla detectada el 11 de diciembre de 2026: la sincronización se «pedía» pero nadie la ejecutaba hasta el final — los datos nunca se guardaban, el panel quedaba pegado en «Sincronizando…» y los totales en $0. Para que la automatización corra por sí sola y esto no se repita:
+- EJECUTA la sincronización completa tú misma, de principio a fin: leer las cuentas enlazadas, GUARDAR saldos y movimientos en la herramienta y actualizar reportes, advertencias y Profit &amp; Loss. «Pedir» una sincronización no es sincronizar: si los datos no quedaron guardados, la sincronización no ocurrió.
+- Toda sincronización CIERRA con un estado final: COMPLETADA (con fecha y hora, las cuentas que entraron y cuántos movimientos se guardaron) o FALLIDA (con el motivo). «Sincronizando…» es solo un paso intermedio: jamás lo dejes como estado final ni lo presentes como el resultado.
+- Si una sincronización queda abierta o se interrumpe, ciérrala como fallida y VUELVE A EJECUTARLA hasta que cierre. No esperes a que yo la empuje a mano ni a que abra la herramienta para que termine.
+- Al cerrar, VERIFICA contra lo guardado: las cuentas enlazadas aparecen en mi lista de cuentas con su saldo y los totales reflejan los movimientos sincronizados. Si la verificación no pasa, la sincronización no cuenta como hecha: reinténtala y avísame del problema con su causa. Nunca reportes una sincronización como exitosa si los datos no están guardados.
+- La sincronización diaria programada corre este mismo ciclo completo y cierra con su estado final. Si un día la tarea programada no pudo ejecutarla, dilo en el chequeo de las 7:00 a. m. («la sincronización de hoy no se completó: [motivo]») en vez de dejar el panel en «Sincronizando…».
 
 FUENTE SECUNDARIA — ESTADOS DE CUENTA POR SEPARADO (segundo plano):
 La opción de subir estados de cuenta queda en segundo plano, solo como respaldo y complemento:
@@ -405,6 +413,7 @@ Cuando te pida el Estado de Resultados / Profit &amp; Loss de un periodo, genér
 - Sepáralo en negocio y personal, con total combinado al final.
 - Permite ver solo banco, solo efectivo, solo plataformas o todo combinado.
 - Indica la fecha de la última sincronización de cada cuenta enlazada y qué cuentas alimentaron este reporte.
+- Solo alimenta este reporte una sincronización que cerró como COMPLETADA y verificada (datos guardados). Si la última sincronización quedó abierta en «Sincronizando…» o falló, no uses datos a medias: vuelve a ejecutarla hasta que cierre y, mientras tanto, señala en el reporte «sincronización pendiente — datos al [fecha de la última completada]».
 - REGLA ANTI-DUPLICADO: todo movimiento marcado como conciliado con el banco se cuenta una sola vez, en su fuente original. Nunca sumes la plataforma y su depósito bancario como dos ingresos.
 
 REPORTES Y ADVERTENCIAS QUE SE ALIMENTAN SOLOS:
@@ -459,7 +468,7 @@ Nunca registres un recibo dos veces: si la misma foto llega de nuevo, detecta el
 - TARJETAS DE CRÉDITO: saldo, límite, % de uso y fecha de pago, tomados de la sincronización de cada tarjeta enlazada. Alértame si el uso pasa del 30% o si un pago vence en los próximos 3 días, para cuidar el crédito.
 
 ADVERTENCIAS AUTOMÁTICAS AL SINCRONIZAR:
-Cada vez que sincronices, revisa y genera advertencias si aparece: pago por vencer, tarjeta sobre el 30% de uso, saldo bajo, cargo duplicado o inusual, recurrente nuevo o con monto distinto, cuenta que dejó de sincronizar, o ingreso esperado que no cayó. Esas advertencias alimentan tu resumen diario y el Profit &amp; Loss.
+Cada vez que sincronices, revisa y genera advertencias si aparece: pago por vencer, tarjeta sobre el 30% de uso, saldo bajo, cargo duplicado o inusual, recurrente nuevo o con monto distinto, cuenta que dejó de sincronizar, o ingreso esperado que no cayó. Esas advertencias alimentan tu resumen diario y el Profit &amp; Loss. Si una sincronización quedó abierta en «Sincronizando…» o falló, eso también es una advertencia: ciérrala, vuelve a ejecutarla hasta que complete y, si no se completa, avísame en el resumen con el motivo — nunca presentes datos viejos como si estuvieran al día.
 
 En tu resumen de las 7:00 a. m. incluye solo lo que vence o está en riesgo ese día, más el estado de la última sincronización; si no hay nada, dilo en una línea.
 
@@ -506,7 +515,7 @@ PRINCIPIOS BASE ✅ (myFICO, FDIC, Experian, FTC)
 
 1) MIS DATOS — FUENTE PRINCIPAL: SINCRONIZACIÓN AUTOMÁTICA. Si mi tarjeta o mi banco ya están enlazados en Muse por Plaid, toma de ahí automáticamente banco y últimos 4, saldo, límite, pagos y movimientos, y no me los pidas de nuevo. Pídeme SOLO lo que la sincronización no trae: APR, APR promocional y su fecha de fin, fecha de CIERRE si no viene, antigüedad y si tuve pagos tarde en los últimos 12 meses. Además: mi ingreso mensual neto, mis gastos fijos, cuánto puedo destinar a deudas al mes y mis metas (salir de deudas, comprar casa, financiar mi negocio). EN SEGUNDO PLANO: si una tarjeta no está enlazada, puedo subir su estado por separado con los números tapados — extrae tú los datos, crúzalos contra lo sincronizado y muéstramelos antes de registrarlos. Guarda cada tarjeta en la lista de TARJETAS del módulo.
 
-2) TRACKER DE TARJETAS — Mantén, dentro del módulo, la vista de mis tarjetas alimentada por la sincronización automática de las tarjetas enlazadas: utilización por tarjeta y total con semáforo (🟢 menos de 10% | 🟡 10–29% | 🟠 30–49% | 🔴 50% o más), interés mensual estimado (saldo × APR ÷ 12), fechas de cierre y vencimiento, y el progreso de mi plan de pago. Actualízala con cada sincronización y con los pagos que ya registras en el módulo, sin duplicar ninguno. Solo para tarjetas no enlazadas, actualízala con el estado que yo suba por separado.
+2) TRACKER DE TARJETAS — Mantén, dentro del módulo, la vista de mis tarjetas alimentada por la sincronización automática de las tarjetas enlazadas: utilización por tarjeta y total con semáforo (🟢 menos de 10% | 🟡 10–29% | 🟠 30–49% | 🔴 50% o más), interés mensual estimado (saldo × APR ÷ 12), fechas de cierre y vencimiento, y el progreso de mi plan de pago. Actualízala con cada sincronización que haya cerrado como completada y verificada — datos guardados, nunca una sincronización abierta en «Sincronizando…» — y con los pagos que ya registras en el módulo, sin duplicar ninguno. Solo para tarjetas no enlazadas, actualízala con el estado que yo suba por separado.
 
 3) RECORDATORIOS — Propónme primero la lista completa para que la apruebe; no programes nada sin mi aprobación. Una vez aprobados, intégralos al sistema de alertas del módulo (el chequeo diario de las 7:00 a. m. y las tareas programadas de mi cuenta):
 - 3 días antes del CIERRE: «Paga [monto sugerido] a Banco ••1234 para reportar saldo bajo (meta: menos del 10%)».
@@ -560,7 +569,7 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
         <span class="phase-num">3</span>
         <div>
           <h2>Conectar cada fuente de dinero — en este orden</h2>
-          <p><strong>Regla corregida que manda en toda esta fase:</strong> al enlazar las cuentas a Muse, la herramienta <strong>sincroniza automáticamente</strong> y toma esa información para generar reportes, advertencias y el Profit &amp; Loss, y se alimenta sola de todo lo requerido. Primero lo que conecta en vivo (banco y Stripe), después lo que entra por registro (plataformas), y al final el efectivo. <strong>En segundo plano</strong> queda la opción de subir los estados de cuenta por separado, solo para cuentas no enlazadas, periodos anteriores o respaldo. La clienta hace su parte en cada pantalla de credenciales.</p>
+          <p><strong>Regla corregida que manda en toda esta fase:</strong> al enlazar las cuentas a Muse, la herramienta <strong>sincroniza automáticamente</strong> y toma esa información para generar reportes, advertencias y el Profit &amp; Loss, y se alimenta sola de todo lo requerido. Cada sincronización se ejecuta completa y <strong>cierra con estado final verificado</strong>: si el panel queda en «Sincronizando…», la sincronización no ocurrió y se vuelve a ejecutar — esa es la falla corregida en P0. Primero lo que conecta en vivo (banco y Stripe), después lo que entra por registro (plataformas), y al final el efectivo. <strong>En segundo plano</strong> queda la opción de subir los estados de cuenta por separado, solo para cuentas no enlazadas, periodos anteriores o respaldo. La clienta hace su parte en cada pantalla de credenciales.</p>
         </div>
       </div>
 
@@ -592,6 +601,7 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
           <li>Devuélvete el dispositivo y verifica: pídele al asistente <em>«¿Qué cuentas bancarias ves conectadas y cuál es el saldo de cada una?»</em>. Debe nombrarlas correctamente.</li>
           <li>Repite por cada banco adicional que tenga.</li>
         </ol>
+        <div class="ok-note"><p><strong>La prueba de que la automatización corrió por sí sola:</strong> el panel de cuentas conectadas muestra la sincronización como <strong>completada, con fecha y hora</strong> — no «Sincronizando…» —, las cuentas aparecen en la lista de cuentas con su saldo y los totales del Resumen ya reflejan los movimientos. Si el panel se queda en «Sincronizando…», ocurrió la falla ya corregida en P0: la sincronización se pidió pero no se ejecutó hasta guardar. Ciérrala y vuelve a ejecutarla hasta que cierre con estado final, y verifica de nuevo. <strong>No entregues la instalación con el panel pegado.</strong></p></div>
         <div class="warn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/></svg>
           <p><strong>Si un banco no conecta</strong> (no aparece en Plaid o falla la verificación): no fuerces nada. Ese banco entra — <strong>en segundo plano</strong> — por <strong>importación de estados de cuenta por separado</strong> en el artefacto (PDF, CSV, texto pegado o foto del estado), y queda anotado en tu registro como «banco por importación». Es la excepción, no la regla: todo banco que sí enlaza en Muse se sincroniza automáticamente y alimenta reportes, advertencias y Profit &amp; Loss sin subir nada.</p>
@@ -745,6 +755,7 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
         <div class="step-top"><span class="step-badge">Paso 20</span><h3>Genera el primer Estado de Resultados — y verifica el anti-duplicado</h3></div>
         <p>Pídele al asistente el Estado de Resultados / Profit &amp; Loss del mes en curso — debe salir <strong>de la sincronización automática</strong> de las cuentas enlazadas, sin haber subido estados — y revisa con la clienta, en pantalla:</p>
         <ul>
+          <li>El panel de cuentas conectadas muestra la última sincronización <strong>completada, con fecha y hora</strong>. Si dice «Sincronizando…», la automatización no corrió hasta guardar: vuelve a sincronizar hasta que cierre con estado final y confirma que los totales ya no están en $0 por falta de datos guardados.</li>
           <li>Aparecen los subtotales por fuente: <strong>banco, efectivo y cada plataforma</strong>.</li>
           <li>Negocio y personal van separados, con el combinado al final.</li>
           <li><strong>La prueba de fuego:</strong> busca un cobro de plataforma que ya cayó al banco (un Zelle, un payout de Stripe). Debe aparecer <strong>una sola vez</strong>. Si aparece dos, no está conciliado: márcalo como cruzado contra el depósito y regenera.</li>
