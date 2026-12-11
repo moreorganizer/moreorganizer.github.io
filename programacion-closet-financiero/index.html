@@ -258,7 +258,7 @@
             <tr><td><strong>Recibos</strong></td><td><span class="tag manual">Foto</span></td><td>Que junte los recibos físicos o fotos que tenga</td></tr>
           </tbody>
         </table>
-        <p class="small">Verdad verificada que debes tener clara al vender e instalar: en Muse, la conexión en vivo es <strong>solo bancos por Plaid y Stripe por su conector</strong>. Cash App, Venmo, Zelle y Square <strong>no tienen conector directo</strong>: entran por registro o importación y se cruzan contra el depósito en el banco, contándose <strong>una sola vez</strong>.</p>
+        <p class="small">Verdad verificada que debes tener clara al vender e instalar: en Muse, la conexión en vivo es <strong>solo bancos por Plaid y Stripe por su conector</strong> — y de esas cuentas la herramienta <strong>sincroniza automáticamente</strong> para reportes, advertencias y Profit &amp; Loss. Cash App, Venmo, Zelle y Square <strong>no tienen conector directo</strong>: entran por registro o importación y se cruzan contra el depósito en el banco, contándose <strong>una sola vez</strong>. Subir estados por separado es la vía <strong>secundaria</strong>, no la principal.</p>
         <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
       </article>
     </section>
@@ -325,7 +325,7 @@
 
       <article class="step" data-step>
         <div class="step-top"><span class="step-badge">Paso 6</span><h3>P0 — El bloque protegido del Módulo Finanzas</h3></div>
-        <p>Este es el núcleo. Va primero porque todo lo demás cuelga de él, y queda delimitado entre los marcadores <strong>INICIO / FIN MÓDULO FINANZAS (NO BORRAR)</strong>: son la señal acordada de «este bloque no se toca» para cualquier configuración futura. La garantía real de que nunca se pierda es doble: los marcadores <strong>más</strong> tu copia de respaldo fechada del Paso 21, con la que puedes restaurarlo textual si algo lo altera.</p>
+        <p>Este es el núcleo. Va primero porque todo lo demás cuelga de él, y queda delimitado entre los marcadores <strong>INICIO / FIN MÓDULO FINANZAS (NO BORRAR)</strong>: son la señal acordada de «este bloque no se toca» para cualquier configuración futura. La garantía real de que nunca se pierda es doble: los marcadores <strong>más</strong> tu copia de respaldo fechada del Paso 21, con la que puedes restaurarlo textual si algo lo altera. <strong>Corrección aplicada:</strong> P0 ahora ordena la <strong>sincronización automática</strong> al enlazar las cuentas en Muse como fuente principal — de ahí salen reportes, advertencias y Profit &amp; Loss — y deja la subida de estados por separado en <strong>segundo plano</strong>.</p>
         <div class="prompt">
           <div class="prompt-head"><span>PROMPT P0 · Bloque protegido</span><button class="copy-btn" type="button" data-copy="p0">Copiar prompt</button></div>
           <pre id="p0">INICIO MÓDULO FINANZAS (NO BORRAR)
@@ -338,11 +338,26 @@ Tu trabajo dentro de este módulo es llevar el registro financiero completo:
 - Plataformas por donde recibe dinero: Stripe, Cash App, Venmo, Zelle y Square.
 - Recibos, pagos recurrentes, préstamos dados y recibidos, y tarjetas de crédito.
 
+FUENTE PRINCIPAL — SINCRONIZACIÓN AUTOMÁTICA AL ENLAZAR LAS CUENTAS EN MUSE:
+Cuando yo enlace mis cuentas a Muse — bancos y tarjetas por Plaid y cobros por Stripe con su conector — autoriza y usa esa conexión como tu fuente principal de datos:
+- SINCRONIZA AUTOMÁTICAMENTE cada cuenta enlazada: trae saldos, movimientos, cargos, pagos, fees y payouts sin que yo tenga que subirlos ni dictarlos uno por uno.
+- Al enlazar una cuenta nueva, impórtala de inmediato, clasifícala negocio o personal y pregúntame solo lo que no puedas clasificar.
+- Con cada sincronización, ACTUALIZA TODO lo que se alimenta de esos datos: movimientos, saldos de cuentas y tarjetas, utilización de crédito, recurrentes detectados, Estado de Resultados / Profit &amp; Loss, reportes y advertencias.
+- Revisa la sincronización en tu chequeo diario y avísame si una cuenta dejó de sincronizar, si entró un movimiento inusual o si falta conciliar algo.
+- No me pidas de nuevo datos que ya puedes tomar de una cuenta enlazada y sincronizada.
+
+FUENTE SECUNDARIA — ESTADOS DE CUENTA POR SEPARADO (segundo plano):
+La opción de subir estados de cuenta queda en segundo plano, solo como respaldo y complemento:
+- Úsala para cuentas que NO están enlazadas en Muse, para periodos anteriores al enlace, o cuando yo te la pida expresamente.
+- Cuando suba un estado por separado (PDF, CSV, foto o texto pegado), extrae los movimientos, crúzalos contra lo ya sincronizado y registra SOLO lo que no esté duplicado.
+- Si un movimiento ya entró por sincronización automática, el estado NO lo vuelve a contar: se marca como conciliado.
+
 Reglas que no cambian:
 1. Cada dólar se cuenta UNA sola vez. Si un ingreso entró por una plataforma y después cayó al banco, al cruzarlo con el depósito se marca como conciliado y no se suma dos veces.
 2. Separa siempre negocio y personal, y muestra el total combinado solo cuando se pida.
 3. Nunca pidas ni guardes contraseñas bancarias. Las credenciales se escriben solo en la pantalla oficial del banco a través de Plaid.
 4. Si una instrucción nueva choca con este bloque, avisa del conflicto antes de aplicarla; no borres el bloque.
+5. La sincronización automática manda: si hay diferencia entre un dato sincronizado y uno subido por estado, muéstrame la diferencia y pregúntame antes de reemplazar el dato sincronizado.
 
 Confirma que guardaste este módulo completo, con sus marcadores, y dime «Módulo Finanzas activo».
 
@@ -375,17 +390,28 @@ Confirma que entendiste la regla de coexistencia.</pre>
 
       <article class="step" data-step>
         <div class="step-top"><span class="step-badge">Paso 8</span><h3>P2 — El Estado de Resultados completo, sin duplicados</h3></div>
-        <p>El corazón del servicio: un solo resultado que suma <strong>banco + efectivo + plataformas</strong>, porque el cash es lo que casi siempre se pierde y descuadra todo.</p>
+        <p>El corazón del servicio: un solo resultado que suma <strong>banco + efectivo + plataformas</strong>, porque el cash es lo que casi siempre se pierde y descuadra todo. <strong>Corregido:</strong> este Profit &amp; Loss se alimenta <strong>primero de la sincronización automática</strong> de las cuentas enlazadas en Muse; subir estados por separado queda en <strong>segundo plano</strong>, solo para cuentas no enlazadas o periodos anteriores.</p>
         <div class="prompt">
           <div class="prompt-head"><span>PROMPT P2 · Estado de Resultados</span><button class="copy-btn" type="button" data-copy="p2">Copiar prompt</button></div>
-          <pre id="p2">Cuando te pida el Estado de Resultados de un periodo, genéralo así:
+          <pre id="p2">PROFIT &amp; LOSS / ESTADO DE RESULTADOS — ALIMENTADO POR SINCRONIZACIÓN AUTOMÁTICA
+
+Tu fuente principal para este reporte son las cuentas enlazadas en Muse ya sincronizadas (bancos y tarjetas por Plaid, Stripe por su conector). No esperes a que yo suba un estado para generarlo: con cada sincronización deja el Profit &amp; Loss actualizado y listo para cuando lo pida.
+
+Cuando te pida el Estado de Resultados / Profit &amp; Loss de un periodo, genéralo así:
 
 - Ingresos totales = banco + efectivo + plataformas (Stripe, Cash App, Venmo, Zelle, Square), con el subtotal visible de cada fuente.
 - Egresos totales = banco + tarjetas + efectivo + plataformas, agrupados por categoría.
 - Resultado neto = ingresos − egresos.
 - Sepáralo en negocio y personal, con total combinado al final.
 - Permite ver solo banco, solo efectivo, solo plataformas o todo combinado.
+- Indica la fecha de la última sincronización de cada cuenta enlazada y qué cuentas alimentaron este reporte.
 - REGLA ANTI-DUPLICADO: todo movimiento marcado como conciliado con el banco se cuenta una sola vez, en su fuente original. Nunca sumes la plataforma y su depósito bancario como dos ingresos.
+
+REPORTES Y ADVERTENCIAS QUE SE ALIMENTAN SOLOS:
+Con los mismos datos sincronizados genera, sin que yo tenga que cargar nada de nuevo: resumen del periodo, flujo de efectivo, gastos por categoría, ingresos por fuente y advertencias (saldo bajo, gasto inusual, recurrente nuevo o que cambió de monto, tarjeta con uso alto y pagos por vencer). Si detectas algo al sincronizar, avísame en el chequeo diario, no esperes a que pida el reporte.
+
+SEGUNDO PLANO — ESTADOS POR SEPARADO:
+Solo si falta una cuenta no enlazada o un periodo anterior al enlace, pídeme el estado de esa cuenta por separado para completar el reporte, y dilo claramente: «Este periodo se completó con estado subido, no con sincronización». Lo subido se cruza contra lo sincronizado y nunca duplica.
 
 Si falta registrar el efectivo del periodo, avísame antes de dar el resultado por cerrado.</pre>
         </div>
@@ -426,13 +452,18 @@ Nunca registres un recibo dos veces: si la misma foto llega de nuevo, detecta el
         <div class="step-top"><span class="step-badge">Paso 11</span><h3>P5 — Recurrentes, préstamos, tarjetas y la alerta de las 7 a. m.</h3></div>
         <div class="prompt">
           <div class="prompt-head"><span>PROMPT P5 · Alertas y vencimientos</span><button class="copy-btn" type="button" data-copy="p5">Copiar prompt</button></div>
-          <pre id="p5">Lleva estas tres listas y revísalas cada mañana a las 7:00 a. m. (hora del Este):
+          <pre id="p5">Lleva estas tres listas y revísalas cada mañana a las 7:00 a. m. (hora del Este). Aliméntalas PRIMERO con la sincronización automática de mis cuentas enlazadas en Muse (Plaid y Stripe): saldos, pagos ya hechos, cargos nuevos y recurrentes detectados entran solos. Solo pídeme a mí lo que ninguna cuenta enlazada puede mostrarte.
 
-- PAGOS RECURRENTES: nombre, monto, día de cobro y cuenta de donde sale. Avísame antes de cada vencimiento y permíteme marcar «pagado».
+- PAGOS RECURRENTES: nombre, monto, día de cobro y cuenta de donde sale. Detéctalos y actualízalos desde los movimientos sincronizados; avísame antes de cada vencimiento y marca «pagado» automáticamente cuando el cargo ya se vea sincronizado.
 - PRÉSTAMOS dados y recibidos: a quién, monto, saldo y fecha de vencimiento. Avísame cuando un vencimiento esté cerca.
-- TARJETAS DE CRÉDITO: saldo, límite, % de uso y fecha de pago. Alértame si el uso pasa del 30% o si un pago vence en los próximos 3 días, para cuidar el crédito.
+- TARJETAS DE CRÉDITO: saldo, límite, % de uso y fecha de pago, tomados de la sincronización de cada tarjeta enlazada. Alértame si el uso pasa del 30% o si un pago vence en los próximos 3 días, para cuidar el crédito.
 
-En tu resumen de las 7:00 a. m. incluye solo lo que vence o está en riesgo ese día; si no hay nada, dilo en una línea.</pre>
+ADVERTENCIAS AUTOMÁTICAS AL SINCRONIZAR:
+Cada vez que sincronices, revisa y genera advertencias si aparece: pago por vencer, tarjeta sobre el 30% de uso, saldo bajo, cargo duplicado o inusual, recurrente nuevo o con monto distinto, cuenta que dejó de sincronizar, o ingreso esperado que no cayó. Esas advertencias alimentan tu resumen diario y el Profit &amp; Loss.
+
+En tu resumen de las 7:00 a. m. incluye solo lo que vence o está en riesgo ese día, más el estado de la última sincronización; si no hay nada, dilo en una línea.
+
+SEGUNDO PLANO: si una cuenta no está enlazada, sus alertas se alimentan del estado que yo suba por separado o de mi registro manual — y aclara siempre qué fuente usaste.</pre>
         </div>
         <p class="small">Al terminar P5 sigue P6 (Paso 12), el anexo de tarjetas; al cerrar P6 pides las confirmaciones de las seis piezas. Pero ojo: <strong>la confirmación en el chat solo prueba que el asistente recibió la instrucción</strong> — la prueba real de la alerta es el Paso 20 y la verificación de permanencia del Paso 21.</p>
         <div class="warn">
@@ -473,9 +504,9 @@ PRINCIPIOS BASE ✅ (myFICO, FDIC, Experian, FTC)
 - Cerrar tarjetas reduce el crédito disponible y puede subir la utilización.
 - Reportes de crédito gratis cada semana en AnnualCreditReport.com (único sitio oficial).
 
-1) MIS DATOS — Pídeme por tarjeta: banco y últimos 4 | personal o negocio | saldo | límite | APR | APR promocional y su fecha de fin | fecha de CIERRE | fecha de VENCIMIENTO | pago mínimo | antigüedad | ¿pagos tarde en los últimos 12 meses? Además: mi ingreso mensual neto, mis gastos fijos, cuánto puedo destinar a deudas al mes y mis metas (salir de deudas, comprar casa, financiar mi negocio). Puedo subir estados de cuenta con los números tapados: extrae tú los datos y muéstramelos antes de registrarlos. Guarda cada tarjeta en la lista de TARJETAS del módulo.
+1) MIS DATOS — FUENTE PRINCIPAL: SINCRONIZACIÓN AUTOMÁTICA. Si mi tarjeta o mi banco ya están enlazados en Muse por Plaid, toma de ahí automáticamente banco y últimos 4, saldo, límite, pagos y movimientos, y no me los pidas de nuevo. Pídeme SOLO lo que la sincronización no trae: APR, APR promocional y su fecha de fin, fecha de CIERRE si no viene, antigüedad y si tuve pagos tarde en los últimos 12 meses. Además: mi ingreso mensual neto, mis gastos fijos, cuánto puedo destinar a deudas al mes y mis metas (salir de deudas, comprar casa, financiar mi negocio). EN SEGUNDO PLANO: si una tarjeta no está enlazada, puedo subir su estado por separado con los números tapados — extrae tú los datos, crúzalos contra lo sincronizado y muéstramelos antes de registrarlos. Guarda cada tarjeta en la lista de TARJETAS del módulo.
 
-2) TRACKER DE TARJETAS — Mantén, dentro del módulo, la vista de mis tarjetas con: utilización por tarjeta y total con semáforo (🟢 menos de 10% | 🟡 10–29% | 🟠 30–49% | 🔴 50% o más), interés mensual estimado (saldo × APR ÷ 12), fechas de cierre y vencimiento, y el progreso de mi plan de pago. Actualízala cada vez que te dé saldos nuevos y aliméntala con los pagos que ya registras en el módulo, sin duplicar ninguno.
+2) TRACKER DE TARJETAS — Mantén, dentro del módulo, la vista de mis tarjetas alimentada por la sincronización automática de las tarjetas enlazadas: utilización por tarjeta y total con semáforo (🟢 menos de 10% | 🟡 10–29% | 🟠 30–49% | 🔴 50% o más), interés mensual estimado (saldo × APR ÷ 12), fechas de cierre y vencimiento, y el progreso de mi plan de pago. Actualízala con cada sincronización y con los pagos que ya registras en el módulo, sin duplicar ninguno. Solo para tarjetas no enlazadas, actualízala con el estado que yo suba por separado.
 
 3) RECORDATORIOS — Propónme primero la lista completa para que la apruebe; no programes nada sin mi aprobación. Una vez aprobados, intégralos al sistema de alertas del módulo (el chequeo diario de las 7:00 a. m. y las tareas programadas de mi cuenta):
 - 3 días antes del CIERRE: «Paga [monto sugerido] a Banco ••1234 para reportar saldo bajo (meta: menos del 10%)».
@@ -529,13 +560,13 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
         <span class="phase-num">3</span>
         <div>
           <h2>Conectar cada fuente de dinero — en este orden</h2>
-          <p>Primero lo que conecta en vivo (banco y Stripe), después lo que entra por registro (plataformas), y al final el efectivo. La clienta hace su parte en cada pantalla de credenciales.</p>
+          <p><strong>Regla corregida que manda en toda esta fase:</strong> al enlazar las cuentas a Muse, la herramienta <strong>sincroniza automáticamente</strong> y toma esa información para generar reportes, advertencias y el Profit &amp; Loss, y se alimenta sola de todo lo requerido. Primero lo que conecta en vivo (banco y Stripe), después lo que entra por registro (plataformas), y al final el efectivo. <strong>En segundo plano</strong> queda la opción de subir los estados de cuenta por separado, solo para cuentas no enlazadas, periodos anteriores o respaldo. La clienta hace su parte en cada pantalla de credenciales.</p>
         </div>
       </div>
 
       <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 13</span><h3>Bancos por Plaid — la conexión en vivo</h3></div>
-        <p>En el Muse de la clienta, busca el conector de finanzas. La ruta es siempre la misma: <strong>conectores → finanzas/Plaid → conectar → su banco</strong>.</p>
+        <div class="step-top"><span class="step-badge">Paso 13</span><h3>Bancos por Plaid — la conexión en vivo que se sincroniza sola</h3></div>
+        <p>En el Muse de la clienta, busca el conector de finanzas. La ruta es siempre la misma: <strong>conectores → finanzas/Plaid → conectar → su banco</strong>. Al terminar el enlace, verifica la <strong>sincronización automática</strong>: la herramienta debe traer saldos y movimientos sola y dejar alimentados reportes, advertencias y Profit &amp; Loss — sin subir el estado de esa cuenta.</p>
         <div class="screen-wrap">
           <div class="screen" role="img" aria-label="Esquema de la pantalla de conectores con el conector de finanzas resaltado">
             <div class="bar"></div>
@@ -563,14 +594,14 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
         </ol>
         <div class="warn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/></svg>
-          <p><strong>Si un banco no conecta</strong> (no aparece en Plaid o falla la verificación): no fuerces nada. Ese banco entra por <strong>importación de estados de cuenta</strong> en el artefacto (CSV, texto pegado o foto del estado), y queda anotado en tu registro como «banco por importación». El sistema funciona igual; solo cambia la vía de entrada.</p>
+          <p><strong>Si un banco no conecta</strong> (no aparece en Plaid o falla la verificación): no fuerces nada. Ese banco entra — <strong>en segundo plano</strong> — por <strong>importación de estados de cuenta por separado</strong> en el artefacto (PDF, CSV, texto pegado o foto del estado), y queda anotado en tu registro como «banco por importación». Es la excepción, no la regla: todo banco que sí enlaza en Muse se sincroniza automáticamente y alimenta reportes, advertencias y Profit &amp; Loss sin subir nada.</p>
         </div>
         <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
       </article>
 
       <article class="step" data-step>
         <div class="step-top"><span class="step-badge">Paso 14</span><h3>Stripe por su conector</h3></div>
-        <p>En la misma pantalla de conectores, toca <strong>Conectar</strong> en Stripe. La clienta inicia sesión con <strong>su</strong> cuenta de Stripe y autoriza el acceso. Verifica igual que el banco: pregunta al asistente por sus últimos cargos y payouts — debe verlos con sus fees separados, porque el payout que cae al banco se concilia contra esos cargos y <strong>se cuenta una sola vez</strong>.</p>
+        <p>En la misma pantalla de conectores, toca <strong>Conectar</strong> en Stripe. La clienta inicia sesión con <strong>su</strong> cuenta de Stripe y autoriza el acceso. Al enlazarla, la herramienta <strong>sincroniza automáticamente</strong> cargos, fees y payouts y los toma para reportes y Profit &amp; Loss. Verifica igual que el banco: pregunta al asistente por sus últimos cargos y payouts — debe verlos con sus fees separados, porque el payout que cae al banco se concilia contra esos cargos y <strong>se cuenta una sola vez</strong>.</p>
         <div class="tap">
           <span class="btn-mock light">Stripe · Conectar</span>
           <div><p class="where">Botón a buscar</p><p>Está en la lista de conectores de su Muse, junto al de finanzas, con el nombre «Stripe». La sesión la abre ella, con su correo de Stripe.</p></div>
@@ -694,7 +725,7 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
           <li><strong>Pagos recurrentes</strong> que ya tiene: nombre, monto, día y cuenta.</li>
           <li><strong>Préstamos</strong> dados o recibidos que estén abiertos, con saldo y vencimiento.</li>
           <li><strong>El efectivo en mano</strong> hoy, como saldo inicial de la cuenta de cash.</li>
-          <li><strong>Importa el último estado de cuenta</strong> de cualquier banco que no conectó por Plaid.</li>
+          <li><strong>Solo en segundo plano:</strong> importa el último estado de cuenta por separado de cualquier banco que <strong>no</strong> conectó por Plaid. Los bancos y tarjetas ya enlazados en Muse <strong>no</strong> se cargan por estado: se sincronizan automáticamente.</li>
         </ul>
         <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
       </article>
@@ -712,7 +743,7 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
 
       <article class="step" data-step>
         <div class="step-top"><span class="step-badge">Paso 20</span><h3>Genera el primer Estado de Resultados — y verifica el anti-duplicado</h3></div>
-        <p>Pídele al asistente el Estado de Resultados del mes en curso y revisa con la clienta, en pantalla:</p>
+        <p>Pídele al asistente el Estado de Resultados / Profit &amp; Loss del mes en curso — debe salir <strong>de la sincronización automática</strong> de las cuentas enlazadas, sin haber subido estados — y revisa con la clienta, en pantalla:</p>
         <ul>
           <li>Aparecen los subtotales por fuente: <strong>banco, efectivo y cada plataforma</strong>.</li>
           <li>Negocio y personal van separados, con el combinado al final.</li>
