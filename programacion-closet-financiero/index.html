@@ -173,6 +173,14 @@
       .final-note h2{color:#fff;margin:0 0 .6rem;font-size:1.4rem}
       .final-note p{margin:.4rem 0;font-size:.96rem}
       .final-note strong{color:#fff}
+      .disclaimer{margin-top:2rem;background:var(--surface);border:1.5px solid var(--terra);border-radius:16px;padding:1.25rem 1.2rem 1.1rem;box-shadow:var(--shadow)}
+      .disclaimer .disc-kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:0 0 .35rem}
+      .disclaimer h2{margin:0 0 .6rem;font-size:1.3rem;line-height:1.25;color:var(--navy)}
+      .disclaimer p{margin:.45rem 0;font-size:.94rem}
+      .disclaimer ul{margin:.45rem 0 .6rem;padding-left:1.25rem}
+      .disclaimer li{margin:.38rem 0;font-size:.94rem}
+      .disclaimer .disc-close{font-weight:600;color:var(--ink)}
+      .disclaimer .disc-legal{margin-top:.9rem;padding-top:.7rem;border-top:1px solid var(--line-soft);font-size:.82rem;color:var(--ink-soft)}
       footer{max-width:880px;margin:0 auto;padding:0 1rem 2.5rem;color:var(--ink-soft);font-size:.85rem;text-align:center}
     </style>
   </head>
@@ -194,6 +202,7 @@
         <a href="#fase4">4 · El artefacto</a>
         <a href="#fase5">5 · Prueba y entrega</a>
         <a href="#anexos">Zona de anexos</a>
+        <a href="#disclaimer">Disclaimer</a>
       </nav>
     </div>
   </div>
@@ -230,6 +239,7 @@
           <li><strong>La lista de sus fuentes de dinero</strong>: bancos, tarjetas, Stripe, Cash App, Venmo, Zelle, Square y el efectivo que maneja.</li>
           <li><strong>Su teléfono</strong>: los bancos envían códigos de verificación por mensaje o app al conectar.</li>
           <li><strong>Esta guía abierta</strong> en tu propio dispositivo, para ir paso a paso sin salirte de su cuenta.</li>
+          <li><strong>El correo de indicaciones listo para enviar</strong> (Paso 21): si le vas a enviar indicaciones a la clienta para configurar su herramienta, ese email lleva el disclaimer íntegro al final — no se envía sin él.</li>
         </ul>
         <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
       </article>
@@ -803,14 +813,43 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
       </article>
 
       <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 21</span><h3>Respaldo, registro de cambios y entrega</h3></div>
+        <div class="step-top"><span class="step-badge">Paso 21</span><h3>Respaldo, registro de cambios, correo de indicaciones y entrega</h3></div>
         <p>Antes de cerrar la cita:</p>
         <ul>
           <li><strong>Verificación de permanencia:</strong> reabre el chat de instalación y pide <em>«muéstrame el Módulo Finanzas completo, tal como quedó guardado»</em>. Debe salir textual, con sus marcadores INICIO y FIN. Si salió resumido o incompleto, repite P0 antes de entregar.</li>
           <li><strong>Copia de respaldo fechada:</strong> guarda en tu archivo de instaladora una copia de los prompts instalados, con la fecha y el nombre de la clienta. Repite este respaldo <em>antes</em> de cualquier cambio futuro.</li>
           <li><strong>Registro de cambios:</strong> anota fecha, qué se instaló y qué quedó por importación (bancos sin Plaid, plataformas). Una línea por cambio, siempre.</li>
+          <li><strong>Correo de indicaciones — paso obligatorio:</strong> el email donde le envías a la clienta las indicaciones para configurar y empezar a usar su herramienta lleva, <strong>íntegro y sin resumir</strong>, el disclaimer de abajo. Es el mismo texto que va al pie de la página principal de su herramienta (Resumen) y al final del documento del Profit &amp; Loss. Si el correo se envía <em>antes</em> de la cita de instalación, con las indicaciones previas, la regla es la misma.</li>
           <li><strong>Entrega:</strong> la clienta se queda con su artefacto funcionando y su asistente programado. Tú te quedas con esta guía, los prompts y el registro. Ella no configura nada: cualquier ajuste futuro lo haces tú, anexando en la Zona de anexos.</li>
         </ul>
+        <div class="warn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/></svg>
+          <p><strong>Este correo NO se envía sin el disclaimer.</strong> Antes de tocar «Enviar», verifica que el texto completo esté pegado al final del email, después de las indicaciones — sin acortarlo, sin parafrasearlo y sin moverlo a un adjunto. Si falta, el correo no sale. Anota en tu registro: fecha del envío y «disclaimer incluido».</p>
+        </div>
+        <p>Copia el correo completo con su botón, completa los datos entre <span style="color:var(--terra);font-weight:700">[CORCHETES]</span> y las indicaciones de esa clienta, y envíalo tal como queda — con el disclaimer cerrando el mensaje:</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>EMAIL DE INDICACIONES · Con disclaimer obligatorio</span><button class="copy-btn" type="button" data-copy="email-indicaciones">Copiar email</button></div>
+          <pre id="email-indicaciones">Asunto: Indicaciones para configurar tu Clóset Financiero
+
+Hola, <span class="fill-in">[NOMBRE DE LA CLIENTA]</span>:
+
+Aquí van las indicaciones para configurar y empezar a usar tu herramienta Tu Clóset Financiero:
+
+<span class="fill-in">[PEGA AQUÍ LAS INDICACIONES DE ESTA CLIENTA: fecha y hora de la cita de configuración, qué debe tener a la mano — su dispositivo, su cuenta de Muse abierta, su teléfono para los códigos de su banco y la lista de sus cuentas y aplicaciones de pago — y cualquier paso previo que le corresponda.]</span>
+
+Recuerda: tus contraseñas del banco las escribes tú, directamente en la pantalla oficial de tu banco. Nunca las compartas por correo ni por chat.
+
+— — —
+
+AVISO IMPORTANTE — LÉELO ANTES DE USAR ESTA HERRAMIENTA
+Tu Clóset Financiero es una herramienta educativa y de organización, creada para ayudarte a llevar tu agenda financiera y a colaborar con el orden de tus finanzas personales y de tu negocio.
+• No somos contadores públicos certificados (CPA): ni esta herramienta ni quien la instala ejercen la contabilidad pública, ni emiten opiniones, auditorías ni garantías sobre estados financieros.
+• No sustituye un servicio profesional de bookkeeping detallado: los reportes que genera son para tu control y planificación interna, a partir de la información de tus cuentas y de lo que tú registres; verifica siempre tus cifras contra tus estados oficiales.
+• No es asesoría legal, fiscal ni financiera: nada de lo que muestra es una recomendación para tu caso particular ni crea una relación de cliente con un CPA, abogado o asesor. Las decisiones financieras y el cumplimiento de tus obligaciones con el IRS y el estado son tu responsabilidad.
+• Para tu declaración de impuestos y decisiones importantes, consulta a un CPA, un preparador autorizado (con PTIN) o un abogado de tu elección.
+Al usar esta herramienta aceptas que su propósito es educativo y de organización.</pre>
+        </div>
+        <p class="small">Base de este texto, para ti como instaladora: Capítulo 473 de Florida — el §473.322 protege el título CPA y su excepción (1)(c) permite servicios con habilidades contables sin expresión de opinión por personas no-CPA; el bookkeeping no es actividad licenciada en Florida — y, en lo federal, la información educativa general no es práctica ante el IRS bajo la Circular 230 ni asesoría de inversión regulada. Por eso el disclaimer no usa títulos protegidos ni promete asesoría: describe la herramienta como lo que es, educativa y de organización.</p>
         <div class="ok-note"><p><strong>Instalación completa</strong> cuando los 21 pasos están marcados arriba. Si alguno quedó pendiente (un banco por importación, un Stripe que no aplica), debe estar escrito en tu registro — pendiente anotado no es pendiente olvidado.</p></div>
         <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
       </article>
@@ -862,6 +901,20 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
       <p>Tú vendes la <strong>instalación y la programación</strong>: el asistente de la clienta queda con el Módulo Finanzas activo, su banco por Plaid y su Stripe conectados en su propio Muse, sus plataformas y su efectivo registrados y conciliados, y su artefacto funcionando como su Clóset Financiero completo.</p>
       <p>La clienta recibe <strong>solo uso</strong>. Los prompts, esta guía y los ajustes son <strong>solo tuyos</strong>.</p>
     </div>
+
+    <section class="disclaimer" id="disclaimer" aria-label="Aviso importante — disclaimer de Tu Clóset Financiero">
+      <p class="disc-kicker">Al pie de la página principal · Y en el correo de indicaciones</p>
+      <h2>AVISO IMPORTANTE — LÉELO ANTES DE USAR ESTA HERRAMIENTA</h2>
+      <p>Tu Clóset Financiero es una herramienta educativa y de organización, creada para ayudarte a llevar tu agenda financiera y a colaborar con el orden de tus finanzas personales y de tu negocio.</p>
+      <ul>
+        <li>No somos contadores públicos certificados (CPA): ni esta herramienta ni quien la instala ejercen la contabilidad pública, ni emiten opiniones, auditorías ni garantías sobre estados financieros.</li>
+        <li>No sustituye un servicio profesional de bookkeeping detallado: los reportes que genera son para tu control y planificación interna, a partir de la información de tus cuentas y de lo que tú registres; verifica siempre tus cifras contra tus estados oficiales.</li>
+        <li>No es asesoría legal, fiscal ni financiera: nada de lo que muestra es una recomendación para tu caso particular ni crea una relación de cliente con un CPA, abogado o asesor. Las decisiones financieras y el cumplimiento de tus obligaciones con el IRS y el estado son tu responsabilidad.</li>
+        <li>Para tu declaración de impuestos y decisiones importantes, consulta a un CPA, un preparador autorizado (con PTIN) o un abogado de tu elección.</li>
+      </ul>
+      <p class="disc-close">Al usar esta herramienta aceptas que su propósito es educativo y de organización.</p>
+      <p class="disc-legal">Este es el texto oficial del disclaimer: va al pie de la página principal de la herramienta de la clienta, al final del documento del Profit &amp; Loss y, íntegro, en el correo de indicaciones del Paso 21 — ese correo no se envía sin él.</p>
+    </section>
   </main>
 
   <footer>Guía maestra de instalación · MORE Administrative Services · Material privado de la instaladora — no se entrega a clientas.</footer>
@@ -876,10 +929,11 @@ Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si cho
           if(!target) return;
           var text = target.innerText;
           function done(){
-            var original = 'Copiar';
+            var original = btn.getAttribute('data-label') || btn.textContent;
+            if(!btn.getAttribute('data-label')) btn.setAttribute('data-label', original);
             btn.textContent = '¡Copiado!';
             btn.classList.add('copied');
-            setTimeout(function(){ btn.textContent = btn.getAttribute('data-copy') === 'anexo' ? 'Copiar formato' : 'Copiar prompt'; btn.classList.remove('copied'); }, 2200);
+            setTimeout(function(){ btn.textContent = original; btn.classList.remove('copied'); }, 2200);
           }
           if(navigator.clipboard && navigator.clipboard.writeText){
             navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
