@@ -182,9 +182,9 @@
     <div class="topbar-in">
       <div class="topbar-row">
         <span class="topbar-title">Programación — Tu Clóset Financiero</span>
-        <span class="topbar-count" id="countLabel">0 de 20 pasos</span>
+        <span class="topbar-count" id="countLabel">0 de 21 pasos</span>
       </div>
-      <div class="track" role="progressbar" aria-label="Progreso de la instalación" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progressBar"><div class="fill" id="progressFill"></div></div>
+      <div class="track" role="progressbar" aria-label="Progreso de la instalación" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" id="progressBar"><div class="fill" id="progressFill"></div></div>
       <nav class="phases" aria-label="Fases de la instalación">
         <a href="#fase0">0 · Preparación</a>
         <a href="#fase1">1 · Abrir el espacio</a>
@@ -239,7 +239,7 @@
         <p>Explícale a la clienta, con estas palabras si quieres: <em>«Tus contraseñas del banco las escribes tú, directamente en la pantalla de tu banco. Ni yo ni el chat las vemos, y nunca se pegan en ninguna conversación».</em></p>
         <div class="warn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/></svg>
-          <p><strong>Nunca</strong> pidas, recibas ni escribas la contraseña bancaria de una clienta — ni en el chat, ni en un papel, ni en esta guía. La conexión del banco pasa por <strong>Plaid</strong>, que abre la pantalla oficial del banco: la clienta entra ahí, con su banco, y Plaid devuelve solo lectura de movimientos. Si alguna pantalla te pide pegar una «clave» o «API key» en el chat, <strong>detente</strong>: esa no es la ruta correcta. La ruta correcta cuando una plataforma pide clave es la <strong>tarjeta segura de claves</strong> — el procedimiento completo está en el Paso 16, sección «Tarjeta segura de claves».</p>
+          <p><strong>Nunca</strong> pidas, recibas ni escribas la contraseña bancaria de una clienta — ni en el chat, ni en un papel, ni en esta guía. La conexión del banco pasa por <strong>Plaid</strong>, que abre la pantalla oficial del banco: la clienta entra ahí, con su banco, y Plaid devuelve solo lectura de movimientos. Si alguna pantalla te pide pegar una «clave» o «API key» en el chat, <strong>detente</strong>: esa no es la ruta correcta. La ruta correcta cuando una plataforma pide clave es la <strong>tarjeta segura de claves</strong> — el procedimiento completo está en el Paso 17, sección «Tarjeta segura de claves».</p>
         </div>
         <p class="small">Lo que sí se «guarda»: la autorización queda guardada en la cuenta de Muse de la clienta (su conexión activa), no como una clave escrita en ningún documento.</p>
         <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
@@ -308,7 +308,7 @@
           <span class="btn-mock">＋ Chat nuevo</span>
           <div><p class="where">Botón a buscar</p><p>Está arriba en la barra lateral, con ese nombre. En computadora también puedes empezar un chat vacío desde la pantalla principal.</p></div>
         </div>
-        <p>Nómbralo mentalmente como el chat de instalación: aquí pegas P0 a P5, uno por uno, esperando la respuesta de cada uno antes de pegar el siguiente.</p>
+        <p>Nómbralo mentalmente como el chat de instalación: aquí pegas P0 a P6, uno por uno, esperando la respuesta de cada uno antes de pegar el siguiente.</p>
         <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
       </article>
     </section>
@@ -325,7 +325,7 @@
 
       <article class="step" data-step>
         <div class="step-top"><span class="step-badge">Paso 6</span><h3>P0 — El bloque protegido del Módulo Finanzas</h3></div>
-        <p>Este es el núcleo. Va primero porque todo lo demás cuelga de él, y queda delimitado entre los marcadores <strong>INICIO / FIN MÓDULO FINANZAS (NO BORRAR)</strong>: son la señal acordada de «este bloque no se toca» para cualquier configuración futura. La garantía real de que nunca se pierda es doble: los marcadores <strong>más</strong> tu copia de respaldo fechada del Paso 20, con la que puedes restaurarlo textual si algo lo altera.</p>
+        <p>Este es el núcleo. Va primero porque todo lo demás cuelga de él, y queda delimitado entre los marcadores <strong>INICIO / FIN MÓDULO FINANZAS (NO BORRAR)</strong>: son la señal acordada de «este bloque no se toca» para cualquier configuración futura. La garantía real de que nunca se pierda es doble: los marcadores <strong>más</strong> tu copia de respaldo fechada del Paso 21, con la que puedes restaurarlo textual si algo lo altera.</p>
         <div class="prompt">
           <div class="prompt-head"><span>PROMPT P0 · Bloque protegido</span><button class="copy-btn" type="button" data-copy="p0">Copiar prompt</button></div>
           <pre id="p0">INICIO MÓDULO FINANZAS (NO BORRAR)
@@ -434,277 +434,26 @@ Nunca registres un recibo dos veces: si la misma foto llega de nuevo, detecta el
 
 En tu resumen de las 7:00 a. m. incluye solo lo que vence o está en riesgo ese día; si no hay nada, dilo en una línea.</pre>
         </div>
-        <p class="small">Al terminar P5, pide las confirmaciones de las cinco piezas: módulo, coexistencia, Estado de Resultados, efectivo/recibos y alertas. Si falta alguna, repite solo ese prompt. Pero ojo: <strong>la confirmación en el chat solo prueba que el asistente recibió la instrucción</strong> — la prueba real de la alerta es el Paso 19 y la verificación de permanencia del Paso 20.</p>
+        <p class="small">Al terminar P5 sigue P6 (Paso 12), el anexo de tarjetas; al cerrar P6 pides las confirmaciones de las seis piezas. Pero ojo: <strong>la confirmación en el chat solo prueba que el asistente recibió la instrucción</strong> — la prueba real de la alerta es el Paso 20 y la verificación de permanencia del Paso 21.</p>
         <div class="warn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/></svg>
           <p><strong>La alerta de las 7:00 a. m. no queda instalada por pegar el prompt.</strong> P5 le da la instrucción al asistente; para que el chequeo ocurra cada mañana tiene que existir la tarea programada diaria en su Muse. Al final de la instalación, pídele al asistente que confirme que el chequeo de las 7:00 a. m. quedó <strong>programado</strong> (no solo entendido), y anota en tu registro cómo quedó. Si en su cuenta no se puede programar, díselo claro a la clienta: su resumen se genera cuando ella lo pida al abrir el día, y no lo vendas como automático.</p>
         </div>
         <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
       </article>
-    </section>
-
-    <!-- ============ FASE 3 ============ -->
-    <section class="phase" id="fase3">
-      <div class="phase-head">
-        <span class="phase-num">3</span>
-        <div>
-          <h2>Conectar cada fuente de dinero — en este orden</h2>
-          <p>Primero lo que conecta en vivo (banco y Stripe), después lo que entra por registro (plataformas), y al final el efectivo. La clienta hace su parte en cada pantalla de credenciales.</p>
-        </div>
-      </div>
 
       <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 12</span><h3>Bancos por Plaid — la conexión en vivo</h3></div>
-        <p>En el Muse de la clienta, busca el conector de finanzas. La ruta es siempre la misma: <strong>conectores → finanzas/Plaid → conectar → su banco</strong>.</p>
-        <div class="screen-wrap">
-          <div class="screen" role="img" aria-label="Esquema de la pantalla de conectores con el conector de finanzas resaltado">
-            <div class="bar"></div>
-            <div class="row"><span class="dot"></span>Correo</div>
-            <div class="row"><span class="dot"></span>Calendario</div>
-            <div class="row hot"><span class="dot"></span>Finanzas (Plaid) → Conectar</div>
-            <div class="row"><span class="dot"></span>Stripe → Conectar</div>
-            <p class="caption">Esquema: pantalla de conectores de su Muse.</p>
-          </div>
-          <div class="screen" role="img" aria-label="Esquema de la pantalla segura de Plaid donde la clienta elige su banco">
-            <div class="bar"></div>
-            <div class="row hot"><span class="dot"></span>Busca y elige SU banco</div>
-            <div class="row"><span class="dot"></span>Usuario del banco — lo escribe ella</div>
-            <div class="row"><span class="dot"></span>Contraseña — la escribe ella</div>
-            <div class="row"><span class="dot"></span>Código de verificación a su teléfono</div>
-            <p class="caption">Esquema: pantalla de Plaid / de su banco. Tú no tocas nada aquí.</p>
-          </div>
-        </div>
-        <ol style="margin:.4rem 0 .6rem;padding-left:1.3rem">
-          <li>Toca <strong>Conectar</strong> en el conector de finanzas (Plaid).</li>
-          <li>Se abre la pantalla segura de Plaid: <strong>entrégale el dispositivo a la clienta</strong>. Ella busca su banco, escribe sus credenciales y aprueba el código de verificación.</li>
-          <li>Ella elige las cuentas a compartir (corriente, ahorros, tarjetas de ese banco) y confirma. La conexión es de <strong>solo lectura</strong>.</li>
-          <li>Devuélvete el dispositivo y verifica: pídele al asistente <em>«¿Qué cuentas bancarias ves conectadas y cuál es el saldo de cada una?»</em>. Debe nombrarlas correctamente.</li>
-          <li>Repite por cada banco adicional que tenga.</li>
-        </ol>
-        <div class="warn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/></svg>
-          <p><strong>Si un banco no conecta</strong> (no aparece en Plaid o falla la verificación): no fuerces nada. Ese banco entra por <strong>importación de estados de cuenta</strong> en el artefacto (CSV, texto pegado o foto del estado), y queda anotado en tu registro como «banco por importación». El sistema funciona igual; solo cambia la vía de entrada.</p>
-        </div>
-        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
-      </article>
-
-      <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 13</span><h3>Stripe por su conector</h3></div>
-        <p>En la misma pantalla de conectores, toca <strong>Conectar</strong> en Stripe. La clienta inicia sesión con <strong>su</strong> cuenta de Stripe y autoriza el acceso. Verifica igual que el banco: pregunta al asistente por sus últimos cargos y payouts — debe verlos con sus fees separados, porque el payout que cae al banco se concilia contra esos cargos y <strong>se cuenta una sola vez</strong>.</p>
-        <div class="tap">
-          <span class="btn-mock light">Stripe · Conectar</span>
-          <div><p class="where">Botón a buscar</p><p>Está en la lista de conectores de su Muse, junto al de finanzas, con el nombre «Stripe». La sesión la abre ella, con su correo de Stripe.</p></div>
-        </div>
-        <p class="small">Si la clienta no usa Stripe, salta este paso y anótalo en tu registro: «Stripe: no aplica».</p>
-        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
-      </article>
-
-      <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 14</span><h3>Cash App, Venmo, Zelle y Square — por registro, cruzadas contra el banco</h3></div>
-        <p>Estas cuatro <strong>no tienen botón de conectar</strong> en Muse — si lo buscas, no lo vas a encontrar, y eso es normal. Entran así:</p>
+        <div class="step-top"><span class="step-badge">Paso 12</span><h3>P6 — Tarjetas de crédito y financiamiento responsable</h3></div>
+        <p>El prompt nuevo entra aquí, en el segmento de todos los prompts, con la continuidad numérica: es <strong>P6</strong> y se pega justo después de P5, antes de pasar a conectar fuentes. Es el anexo de tarjetas que trajiste, <strong>ajustado el 11 de diciembre de 2026</strong> para que viva <strong>dentro</strong> de las instrucciones de Tu Clóset Financiero, con estos ajustes para que no choque con el módulo:</p>
         <ul>
-          <li><strong>Registro directo:</strong> la clienta le dice al asistente cada cobro («me pagaron $150 por Zelle de tal clienta») y queda registrado con su fuente.</li>
-          <li><strong>Importación:</strong> el historial o estado de la app se importa en el artefacto, igual que un estado de cuenta.</li>
-          <li><strong>El cruce:</strong> cuando ese dinero cae a su banco, el movimiento se concilia contra el depósito y el Estado de Resultados lo cuenta <strong>una sola vez</strong> — la plataforma es el origen, el banco solo es la llegada.</li>
+          <li><strong>Ya no renombra al asistente.</strong> Lo de llamarse «MUSE Finanzas» queda fuera: el anexo trabaja dentro del asistente de la clienta, con su Módulo Finanzas activo, sin tocar su nombre, su identidad ni su tono (regla de coexistencia de P1).</li>
+          <li><strong>Un solo sistema, sin duplicados.</strong> Las tarjetas se guardan en la lista de TARJETAS que ya crea P5 y alimentan el Estado de Resultados de P2, con negocio y personal separados — no se crea un tracker aparte.</li>
+          <li><strong>Recordatorios dentro del sistema de alertas del módulo:</strong> se proponen primero para aprobación, se integran al chequeo de las 7:00 a. m. y a las tareas programadas de su cuenta, y no se dan por automáticos si su cuenta no puede programarlos (la misma advertencia de P5, Paso 11).</li>
+          <li><strong>Manda la regla de claves del módulo:</strong> tarjetas solo como «Banco ••1234»; números completos, SSN y contraseñas nunca en el chat.</li>
         </ul>
-        <div class="ok-note"><p><strong>Frase para la clienta:</strong> «Cash App, Venmo, Zelle y Square no se conectan solos como el banco; me dices el cobro o importamos el historial, y cuando cae a tu cuenta se cruza para que no se duplique. Tu resultado sale completo igual.»</p></div>
-        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
-      </article>
-
-      <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 15</span><h3>Efectivo — deja el hábito instalado</h3></div>
-        <p>El cash no se conecta: se <strong>anota en el momento</strong>. Déjale a la clienta la frase exacta que usará con su asistente, y pruébala con ella una vez: <em>«Cash: entraron $80 de la venta de hoy, negocio»</em> / <em>«Cash: salieron $25 de gasolina, negocio»</em>. El asistente lo registra con el subtotal de efectivo del prompt P3.</p>
-        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
-      </article>
-    </section>
-
-    <!-- ============ TARJETA SEGURA DE CLAVES ============ -->
-    <section class="phase" id="claves">
-      <div class="phase-head">
-        <span class="phase-num" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
-        <div>
-          <h2>Tarjeta segura de claves — cómo darle acceso al asistente sin compartir la clave</h2>
-          <p>Esta es la respuesta que buscabas, More, y la regla que aplica a <strong>toda</strong> plataforma: el asistente <strong>nunca</strong> recibe la clave escrita en el chat, en un prompt ni en el artefacto. Recibe acceso por una de tres vías seguras — y cuando tiene que entrar a una plataforma en el navegador y no hay un acceso guardado, Muse presenta en el chat la <strong>tarjeta segura de inicio de sesión</strong>: la dueña escribe ahí su usuario y contraseña, y lo que escribe va <strong>directo a la bóveda segura (Secure Vault)</strong>, sin que el asistente lo vea, lo lea o lo pueda mostrar.</p>
-        </div>
-      </div>
-
-      <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 16</span><h3>Dale acceso por la tarjeta segura — paso a paso</h3></div>
-        <p>Primero ubica qué vía le toca a cada plataforma. No todas usan tarjeta:</p>
-        <table class="tbl">
-          <thead><tr><th>Plataforma</th><th>Vía de acceso</th><th>¿Tarjeta segura?</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Bancos</strong></td><td>Pantalla oficial del banco vía <strong>Plaid</strong> (Paso 12)</td><td>No — <strong>nunca</strong> por tarjeta de claves; entra directo ante su banco</td></tr>
-            <tr><td><strong>Stripe y servicios con conector</strong></td><td>Flujo de conexión en <strong>Settings → Connectors</strong> (Paso 13)</td><td>No — se conectan por su flujo, no por contraseña escrita</td></tr>
-            <tr><td><strong>Plataformas que el asistente abre en el navegador</strong> (sin conector)</td><td><strong>Tarjeta segura de inicio de sesión</strong> en el chat</td><td><strong>Sí — solo ahí se escribe</strong> el usuario y la contraseña</td></tr>
-            <tr><td><strong>Claves de API</strong></td><td><strong>Tarjeta segura de acceso API</strong></td><td>Sí — pero es una tarjeta <strong>aparte</strong>, separada de la de inicio de sesión</td></tr>
-            <tr><td><strong>Cash App · Venmo · Zelle · Square</strong></td><td>Registro / importación (Paso 14)</td><td>No — no entregan clave para el asistente; no inventes una</td></tr>
-          </tbody>
-        </table>
-
-        <div class="screen-wrap">
-          <div class="screen" role="img" aria-label="Esquema de lo que NO se hace: la clave nunca se escribe en la caja del chat">
-            <div class="bar"></div>
-            <div class="inputbox">Aquí NO: nunca pegues la clave en el mensaje del chat…</div>
-            <div class="row"><span class="dot"></span>El chat no es el lugar de las claves</div>
-            <p class="caption">Esquema: la caja del chat nunca recibe contraseñas ni API keys.</p>
-          </div>
-          <div class="screen" role="img" aria-label="Esquema de la tarjeta segura de inicio de sesión con usuario y contraseña ocultos y la casilla de guardar acceso marcada">
-            <div class="bar"></div>
-            <div class="row hot"><span class="dot"></span>Inicio de sesión seguro — [plataforma]</div>
-            <div class="row"><span class="dot"></span>Usuario: lo escribe la dueña</div>
-            <div class="row"><span class="dot"></span>Contraseña: •••••••••••• (oculta)</div>
-            <div class="row hot"><span class="dot"></span>☑ Guardar acceso para próximos ingresos</div>
-            <p class="caption">Esquema aproximado: tarjeta dentro del chat, campos ocultos y casilla de guardar marcada por defecto.</p>
-          </div>
-        </div>
-
-        <p><strong>El procedimiento, en orden:</strong></p>
-        <ol style="margin:.4rem 0 .6rem;padding-left:1.3rem">
-          <li>La dueña le pide a <strong>su</strong> asistente, en <strong>su</strong> Muse, entrar o trabajar en la plataforma — <strong>sin escribir ninguna clave</strong> en ese mensaje.</li>
-          <li>El asistente abre la plataforma en el navegador. Si no hay un acceso guardado, <strong>aparece en el chat la tarjeta segura de inicio de sesión</strong> de esa plataforma. Si la tarjeta <strong>no aparece, detente</strong>: no pegues la clave en el chat «mientras tanto». Sin tarjeta, no hay entrega de clave.</li>
-          <li><strong>La dueña toca la tarjeta y escribe ahí</strong> su usuario y contraseña (campos ocultos, ••••••••). Entrégale el dispositivo: ni tú la dictas, ni queda escrita en el chat, ni en un prompt, ni en esta guía, ni en el artefacto.</li>
-          <li>Lo que escribe va <strong>directo a la bóveda segura (Secure Vault)</strong>: el asistente no lo ve, no lo lee y no lo puede mostrar — solo puede <strong>confirmar que el acceso quedó guardado</strong>.</li>
-          <li><strong>La casilla de guardar viene marcada por defecto:</strong> con ella marcada, el acceso queda guardado para próximos ingresos, siempre con su aprobación. Si la <strong>desmarca</strong>, el acceso se usa <strong>una sola vez</strong> y no se guarda.</li>
-          <li>Al entrar, el navegador <strong>completa el acceso en el momento, con su aprobación</strong>. Si la plataforma pide <strong>código de verificación</strong>, ese código es aparte: <strong>no se guarda</strong> y se aprueba en cada uso.</li>
-          <li><strong>Verifica sin revelar:</strong> pídele <em>«Confirma que ya tienes acceso a [plataforma] y dime qué cuenta ves, sin mostrarme la clave»</em>. Debe nombrar la cuenta correcta. Si en algún momento «repite» la clave en el chat, trátala como comprometida: cámbiala en la plataforma y vuelve a guardarla por la tarjeta.</li>
-          <li><strong>Anota en tu registro de instaladora</strong> solo esto: plataforma, fecha y «acceso guardado por tarjeta segura». <strong>Nunca</strong> anotes el valor de la clave.</li>
-        </ol>
-
-        <div class="tap">
-          <span class="btn-mock">Tarjeta segura de inicio de sesión</span>
-          <div><p class="where">Dónde aparece</p><p><strong>Dentro del chat</strong>, cuando el asistente abre la plataforma en el navegador y no hay un acceso guardado. La dueña la toca y escribe ahí — es el único lugar donde se escribe la contraseña.</p></div>
-        </div>
-
-        <div class="warn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/></svg>
-          <p><strong>Tres errores que invalidan la seguridad:</strong> 1) pegar la clave en el chat para «avanzar rápido», 2) guardarla en un prompt, en el bloque protegido o en la Zona de anexos, 3) que la clienta te la dicte o te la mande por mensaje. En los tres casos la clave ya viajó en texto: hay que cambiarla en la plataforma y repetir el proceso por la tarjeta.</p>
-        </div>
-        <div class="ok-note"><p><strong>Cómo se revoca:</strong> la clienta puede <strong>borrar ese acceso cuando quiera en los ajustes de su app</strong> y <strong>quitar permisos en su página de permisos</strong>. El acceso vive en <strong>su</strong> cuenta — tú no te quedas con ninguna clave de ninguna clienta.</p></div>
-        <p class="small">Frase para la clienta: <em>«Cuando mi asistente necesite entrar a una plataforma, te abre una tarjeta segura en el chat: escribes ahí tu usuario y contraseña una sola vez, eso va directo a la bóveda segura y ni el asistente ni yo lo vemos. Si desmarcas la casilla de guardar, se usa una sola vez y no se guarda».</em></p>
-        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
-      </article>
-    </section>
-
-    <!-- ============ FASE 4 ============ -->
-    <section class="phase" id="fase4">
-      <div class="phase-head">
-        <span class="phase-num">4</span>
-        <div>
-          <h2>El artefacto — su Clóset Financiero ya funcionando</h2>
-          <p>Con los prompts pegados y las fuentes conectadas, abre el artefacto en la cuenta de la clienta y déjalo cargado con su punto de partida.</p>
-        </div>
-      </div>
-
-      <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 17</span><h3>Ábrelo desde su Biblioteca y verifica las pestañas de uso</h3></div>
-        <div class="tap">
-          <span class="btn-mock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Biblioteca</span>
-          <div><p class="where">Dónde está</p><p>En la barra lateral de su Muse. El artefacto vive ahí y en su lista de espacios — privado, en su entorno. No es un link público.</p></div>
-        </div>
-        <p>Ábrelo y confirma que la clienta ve solo las pestañas de uso: <strong>Resumen, Resultados, Movimientos, Recibos, Recurrentes, Préstamos, Tarjetas y Alertas</strong>. Su versión <strong>no</strong> trae guía de instalación ni prompts: eso es solo tuyo.</p>
-        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
-      </article>
-
-      <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 18</span><h3>Primera carga — el punto de partida de esta clienta</h3></div>
-        <p>Carga con ella, en este orden, para que el primer resultado salga bien desde el día uno:</p>
-        <ul>
-          <li><strong>Saldos iniciales</strong> de cada cuenta y tarjeta (saldo y límite en tarjetas).</li>
-          <li><strong>Pagos recurrentes</strong> que ya tiene: nombre, monto, día y cuenta.</li>
-          <li><strong>Préstamos</strong> dados o recibidos que estén abiertos, con saldo y vencimiento.</li>
-          <li><strong>El efectivo en mano</strong> hoy, como saldo inicial de la cuenta de cash.</li>
-          <li><strong>Importa el último estado de cuenta</strong> de cualquier banco que no conectó por Plaid.</li>
-        </ul>
-        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
-      </article>
-    </section>
-
-    <!-- ============ FASE 5 ============ -->
-    <section class="phase" id="fase5">
-      <div class="phase-head">
-        <span class="phase-num">5</span>
-        <div>
-          <h2>Prueba final, respaldo y entrega</h2>
-          <p>No entregues ninguna instalación sin esta prueba. Es tu control de calidad y lo que la clienta ve funcionar por primera vez.</p>
-        </div>
-      </div>
-
-      <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 19</span><h3>Genera el primer Estado de Resultados — y verifica el anti-duplicado</h3></div>
-        <p>Pídele al asistente el Estado de Resultados del mes en curso y revisa con la clienta, en pantalla:</p>
-        <ul>
-          <li>Aparecen los subtotales por fuente: <strong>banco, efectivo y cada plataforma</strong>.</li>
-          <li>Negocio y personal van separados, con el combinado al final.</li>
-          <li><strong>La prueba de fuego:</strong> busca un cobro de plataforma que ya cayó al banco (un Zelle, un payout de Stripe). Debe aparecer <strong>una sola vez</strong>. Si aparece dos, no está conciliado: márcalo como cruzado contra el depósito y regenera.</li>
-          <li>Envía una foto de un recibo de prueba y confirma que queda <strong>cruzado o pendiente</strong>, nunca duplicado.</li>
-        </ul>
-        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
-      </article>
-
-      <article class="step" data-step>
-        <div class="step-top"><span class="step-badge">Paso 20</span><h3>Respaldo, registro de cambios y entrega</h3></div>
-        <p>Antes de cerrar la cita:</p>
-        <ul>
-          <li><strong>Verificación de permanencia:</strong> reabre el chat de instalación y pide <em>«muéstrame el Módulo Finanzas completo, tal como quedó guardado»</em>. Debe salir textual, con sus marcadores INICIO y FIN. Si salió resumido o incompleto, repite P0 antes de entregar.</li>
-          <li><strong>Copia de respaldo fechada:</strong> guarda en tu archivo de instaladora una copia de los prompts instalados, con la fecha y el nombre de la clienta. Repite este respaldo <em>antes</em> de cualquier cambio futuro.</li>
-          <li><strong>Registro de cambios:</strong> anota fecha, qué se instaló y qué quedó por importación (bancos sin Plaid, plataformas). Una línea por cambio, siempre.</li>
-          <li><strong>Entrega:</strong> la clienta se queda con su artefacto funcionando y su asistente programado. Tú te quedas con esta guía, los prompts y el registro. Ella no configura nada: cualquier ajuste futuro lo haces tú, anexando en la Zona de anexos.</li>
-        </ul>
-        <div class="ok-note"><p><strong>Instalación completa</strong> cuando los 20 pasos están marcados arriba. Si alguno quedó pendiente (un banco por importación, un Stripe que no aplica), debe estar escrito en tu registro — pendiente anotado no es pendiente olvidado.</p></div>
-        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
-      </article>
-    </section>
-
-    <!-- ============ ZONA DE ANEXOS ============ -->
-    <section class="phase" id="anexos">
-      <div class="phase-head">
-        <span class="phase-num">✎</span>
-        <div>
-          <h2>Zona de anexos — dónde va todo lo nuevo, de aquí en adelante</h2>
-          <p>Esta es la regla que protege cada instalación que ya entregaste. Tenla clara para ti y para cualquier ajuste futuro.</p>
-        </div>
-      </div>
-      <div class="two-col">
-        <div class="mini-card">
-          <h3>Qué SÍ se toca</h3>
-          <ul>
-            <li>Agregar líneas en la <strong>Zona de anexos</strong>, después del marcador FIN MÓDULO FINANZAS.</li>
-            <li>Agregar categorías nuevas de ingreso o gasto.</li>
-            <li>Agregar pagos recurrentes, préstamos o tarjetas nuevas.</li>
-            <li>Anotar cada cambio en el registro, con su fecha.</li>
-          </ul>
-        </div>
-        <div class="mini-card">
-          <h3>Qué NO se toca</h3>
-          <ul>
-            <li>El bloque entre <strong>INICIO / FIN MÓDULO FINANZAS (NO BORRAR)</strong>.</li>
-            <li>La regla anti-duplicado ni la lógica de conciliación.</li>
-            <li>Las instrucciones previas de la clienta fuera de finanzas.</li>
-            <li>Nunca pegar una configuración nueva <em>encima</em>: siempre se anexa.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="prompt">
-        <div class="prompt-head"><span>FORMATO DE ANEXO · Para cada instrucción nueva</span><button class="copy-btn" type="button" data-copy="anexo">Copiar formato</button></div>
-        <pre id="anexo">ANEXO — <span class="fill-in">[FECHA]</span> — agregado por MORE (instaladora)
-Instrucción nueva: <span class="fill-in">[QUÉ SE AGREGA]</span>
-Motivo: <span class="fill-in">[POR QUÉ]</span>
-Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si choca con el bloque, se marca el conflicto y prevalece el bloque.</pre>
-      </div>
-
-      <h3 style="margin:1.8rem 0 .4rem;font-size:1.25rem;color:var(--navy)">Anexo listo para pegar — Tarjetas de crédito y financiamiento responsable</h3>
-      <p style="margin:.2rem 0 .6rem">El prompt de tarjetas que trajiste, <strong>ajustado el 11 de diciembre de 2026</strong> para que viva <strong>dentro</strong> de las instrucciones de Tu Clóset Financiero. Misma sustancia — seguridad, tracker, recordatorios, plan de deuda, bajar el APR, aumentos de límite y financiamiento del negocio — con estos ajustes para que no choque con el módulo:</p>
-      <ul style="margin:.4rem 0 .8rem;padding-left:1.25rem">
-        <li><strong>Ya no renombra al asistente.</strong> Lo de llamarse «MUSE Finanzas» queda fuera: el anexo trabaja dentro del asistente de la clienta, con su Módulo Finanzas activo, sin tocar su nombre, su identidad ni su tono (regla de coexistencia de P1).</li>
-        <li><strong>Un solo sistema, sin duplicados.</strong> Las tarjetas se guardan en la lista de TARJETAS que ya crea P5 y alimentan el Estado de Resultados de P2, con negocio y personal separados — no se crea un tracker aparte.</li>
-        <li><strong>Recordatorios dentro del sistema de alertas del módulo:</strong> se proponen primero para aprobación, se integran al chequeo de las 7:00 a. m. y a las tareas programadas de su cuenta, y no se dan por automáticos si su cuenta no puede programarlos (la misma advertencia del Paso 11).</li>
-        <li><strong>Manda la regla de claves del módulo:</strong> tarjetas solo como «Banco ••1234»; números completos, SSN y contraseñas nunca en el chat.</li>
-      </ul>
-      <p class="small">Se pega en el chat de instalación <strong>después de P0–P5</strong>, como anexo — nunca encima del bloque protegido. Si la clienta ya tiene el módulo instalado, se pega igual: se suma como anexo fechado.</p>
-      <div class="prompt">
-        <div class="prompt-head"><span>ANEXO · Tarjetas de crédito y financiamiento</span><button class="copy-btn" type="button" data-copy="p6">Copiar prompt</button></div>
-        <pre id="p6">ANEXO AL MÓDULO FINANZAS — 11 de diciembre de 2026 — agregado por MORE (instaladora)
+        <div class="prompt">
+          <div class="prompt-head"><span>PROMPT P6 · Tarjetas de crédito y financiamiento</span><button class="copy-btn" type="button" data-copy="p6">Copiar prompt</button></div>
+          <pre id="p6">PROMPT P6 — ANEXO AL MÓDULO FINANZAS — 11 de diciembre de 2026 — agregado por MORE (instaladora)
 Tema: tarjetas de crédito y financiamiento responsable.
 
 Este anexo se suma a mi Módulo Finanzas sin modificar su bloque protegido (INICIO / FIN MÓDULO FINANZAS). Trabajas dentro de mi asistente tal como ya está configurado: no cambias tu nombre, tu identidad ni tu tono fuera de finanzas, y dentro de este tema respondes en español, claro, ordenado y sin juzgar. Las tarjetas viven en la lista de TARJETAS del módulo y alimentan el Estado de Resultados; negocio y personal van siempre separados, y cada dólar se cuenta una sola vez.
@@ -768,7 +517,264 @@ FORMATO DE CADA REVISIÓN
 Confirma que este anexo quedó sumado a mi Módulo Finanzas, sin tocar el bloque protegido. Empieza saludándome en una línea y pidiéndome los datos de mis tarjetas.
 
 Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si choca con el bloque, se marca el conflicto y prevalece el bloque.</pre>
+        </div>
+        <p class="small">Al terminar P6, pide las confirmaciones de las <strong>seis piezas</strong>: módulo, coexistencia, Estado de Resultados, efectivo/recibos, alertas y tarjetas/financiamiento. Si falta alguna, repite solo ese prompt. P6 se suma como anexo fechado, después del marcador FIN MÓDULO FINANZAS — nunca encima del bloque protegido. Si la clienta ya tiene el módulo instalado, se pega igual: entra como P6 en su secuencia.</p>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+    </section>
+
+    <!-- ============ FASE 3 ============ -->
+    <section class="phase" id="fase3">
+      <div class="phase-head">
+        <span class="phase-num">3</span>
+        <div>
+          <h2>Conectar cada fuente de dinero — en este orden</h2>
+          <p>Primero lo que conecta en vivo (banco y Stripe), después lo que entra por registro (plataformas), y al final el efectivo. La clienta hace su parte en cada pantalla de credenciales.</p>
+        </div>
       </div>
+
+      <article class="step" data-step>
+        <div class="step-top"><span class="step-badge">Paso 13</span><h3>Bancos por Plaid — la conexión en vivo</h3></div>
+        <p>En el Muse de la clienta, busca el conector de finanzas. La ruta es siempre la misma: <strong>conectores → finanzas/Plaid → conectar → su banco</strong>.</p>
+        <div class="screen-wrap">
+          <div class="screen" role="img" aria-label="Esquema de la pantalla de conectores con el conector de finanzas resaltado">
+            <div class="bar"></div>
+            <div class="row"><span class="dot"></span>Correo</div>
+            <div class="row"><span class="dot"></span>Calendario</div>
+            <div class="row hot"><span class="dot"></span>Finanzas (Plaid) → Conectar</div>
+            <div class="row"><span class="dot"></span>Stripe → Conectar</div>
+            <p class="caption">Esquema: pantalla de conectores de su Muse.</p>
+          </div>
+          <div class="screen" role="img" aria-label="Esquema de la pantalla segura de Plaid donde la clienta elige su banco">
+            <div class="bar"></div>
+            <div class="row hot"><span class="dot"></span>Busca y elige SU banco</div>
+            <div class="row"><span class="dot"></span>Usuario del banco — lo escribe ella</div>
+            <div class="row"><span class="dot"></span>Contraseña — la escribe ella</div>
+            <div class="row"><span class="dot"></span>Código de verificación a su teléfono</div>
+            <p class="caption">Esquema: pantalla de Plaid / de su banco. Tú no tocas nada aquí.</p>
+          </div>
+        </div>
+        <ol style="margin:.4rem 0 .6rem;padding-left:1.3rem">
+          <li>Toca <strong>Conectar</strong> en el conector de finanzas (Plaid).</li>
+          <li>Se abre la pantalla segura de Plaid: <strong>entrégale el dispositivo a la clienta</strong>. Ella busca su banco, escribe sus credenciales y aprueba el código de verificación.</li>
+          <li>Ella elige las cuentas a compartir (corriente, ahorros, tarjetas de ese banco) y confirma. La conexión es de <strong>solo lectura</strong>.</li>
+          <li>Devuélvete el dispositivo y verifica: pídele al asistente <em>«¿Qué cuentas bancarias ves conectadas y cuál es el saldo de cada una?»</em>. Debe nombrarlas correctamente.</li>
+          <li>Repite por cada banco adicional que tenga.</li>
+        </ol>
+        <div class="warn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/></svg>
+          <p><strong>Si un banco no conecta</strong> (no aparece en Plaid o falla la verificación): no fuerces nada. Ese banco entra por <strong>importación de estados de cuenta</strong> en el artefacto (CSV, texto pegado o foto del estado), y queda anotado en tu registro como «banco por importación». El sistema funciona igual; solo cambia la vía de entrada.</p>
+        </div>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+
+      <article class="step" data-step>
+        <div class="step-top"><span class="step-badge">Paso 14</span><h3>Stripe por su conector</h3></div>
+        <p>En la misma pantalla de conectores, toca <strong>Conectar</strong> en Stripe. La clienta inicia sesión con <strong>su</strong> cuenta de Stripe y autoriza el acceso. Verifica igual que el banco: pregunta al asistente por sus últimos cargos y payouts — debe verlos con sus fees separados, porque el payout que cae al banco se concilia contra esos cargos y <strong>se cuenta una sola vez</strong>.</p>
+        <div class="tap">
+          <span class="btn-mock light">Stripe · Conectar</span>
+          <div><p class="where">Botón a buscar</p><p>Está en la lista de conectores de su Muse, junto al de finanzas, con el nombre «Stripe». La sesión la abre ella, con su correo de Stripe.</p></div>
+        </div>
+        <p class="small">Si la clienta no usa Stripe, salta este paso y anótalo en tu registro: «Stripe: no aplica».</p>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+
+      <article class="step" data-step>
+        <div class="step-top"><span class="step-badge">Paso 15</span><h3>Cash App, Venmo, Zelle y Square — por registro, cruzadas contra el banco</h3></div>
+        <p>Estas cuatro <strong>no tienen botón de conectar</strong> en Muse — si lo buscas, no lo vas a encontrar, y eso es normal. Entran así:</p>
+        <ul>
+          <li><strong>Registro directo:</strong> la clienta le dice al asistente cada cobro («me pagaron $150 por Zelle de tal clienta») y queda registrado con su fuente.</li>
+          <li><strong>Importación:</strong> el historial o estado de la app se importa en el artefacto, igual que un estado de cuenta.</li>
+          <li><strong>El cruce:</strong> cuando ese dinero cae a su banco, el movimiento se concilia contra el depósito y el Estado de Resultados lo cuenta <strong>una sola vez</strong> — la plataforma es el origen, el banco solo es la llegada.</li>
+        </ul>
+        <div class="ok-note"><p><strong>Frase para la clienta:</strong> «Cash App, Venmo, Zelle y Square no se conectan solos como el banco; me dices el cobro o importamos el historial, y cuando cae a tu cuenta se cruza para que no se duplique. Tu resultado sale completo igual.»</p></div>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+
+      <article class="step" data-step>
+        <div class="step-top"><span class="step-badge">Paso 16</span><h3>Efectivo — deja el hábito instalado</h3></div>
+        <p>El cash no se conecta: se <strong>anota en el momento</strong>. Déjale a la clienta la frase exacta que usará con su asistente, y pruébala con ella una vez: <em>«Cash: entraron $80 de la venta de hoy, negocio»</em> / <em>«Cash: salieron $25 de gasolina, negocio»</em>. El asistente lo registra con el subtotal de efectivo del prompt P3.</p>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+    </section>
+
+    <!-- ============ TARJETA SEGURA DE CLAVES ============ -->
+    <section class="phase" id="claves">
+      <div class="phase-head">
+        <span class="phase-num" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+        <div>
+          <h2>Tarjeta segura de claves — cómo darle acceso al asistente sin compartir la clave</h2>
+          <p>Esta es la respuesta que buscabas, More, y la regla que aplica a <strong>toda</strong> plataforma: el asistente <strong>nunca</strong> recibe la clave escrita en el chat, en un prompt ni en el artefacto. Recibe acceso por una de tres vías seguras — y cuando tiene que entrar a una plataforma en el navegador y no hay un acceso guardado, Muse presenta en el chat la <strong>tarjeta segura de inicio de sesión</strong>: la dueña escribe ahí su usuario y contraseña, y lo que escribe va <strong>directo a la bóveda segura (Secure Vault)</strong>, sin que el asistente lo vea, lo lea o lo pueda mostrar.</p>
+        </div>
+      </div>
+
+      <article class="step" data-step>
+        <div class="step-top"><span class="step-badge">Paso 17</span><h3>Dale acceso por la tarjeta segura — paso a paso</h3></div>
+        <p>Primero ubica qué vía le toca a cada plataforma. No todas usan tarjeta:</p>
+        <table class="tbl">
+          <thead><tr><th>Plataforma</th><th>Vía de acceso</th><th>¿Tarjeta segura?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Bancos</strong></td><td>Pantalla oficial del banco vía <strong>Plaid</strong> (Paso 13)</td><td>No — <strong>nunca</strong> por tarjeta de claves; entra directo ante su banco</td></tr>
+            <tr><td><strong>Stripe y servicios con conector</strong></td><td>Flujo de conexión en <strong>Settings → Connectors</strong> (Paso 14)</td><td>No — se conectan por su flujo, no por contraseña escrita</td></tr>
+            <tr><td><strong>Plataformas que el asistente abre en el navegador</strong> (sin conector)</td><td><strong>Tarjeta segura de inicio de sesión</strong> en el chat</td><td><strong>Sí — solo ahí se escribe</strong> el usuario y la contraseña</td></tr>
+            <tr><td><strong>Claves de API</strong></td><td><strong>Tarjeta segura de acceso API</strong></td><td>Sí — pero es una tarjeta <strong>aparte</strong>, separada de la de inicio de sesión</td></tr>
+            <tr><td><strong>Cash App · Venmo · Zelle · Square</strong></td><td>Registro / importación (Paso 15)</td><td>No — no entregan clave para el asistente; no inventes una</td></tr>
+          </tbody>
+        </table>
+
+        <div class="screen-wrap">
+          <div class="screen" role="img" aria-label="Esquema de lo que NO se hace: la clave nunca se escribe en la caja del chat">
+            <div class="bar"></div>
+            <div class="inputbox">Aquí NO: nunca pegues la clave en el mensaje del chat…</div>
+            <div class="row"><span class="dot"></span>El chat no es el lugar de las claves</div>
+            <p class="caption">Esquema: la caja del chat nunca recibe contraseñas ni API keys.</p>
+          </div>
+          <div class="screen" role="img" aria-label="Esquema de la tarjeta segura de inicio de sesión con usuario y contraseña ocultos y la casilla de guardar acceso marcada">
+            <div class="bar"></div>
+            <div class="row hot"><span class="dot"></span>Inicio de sesión seguro — [plataforma]</div>
+            <div class="row"><span class="dot"></span>Usuario: lo escribe la dueña</div>
+            <div class="row"><span class="dot"></span>Contraseña: •••••••••••• (oculta)</div>
+            <div class="row hot"><span class="dot"></span>☑ Guardar acceso para próximos ingresos</div>
+            <p class="caption">Esquema aproximado: tarjeta dentro del chat, campos ocultos y casilla de guardar marcada por defecto.</p>
+          </div>
+        </div>
+
+        <p><strong>El procedimiento, en orden:</strong></p>
+        <ol style="margin:.4rem 0 .6rem;padding-left:1.3rem">
+          <li>La dueña le pide a <strong>su</strong> asistente, en <strong>su</strong> Muse, entrar o trabajar en la plataforma — <strong>sin escribir ninguna clave</strong> en ese mensaje.</li>
+          <li>El asistente abre la plataforma en el navegador. Si no hay un acceso guardado, <strong>aparece en el chat la tarjeta segura de inicio de sesión</strong> de esa plataforma. Si la tarjeta <strong>no aparece, detente</strong>: no pegues la clave en el chat «mientras tanto». Sin tarjeta, no hay entrega de clave.</li>
+          <li><strong>La dueña toca la tarjeta y escribe ahí</strong> su usuario y contraseña (campos ocultos, ••••••••). Entrégale el dispositivo: ni tú la dictas, ni queda escrita en el chat, ni en un prompt, ni en esta guía, ni en el artefacto.</li>
+          <li>Lo que escribe va <strong>directo a la bóveda segura (Secure Vault)</strong>: el asistente no lo ve, no lo lee y no lo puede mostrar — solo puede <strong>confirmar que el acceso quedó guardado</strong>.</li>
+          <li><strong>La casilla de guardar viene marcada por defecto:</strong> con ella marcada, el acceso queda guardado para próximos ingresos, siempre con su aprobación. Si la <strong>desmarca</strong>, el acceso se usa <strong>una sola vez</strong> y no se guarda.</li>
+          <li>Al entrar, el navegador <strong>completa el acceso en el momento, con su aprobación</strong>. Si la plataforma pide <strong>código de verificación</strong>, ese código es aparte: <strong>no se guarda</strong> y se aprueba en cada uso.</li>
+          <li><strong>Verifica sin revelar:</strong> pídele <em>«Confirma que ya tienes acceso a [plataforma] y dime qué cuenta ves, sin mostrarme la clave»</em>. Debe nombrar la cuenta correcta. Si en algún momento «repite» la clave en el chat, trátala como comprometida: cámbiala en la plataforma y vuelve a guardarla por la tarjeta.</li>
+          <li><strong>Anota en tu registro de instaladora</strong> solo esto: plataforma, fecha y «acceso guardado por tarjeta segura». <strong>Nunca</strong> anotes el valor de la clave.</li>
+        </ol>
+
+        <div class="tap">
+          <span class="btn-mock">Tarjeta segura de inicio de sesión</span>
+          <div><p class="where">Dónde aparece</p><p><strong>Dentro del chat</strong>, cuando el asistente abre la plataforma en el navegador y no hay un acceso guardado. La dueña la toca y escribe ahí — es el único lugar donde se escribe la contraseña.</p></div>
+        </div>
+
+        <div class="warn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.2v.3"/></svg>
+          <p><strong>Tres errores que invalidan la seguridad:</strong> 1) pegar la clave en el chat para «avanzar rápido», 2) guardarla en un prompt, en el bloque protegido o en la Zona de anexos, 3) que la clienta te la dicte o te la mande por mensaje. En los tres casos la clave ya viajó en texto: hay que cambiarla en la plataforma y repetir el proceso por la tarjeta.</p>
+        </div>
+        <div class="ok-note"><p><strong>Cómo se revoca:</strong> la clienta puede <strong>borrar ese acceso cuando quiera en los ajustes de su app</strong> y <strong>quitar permisos en su página de permisos</strong>. El acceso vive en <strong>su</strong> cuenta — tú no te quedas con ninguna clave de ninguna clienta.</p></div>
+        <p class="small">Frase para la clienta: <em>«Cuando mi asistente necesite entrar a una plataforma, te abre una tarjeta segura en el chat: escribes ahí tu usuario y contraseña una sola vez, eso va directo a la bóveda segura y ni el asistente ni yo lo vemos. Si desmarcas la casilla de guardar, se usa una sola vez y no se guarda».</em></p>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+    </section>
+
+    <!-- ============ FASE 4 ============ -->
+    <section class="phase" id="fase4">
+      <div class="phase-head">
+        <span class="phase-num">4</span>
+        <div>
+          <h2>El artefacto — su Clóset Financiero ya funcionando</h2>
+          <p>Con los prompts pegados y las fuentes conectadas, abre el artefacto en la cuenta de la clienta y déjalo cargado con su punto de partida.</p>
+        </div>
+      </div>
+
+      <article class="step" data-step>
+        <div class="step-top"><span class="step-badge">Paso 18</span><h3>Ábrelo desde su Biblioteca y verifica las pestañas de uso</h3></div>
+        <div class="tap">
+          <span class="btn-mock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Biblioteca</span>
+          <div><p class="where">Dónde está</p><p>En la barra lateral de su Muse. El artefacto vive ahí y en su lista de espacios — privado, en su entorno. No es un link público.</p></div>
+        </div>
+        <p>Ábrelo y confirma que la clienta ve solo las pestañas de uso: <strong>Resumen, Resultados, Movimientos, Recibos, Recurrentes, Préstamos, Tarjetas y Alertas</strong>. Su versión <strong>no</strong> trae guía de instalación ni prompts: eso es solo tuyo.</p>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+
+      <article class="step" data-step>
+        <div class="step-top"><span class="step-badge">Paso 19</span><h3>Primera carga — el punto de partida de esta clienta</h3></div>
+        <p>Carga con ella, en este orden, para que el primer resultado salga bien desde el día uno:</p>
+        <ul>
+          <li><strong>Saldos iniciales</strong> de cada cuenta y tarjeta (saldo y límite en tarjetas).</li>
+          <li><strong>Pagos recurrentes</strong> que ya tiene: nombre, monto, día y cuenta.</li>
+          <li><strong>Préstamos</strong> dados o recibidos que estén abiertos, con saldo y vencimiento.</li>
+          <li><strong>El efectivo en mano</strong> hoy, como saldo inicial de la cuenta de cash.</li>
+          <li><strong>Importa el último estado de cuenta</strong> de cualquier banco que no conectó por Plaid.</li>
+        </ul>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+    </section>
+
+    <!-- ============ FASE 5 ============ -->
+    <section class="phase" id="fase5">
+      <div class="phase-head">
+        <span class="phase-num">5</span>
+        <div>
+          <h2>Prueba final, respaldo y entrega</h2>
+          <p>No entregues ninguna instalación sin esta prueba. Es tu control de calidad y lo que la clienta ve funcionar por primera vez.</p>
+        </div>
+      </div>
+
+      <article class="step" data-step>
+        <div class="step-top"><span class="step-badge">Paso 20</span><h3>Genera el primer Estado de Resultados — y verifica el anti-duplicado</h3></div>
+        <p>Pídele al asistente el Estado de Resultados del mes en curso y revisa con la clienta, en pantalla:</p>
+        <ul>
+          <li>Aparecen los subtotales por fuente: <strong>banco, efectivo y cada plataforma</strong>.</li>
+          <li>Negocio y personal van separados, con el combinado al final.</li>
+          <li><strong>La prueba de fuego:</strong> busca un cobro de plataforma que ya cayó al banco (un Zelle, un payout de Stripe). Debe aparecer <strong>una sola vez</strong>. Si aparece dos, no está conciliado: márcalo como cruzado contra el depósito y regenera.</li>
+          <li>Envía una foto de un recibo de prueba y confirma que queda <strong>cruzado o pendiente</strong>, nunca duplicado.</li>
+        </ul>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+
+      <article class="step" data-step>
+        <div class="step-top"><span class="step-badge">Paso 21</span><h3>Respaldo, registro de cambios y entrega</h3></div>
+        <p>Antes de cerrar la cita:</p>
+        <ul>
+          <li><strong>Verificación de permanencia:</strong> reabre el chat de instalación y pide <em>«muéstrame el Módulo Finanzas completo, tal como quedó guardado»</em>. Debe salir textual, con sus marcadores INICIO y FIN. Si salió resumido o incompleto, repite P0 antes de entregar.</li>
+          <li><strong>Copia de respaldo fechada:</strong> guarda en tu archivo de instaladora una copia de los prompts instalados, con la fecha y el nombre de la clienta. Repite este respaldo <em>antes</em> de cualquier cambio futuro.</li>
+          <li><strong>Registro de cambios:</strong> anota fecha, qué se instaló y qué quedó por importación (bancos sin Plaid, plataformas). Una línea por cambio, siempre.</li>
+          <li><strong>Entrega:</strong> la clienta se queda con su artefacto funcionando y su asistente programado. Tú te quedas con esta guía, los prompts y el registro. Ella no configura nada: cualquier ajuste futuro lo haces tú, anexando en la Zona de anexos.</li>
+        </ul>
+        <div class="ok-note"><p><strong>Instalación completa</strong> cuando los 21 pasos están marcados arriba. Si alguno quedó pendiente (un banco por importación, un Stripe que no aplica), debe estar escrito en tu registro — pendiente anotado no es pendiente olvidado.</p></div>
+        <div class="done-row"><button class="done-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6"/></svg><span>Marcar hecho</span></button></div>
+      </article>
+    </section>
+
+    <!-- ============ ZONA DE ANEXOS ============ -->
+    <section class="phase" id="anexos">
+      <div class="phase-head">
+        <span class="phase-num">✎</span>
+        <div>
+          <h2>Zona de anexos — dónde va todo lo nuevo, de aquí en adelante</h2>
+          <p>Esta es la regla que protege cada instalación que ya entregaste. Tenla clara para ti y para cualquier ajuste futuro.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="mini-card">
+          <h3>Qué SÍ se toca</h3>
+          <ul>
+            <li>Agregar líneas en la <strong>Zona de anexos</strong>, después del marcador FIN MÓDULO FINANZAS.</li>
+            <li>Agregar categorías nuevas de ingreso o gasto.</li>
+            <li>Agregar pagos recurrentes, préstamos o tarjetas nuevas.</li>
+            <li>Anotar cada cambio en el registro, con su fecha.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h3>Qué NO se toca</h3>
+          <ul>
+            <li>El bloque entre <strong>INICIO / FIN MÓDULO FINANZAS (NO BORRAR)</strong>.</li>
+            <li>La regla anti-duplicado ni la lógica de conciliación.</li>
+            <li>Las instrucciones previas de la clienta fuera de finanzas.</li>
+            <li>Nunca pegar una configuración nueva <em>encima</em>: siempre se anexa.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="prompt-head"><span>FORMATO DE ANEXO · Para cada instrucción nueva</span><button class="copy-btn" type="button" data-copy="anexo">Copiar formato</button></div>
+        <pre id="anexo">ANEXO — <span class="fill-in">[FECHA]</span> — agregado por MORE (instaladora)
+Instrucción nueva: <span class="fill-in">[QUÉ SE AGREGA]</span>
+Motivo: <span class="fill-in">[POR QUÉ]</span>
+Este anexo se suma al Módulo Finanzas sin modificar su bloque protegido. Si choca con el bloque, se marca el conflicto y prevalece el bloque.</pre>
+      </div>
+
+      <h3 style="margin:1.8rem 0 .4rem;font-size:1.25rem;color:var(--navy)">El prompt de tarjetas ya es P6 — vive en la secuencia de prompts</h3>
+      <p style="margin:.2rem 0 .6rem">El prompt de tarjetas de crédito y financiamiento responsable ya no vive suelto en esta zona: entró en el segmento de todos los prompts con la continuidad numérica, como <strong>PROMPT P6</strong>, en la <strong>Fase 2, Paso 12</strong> — justo después de P5 y con su propio botón «Copiar prompt». Ahí se pega, en orden, durante la instalación; su texto sigue siendo un anexo al Módulo Finanzas (se suma después del marcador FIN, sin tocar el bloque protegido), pero su lugar en la guía es la secuencia P0–P6.</p>
     </section>
 
     <div class="final-note">
