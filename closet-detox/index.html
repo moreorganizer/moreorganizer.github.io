@@ -37,6 +37,14 @@ h1,.sub{animation:fadeUp .8s ease both}
 .marquee{overflow:hidden;background:#4A2C24;color:#F3EFE6;border-radius:999px;padding:10px 0;margin:22px 0;font-family:'Playfair Display',serif;font-style:italic;white-space:nowrap}
 .marquee span{display:inline-block;padding-right:48px;animation:marquee 18s linear infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@keyframes bandBounce{0%,100%{transform:scale(1) rotate(0deg)}25%{transform:scale(1.06) rotate(-1deg)}75%{transform:scale(1.06) rotate(1deg)}}
+@keyframes flyerZoom{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.band{animation:shine 1.8s linear infinite,bandBounce 1.6s ease-in-out infinite}
+.flyer{animation:flyerZoom 3s ease-in-out infinite}
+.marquee span{animation-duration:9s}
+.btn-pay{animation:btnPulse 1.8s ease-in-out infinite}
 </style></head><body><main class="wrap">
 <h1>¿Tu clóset sigue guardando a la mujer que ya no eres?</h1>
 <p class="sub">Saca y suelta lo que ya no te representa, y recibe el año nuevo con espacio para la mujer que eres hoy.</p>
