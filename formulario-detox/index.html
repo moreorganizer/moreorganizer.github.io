@@ -15,7 +15,7 @@
   h1{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:40px;line-height:1.15;color:#3e271c;margin:14px 0 8px}
   .sub{font-size:16px;color:#6b4a38;margin-bottom:34px}
   label{display:block;font-weight:600;font-size:15px;color:#3e271c;margin:22px 0 8px}
-  input[type=text],input[type=tel]{width:100%;padding:15px 16px;font-size:16px;font-family:'Inter',sans-serif;color:#4a3428;background:#fffdf8;border:1.5px solid #d8c3ae;border-radius:14px;outline:none}
+  input[type=text],input[type=tel],textarea{width:100%;padding:15px 16px;font-size:16px;font-family:'Inter',sans-serif;color:#4a3428;background:#fffdf8;border:1.5px solid #d8c3ae;border-radius:14px;outline:none}
   input:focus{border-color:#a85b38}
   .opcion{display:flex;align-items:flex-start;gap:12px;background:#fffdf8;border:1.5px solid #d8c3ae;border-radius:14px;padding:15px 16px;margin-bottom:10px;cursor:pointer;font-size:16px}
   .opcion input{margin-top:3px;accent-color:#a85b38;width:19px;height:19px;flex:none}
@@ -56,6 +56,9 @@
     <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="No sé por dónde empezar"> No sé por dónde empezar</label>
     <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="Me cuesta hacer mis combinaciones"> Me cuesta hacer mis combinaciones</label>
     <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="Aún no defino mi estilo"> Aún no defino mi estilo</label>
+
+    <label for="compartir">Algo que quieras compartir…</label>
+    <textarea id="compartir" name="Algo que quieras compartir" rows="4" placeholder="Cuéntame lo que necesites: tu rutina, tus tiempos, lo que te preocupa…"></textarea>
 
     <button class="btn" type="submit" id="btn-enviar">Enviar mis datos</button>
   </form>
