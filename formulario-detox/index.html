@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Closet Detox — MORE Organizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#faf3e6;color:#4a3428;font-family:'Inter',sans-serif;line-height:1.55}
+  .top{height:8px;background:#a85b38}
+  .wrap{max-width:640px;margin:0 auto;padding:44px 26px 56px}
+  .kicker{letter-spacing:.22em;font-size:13px;font-weight:600;color:#a85b38;text-transform:uppercase}
+  h1{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:40px;line-height:1.15;color:#3e271c;margin:14px 0 8px}
+  .sub{font-size:16px;color:#6b4a38;margin-bottom:34px}
+  label{display:block;font-weight:600;font-size:15px;color:#3e271c;margin:22px 0 8px}
+  input[type=text],input[type=tel]{width:100%;padding:15px 16px;font-size:16px;font-family:'Inter',sans-serif;color:#4a3428;background:#fffdf8;border:1.5px solid #d8c3ae;border-radius:14px;outline:none}
+  input:focus{border-color:#a85b38}
+  .opcion{display:flex;align-items:flex-start;gap:12px;background:#fffdf8;border:1.5px solid #d8c3ae;border-radius:14px;padding:15px 16px;margin-bottom:10px;cursor:pointer;font-size:16px}
+  .opcion input{margin-top:3px;accent-color:#a85b38;width:19px;height:19px;flex:none}
+  .btn{display:block;width:100%;text-align:center;font-weight:600;font-size:17px;padding:17px 22px;border-radius:999px;margin-top:32px;background:#a85b38;color:#faf3e6;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+  .ok{display:none;text-align:center;padding:30px 0}
+  .ok h2{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:32px;color:#3e271c;margin-bottom:12px}
+  .firma{margin-top:42px;text-align:center}
+  .firma .more{font-family:'Playfair Display',serif;font-size:34px;letter-spacing:.08em;color:#3e271c}
+  .firma .desc{font-size:11px;letter-spacing:.28em;color:#6b4a38;text-transform:uppercase;margin-top:2px}
+  .firma .slogan{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:#6b4a38;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<div class="wrap">
+  <p class="kicker">Closet Detox</p>
+  <h1>Ya casi empezamos.</h1>
+  <p class="sub">Gracias por tu reserva. Déjame tus datos y cuéntame qué es lo que más te retrasa, para llegar preparada a tu clóset.</p>
+
+  <form id="form-detox">
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="Nombre" required autocomplete="given-name">
+
+    <label for="apellido">Apellido</label>
+    <input type="text" id="apellido" name="Apellido" required autocomplete="family-name">
+
+    <label for="direccion">Dirección</label>
+    <input type="text" id="direccion" name="Dirección" required autocomplete="street-address" placeholder="Calle, ciudad, ZIP">
+
+    <label for="telefono">Teléfono</label>
+    <input type="tel" id="telefono" name="Teléfono" required autocomplete="tel" placeholder="(000) 000-0000">
+
+    <label>¿Qué es lo que más te retrasa o te molesta de tu clóset?</label>
+    <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="No consigo las cosas" required> No consigo las cosas</label>
+    <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="Tengo mucha ropa y no recuerdo lo que tengo"> Tengo mucha ropa y no recuerdo lo que tengo</label>
+    <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="Cambio de talla"> Cambio de talla</label>
+    <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="No tengo tiempo para depurar"> No tengo tiempo para depurar</label>
+    <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="No sé por dónde empezar"> No sé por dónde empezar</label>
+    <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="Me cuesta hacer mis combinaciones"> Me cuesta hacer mis combinaciones</label>
+    <label class="opcion"><input type="radio" name="Lo que más la retrasa" value="Aún no defino mi estilo"> Aún no defino mi estilo</label>
+
+    <button class="btn" type="submit" id="btn-enviar">Enviar mis datos</button>
+  </form>
+
+  <div class="ok" id="ok">
+    <h2>¡Recibido!</h2>
+    <p>Ya tengo tus datos. Te escribo por WhatsApp para coordinar tu Closet Detox.</p>
+  </div>
+
+  <div class="firma">
+    <div class="more">MORE</div>
+    <div class="desc">Closet Organizer &amp; Styling</div>
+    <div class="slogan">Usa lo que tienes para resaltar lo que eres</div>
+  </div>
+</div>
+<script>
+document.getElementById('form-detox').addEventListener('submit', function(e){
+  e.preventDefault();
+  var btn = document.getElementById('btn-enviar');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  var data = {};
+  new FormData(this).forEach(function(v,k){ data[k]=v; });
+  data['_subject'] = 'Nuevo Closet Detox — formulario de clienta';
+  fetch('https://formsubmit.co/ajax/11330aab2d2d3d84fc18e4576711c910', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body: JSON.stringify(data)
+  }).then(function(r){ return r.json(); }).then(function(){
+    document.getElementById('form-detox').style.display='none';
+    document.getElementById('ok').style.display='block';
+    window.scrollTo(0,0);
+  }).catch(function(){
+    btn.disabled=false; btn.textContent='Enviar mis datos';
+    alert('No se pudo enviar. Inténtalo otra vez o escríbeme por WhatsApp.');
+  });
+});
+</script>
+</body>
+</html>
